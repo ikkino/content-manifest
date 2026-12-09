@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:41:45.993Z",
+  "generatedAt": "2026-12-09T02:37:22.319Z",
   "mediaRequested": 25,
   "categories": {
     "trendingNow": {
@@ -21,46 +21,77 @@
   "mediaChecked": 58,
   "modulesChecked": 10,
   "animeWithRoutes": 181,
-  "routeCount": 591,
+  "routeCount": 598,
   "failures": [
     {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "mod_483181637",
+      "catalogPath": "Sources/Russian/001",
+      "sourceName": "AnimeLib",
+      "errors": [
+        "first episode route too slow: 2282ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
       "moduleId": "jzppd",
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
-        "stored route too slow: 3303ms > 2200ms"
+        "first episode route too slow: 2451ms > 2200ms"
       ]
     },
     {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 212888,
+      "title": "Overgeared",
       "moduleId": "jzBDQ",
       "catalogPath": "Sources/English/011",
       "sourceName": "AniDB",
       "errors": [
-        "implausible episode match: verified=9 available=9 expected<=10"
+        "stored route too slow: 4324ms > 2200ms"
       ]
     },
     {
       "aniListId": 212888,
       "title": "Overgeared",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
       "moduleId": "jzBDQ",
       "catalogPath": "Sources/English/015",
       "sourceName": "AniDB",
       "errors": [
-        "implausible episode match: verified=9 available=9 expected<=10"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -74,55 +105,23 @@
       ]
     },
     {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 212888,
-      "title": "Overgeared",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "JustAnime",
-      "errors": [
-        "episode inventory mismatch: available=25 expected=10",
-        "episode inventory mismatch: available=25 expected=10",
-        "episode inventory mismatch: available=25 expected=10"
-      ]
-    },
-    {
-      "aniListId": 212888,
-      "title": "Overgeared",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "first episode route too slow: 2479ms > 2200ms"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
       "aniListId": 21,
       "title": "ONE PIECE",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "moduleId": "mod_483181637",
+      "catalogPath": "Sources/Russian/001",
+      "sourceName": "AnimeLib",
       "errors": [
-        "stored route too slow: 2390ms > 2200ms"
+        "stored route too slow: 2222ms > 2200ms"
       ]
     },
     {
@@ -138,25 +137,69 @@
       ]
     },
     {
-      "aniListId": 212888,
-      "title": "Overgeared",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
+        "first episode route too slow: 2464ms > 2200ms"
       ]
     },
     {
-      "aniListId": 212888,
-      "title": "Overgeared",
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
       "moduleId": "jzBDQ",
       "catalogPath": "Sources/English/011",
       "sourceName": "AniDB",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
+        "episode inventory mismatch: available=9 expected=10",
+        "episode inventory mismatch: available=9 expected=10"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=9 expected=10",
+        "episode inventory mismatch: available=9 expected=10"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=12 expected=1180",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episode inventory mismatch: available=25 expected=10",
+        "episode inventory mismatch: available=25 expected=10",
+        "episode inventory mismatch: available=25 expected=10"
       ]
     },
     {
@@ -170,18 +213,6 @@
       ]
     },
     {
-      "aniListId": 21,
-      "title": "ONE PIECE",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=8 expected=1180",
-        "episode inventory mismatch: available=8 expected=1180",
-        "episode inventory mismatch: available=8 expected=1180"
-      ]
-    },
-    {
       "aniListId": 213457,
       "title": "Fool Night",
       "moduleId": "animekai-unoriginal-local",
@@ -189,28 +220,6 @@
       "sourceName": "AnimeKai (Unoriginal)",
       "errors": [
         "No matching route found"
-      ]
-    },
-    {
-      "aniListId": 213457,
-      "title": "Fool Night",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21,
-      "title": "ONE PIECE",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=12 expected=1180",
-        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -223,6 +232,16 @@
         "episodes: extractEpisodes returned an unusable result",
         "episode inventory mismatch: available=12 expected=1180",
         "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -238,105 +257,23 @@
       ]
     },
     {
-      "aniListId": 209502,
-      "title": "The Cold Sato-san is Only Sweet to Me",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "first episode route too slow: 2251ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 207329,
-      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "stored route too slow: 2454ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 209502,
-      "title": "The Cold Sato-san is Only Sweet to Me",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 207329,
-      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 207329,
-      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "aniListId": 213457,
+      "title": "Fool Night",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "No matching route found"
       ]
     },
     {
-      "aniListId": 209502,
-      "title": "The Cold Sato-san is Only Sweet to Me",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 207329,
-      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-      "moduleId": "mod_483181637",
-      "catalogPath": "Sources/Russian/001",
-      "sourceName": "AnimeLib",
-      "errors": [
-        "episode inventory mismatch: available=9 expected=10"
-      ]
-    },
-    {
-      "aniListId": 209502,
-      "title": "The Cold Sato-san is Only Sweet to Me",
-      "moduleId": "mod_483181637",
-      "catalogPath": "Sources/Russian/001",
-      "sourceName": "AnimeLib",
-      "errors": [
-        "episode inventory mismatch: available=9 expected=10",
-        "episode inventory mismatch: available=9 expected=10",
-        "episode inventory mismatch: available=9 expected=10"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
+      "aniListId": 213457,
+      "title": "Fool Night",
       "moduleId": "jzppd",
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
-        "stored route too slow: 2355ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "first episode route too slow: 2682ms > 2200ms"
       ]
     },
     {
@@ -350,35 +287,43 @@
       ]
     },
     {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
+      "aniListId": 209502,
+      "title": "The Cold Sato-san is Only Sweet to Me",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2518ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 209502,
+      "title": "The Cold Sato-san is Only Sweet to Me",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2217ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 209502,
+      "title": "The Cold Sato-san is Only Sweet to Me",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "episode inventory mismatch: available=1 expected=10",
-        "episode inventory mismatch: available=4 expected=10",
-        "episode inventory mismatch: available=1 expected=10"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -392,18 +337,18 @@
       ]
     },
     {
-      "aniListId": 207191,
-      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "aniListId": 97940,
+      "title": "Black Clover",
       "moduleId": "jzppd",
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
-        "first episode route too slow: 2643ms > 2200ms"
+        "first episode route too slow: 2263ms > 2200ms"
       ]
     },
     {
-      "aniListId": 195516,
-      "title": "The Apothecary Diaries Season 3",
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -419,6 +364,48 @@
       "sourceName": "IPTV-org",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2360ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -432,24 +419,12 @@
       ]
     },
     {
-      "aniListId": 97940,
-      "title": "Black Clover",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 97940,
-      "title": "Black Clover",
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
       "moduleId": "jzBDQ",
       "catalogPath": "Sources/English/015",
       "sourceName": "AniDB",
       "errors": [
-        "episodes: extractEpisodes returned an unusable result",
         "episodes: extractEpisodes returned an unusable result"
       ]
     },
@@ -466,8 +441,100 @@
       ]
     },
     {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "episode inventory mismatch: available=4 expected=10",
+        "episode inventory mismatch: available=1 expected=10",
+        "episode inventory mismatch: available=1 expected=10"
+      ]
+    },
+    {
+      "aniListId": 195516,
+      "title": "The Apothecary Diaries Season 3",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2206ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 198727,
+      "title": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "stored route too slow: 2466ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 195516,
+      "title": "The Apothecary Diaries Season 3",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 198727,
+      "title": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 198727,
+      "title": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "stored route too slow: 2734ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 195516,
+      "title": "The Apothecary Diaries Season 3",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "stored route too slow: 2252ms > 2200ms"
+      ]
+    },
+    {
       "aniListId": 191656,
       "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -496,23 +563,14 @@
       ]
     },
     {
-      "aniListId": 191656,
-      "title": "Even the Student Council Has Its Holes!",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195516,
-      "title": "The Apothecary Diaries Season 3",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "probe process hard timeout after 16000ms"
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -526,13 +584,136 @@
       ]
     },
     {
-      "aniListId": 209219,
-      "title": "So What's Wrong with Getting Reborn as a Goblin?",
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "episode inventory mismatch: available=1 expected=11"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "animesogo-local",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "AnimeSogo",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2313ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "mod_483181637",
+      "catalogPath": "Sources/Russian/001",
+      "sourceName": "AnimeLib",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "episode inventory mismatch: available=8 expected=11",
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=8 expected=11"
       ]
     },
     {
@@ -552,27 +733,51 @@
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 209219,
+      "title": "So What's Wrong with Getting Reborn as a Goblin?",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
         "search: searchResults returned an unusable result"
       ]
     },
     {
       "aniListId": 269,
       "title": "Bleach",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=1 expected=366"
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=14 expected=366"
       ]
     },
     {
-      "aniListId": 209219,
-      "title": "So What's Wrong with Getting Reborn as a Goblin?",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=14 expected=366"
       ]
     },
     {
@@ -590,110 +795,6 @@
     {
       "aniListId": 269,
       "title": "Bleach",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "stored route too slow: 3673ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 269,
-      "title": "Bleach",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "stored route too slow: 3380ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 189123,
-      "title": "Blue Box Season 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "stored route too slow: 2258ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 189123,
-      "title": "Blue Box Season 2",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205896,
-      "title": "Full Clearing Another World under a Goddess with Zero Believers",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205896,
-      "title": "Full Clearing Another World under a Goddess with Zero Believers",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 189123,
-      "title": "Blue Box Season 2",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
@@ -702,195 +803,21 @@
       ]
     },
     {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "episode inventory mismatch: available=1 expected=11"
-      ]
-    },
-    {
-      "aniListId": 185756,
-      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "stored route too slow: 2286ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "animesogo-local",
-      "catalogPath": "Sources/English/003",
-      "sourceName": "AnimeSogo",
-      "errors": [
-        "No matching route found"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "animekai-unoriginal-local",
-      "catalogPath": "Sources/English/007",
-      "sourceName": "AnimeKai (Unoriginal)",
-      "errors": [
-        "No matching route found"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=8 expected=11",
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=8 expected=11"
-      ]
-    },
-    {
-      "aniListId": 185756,
-      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=1 expected=11",
-        "episode inventory mismatch: available=23 expected=11",
-        "episode inventory mismatch: available=1 expected=11"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "mod_1833550373",
-      "catalogPath": "Sources/Spanish/001",
-      "sourceName": "AnimeAV1",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 200294,
-      "title": "Super Psychic Policeman Chojo",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 210482,
-      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-      "moduleId": "mod_483181637",
-      "catalogPath": "Sources/Russian/001",
-      "sourceName": "AnimeLib",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 200294,
-      "title": "Super Psychic Policeman Chojo",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 186541,
-      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 186541,
-      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 204011,
-      "title": "PSYREN",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "stored route too slow: 2211ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 204011,
-      "title": "PSYREN",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195539,
-      "title": "Cyberpunk: Edgerunners 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "first episode route too slow: 2470ms > 2200ms"
-      ]
-    },
-    {
       "aniListId": 195539,
       "title": "Cyberpunk: Edgerunners 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 209219,
+      "title": "So What's Wrong with Getting Reborn as a Goblin?",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -906,13 +833,23 @@
       ]
     },
     {
-      "aniListId": 204011,
-      "title": "PSYREN",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "aniListId": 205896,
+      "title": "Full Clearing Another World under a Goddess with Zero Believers",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
       "errors": [
-        "probe process hard timeout after 16000ms"
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2234ms > 2200ms"
       ]
     },
     {
@@ -922,114 +859,87 @@
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
+        "stored route too slow: 2890ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 205896,
+      "title": "Full Clearing Another World under a Goddess with Zero Believers",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
       ]
     },
     {
       "aniListId": 1735,
       "title": "Naruto: Shippuden",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "episode inventory mismatch: available=1 expected=500"
-      ]
-    },
-    {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
       "moduleId": "jzppd",
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
-        "stored route too slow: 2322ms > 2200ms"
+        "stored route too slow: 2330ms > 2200ms"
       ]
     },
     {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "episode inventory mismatch: available=1 expected=500"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 2557ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 2717ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 204011,
+      "title": "PSYREN",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
       "errors": [
         "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=21 expected=148",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=1 expected=500",
-        "episode inventory mismatch: available=1 expected=500",
-        "episode inventory mismatch: available=1 expected=500"
-      ]
-    },
-    {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "mod_1833550373",
-      "catalogPath": "Sources/Spanish/001",
-      "sourceName": "AnimeAV1",
-      "errors": [
-        "episode inventory mismatch: available=50 expected=148",
-        "episode inventory mismatch: available=25 expected=148",
-        "episode inventory mismatch: available=6 expected=148"
       ]
     },
     {
@@ -1045,28 +955,92 @@
       ]
     },
     {
-      "aniListId": 159042,
-      "title": "Reincarnated as a Sword Season 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
-        "stored route too slow: 2485ms > 2200ms"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 191788,
-      "title": "Aoashi Season 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "aniListId": 204011,
+      "title": "PSYREN",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
-        "first episode route too slow: 2215ms > 2200ms"
+        "stored route too slow: 2520ms > 2200ms"
       ]
     },
     {
-      "aniListId": 191788,
-      "title": "Aoashi Season 2",
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 185756,
+      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1085,15 +1059,13 @@
       ]
     },
     {
-      "aniListId": 191788,
-      "title": "Aoashi Season 2",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "JustAnime",
+      "aniListId": 185756,
+      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
       "errors": [
-        "episode inventory mismatch: available=24 expected=10",
-        "episode inventory mismatch: available=24 expected=10",
-        "episode inventory mismatch: available=24 expected=10"
+        "first episode route too slow: 2315ms > 2200ms"
       ]
     },
     {
@@ -1121,13 +1093,13 @@
       ]
     },
     {
-      "aniListId": 159042,
-      "title": "Reincarnated as a Sword Season 2",
+      "aniListId": 185756,
+      "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -1150,38 +1122,6 @@
         "episodes: extractEpisodes returned an unusable result",
         "episodes: extractEpisodes returned an unusable result",
         "episode inventory mismatch: available=13 expected=1"
-      ]
-    },
-    {
-      "aniListId": 143103,
-      "title": "Witch on the Holy Night",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 143103,
-      "title": "Witch on the Holy Night",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 160275,
-      "title": "Made in Abyss: Mezameru Shinpi",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "JustAnime",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -1199,6 +1139,38 @@
     {
       "aniListId": 160275,
       "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "JustAnime",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "first episode route too slow: 2905ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
       "moduleId": "animekai-unoriginal-local",
       "catalogPath": "Sources/English/007",
       "sourceName": "AnimeKai (Unoriginal)",
@@ -1211,11 +1183,11 @@
     {
       "aniListId": 143103,
       "title": "Witch on the Holy Night",
-      "moduleId": "animekai-unoriginal-local",
-      "catalogPath": "Sources/English/007",
-      "sourceName": "AnimeKai (Unoriginal)",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
       "errors": [
-        "No matching route found"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -1224,6 +1196,16 @@
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -1244,7 +1226,7 @@
       "aniListId": 160275,
       "title": "Made in Abyss: Mezameru Shinpi",
       "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
+      "catalogPath": "Sources/English/015",
       "sourceName": "AniDB",
       "errors": [
         "search: searchResults returned an unusable result"
@@ -1253,21 +1235,11 @@
     {
       "aniListId": 143103,
       "title": "Witch on the Holy Night",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AnimeKai (Unoriginal)",
       "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 160275,
-      "title": "Made in Abyss: Mezameru Shinpi",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "No matching route found"
       ]
     },
     {
@@ -1285,31 +1257,11 @@
     {
       "aniListId": 143103,
       "title": "Witch on the Holy Night",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
         "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 143103,
-      "title": "Witch on the Holy Night",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 143103,
-      "title": "Witch on the Holy Night",
-      "moduleId": "mod_1833550373",
-      "catalogPath": "Sources/Spanish/001",
-      "sourceName": "AnimeAV1",
-      "errors": [
-        "No matching route found"
       ]
     },
     {
@@ -1325,21 +1277,61 @@
       ]
     },
     {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
-        "first episode route too slow: 2220ms > 2200ms"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "mod_483181637",
+      "catalogPath": "Sources/Russian/001",
+      "sourceName": "AnimeLib",
+      "errors": [
+        "first episode route too slow: 2895ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -1369,16 +1361,26 @@
     {
       "aniListId": 178083,
       "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
-        "first episode route too slow: 2388ms > 2200ms"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
       "aniListId": 178083,
       "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1387,115 +1389,33 @@
       ]
     },
     {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "mod_483181637",
+      "catalogPath": "Sources/Russian/001",
+      "sourceName": "AnimeLib",
+      "errors": [
+        "stored route too slow: 2273ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "first episode route too slow: 2213ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 199340,
-      "title": "Rascal Does Not Dream of a Dear Friend",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 199340,
-      "title": "Rascal Does Not Dream of a Dear Friend",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 199340,
-      "title": "Rascal Does Not Dream of a Dear Friend",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "stored route too slow: 3687ms > 2200ms"
       ]
     },
     {
@@ -1521,6 +1441,38 @@
       ]
     },
     {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
       "aniListId": 199340,
       "title": "Rascal Does Not Dream of a Dear Friend",
       "moduleId": "BmnXo",
@@ -1528,6 +1480,36 @@
       "sourceName": "OneTouch TV",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 208025,
+      "title": "I'm Dating a Dark Summoner",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 2504ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 208025,
+      "title": "I'm Dating a Dark Summoner",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
       ]
     },
     {
@@ -1537,29 +1519,7 @@
       "catalogPath": "Sources/English/001",
       "sourceName": "JustAnime",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 208025,
-      "title": "I'm Dating a Dark Summoner",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 208025,
-      "title": "I'm Dating a Dark Summoner",
-      "moduleId": "animekai-unoriginal-local",
-      "catalogPath": "Sources/English/007",
-      "sourceName": "AnimeKai (Unoriginal)",
-      "errors": [
-        "No matching route found"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -1579,17 +1539,7 @@
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
-        "first episode route too slow: 2228ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 206814,
-      "title": "Dragon Ball Super: Beerus",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "first episode route too slow: 2213ms > 2200ms"
       ]
     },
     {
@@ -1606,16 +1556,6 @@
     {
       "aniListId": 206814,
       "title": "Dragon Ball Super: Beerus",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 202250,
-      "title": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1626,16 +1566,6 @@
     {
       "aniListId": 202250,
       "title": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 16498,
-      "title": "Attack on Titan",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1644,30 +1574,8 @@
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 16498,
-      "title": "Attack on Titan",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=10 expected=25",
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=1 expected=25"
-      ]
-    },
-    {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "aniListId": 206814,
+      "title": "Dragon Ball Super: Beerus",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
@@ -1676,40 +1584,18 @@
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 1535,
-      "title": "Death Note",
+      "aniListId": 206814,
+      "title": "Dragon Ball Super: Beerus",
       "moduleId": "jzppd",
       "catalogPath": "Sources/English/004",
       "sourceName": "AllManga",
       "errors": [
-        "stored route too slow: 2318ms > 2200ms"
+        "first episode route too slow: 2244ms > 2200ms"
       ]
     },
     {
-      "aniListId": 113415,
-      "title": "JUJUTSU KAISEN",
+      "aniListId": 16498,
+      "title": "Attack on Titan",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1718,8 +1604,18 @@
       ]
     },
     {
-      "aniListId": 1535,
-      "title": "Death Note",
+      "aniListId": 202250,
+      "title": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1728,26 +1624,66 @@
       ]
     },
     {
-      "aniListId": 113415,
-      "title": "JUJUTSU KAISEN",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=1 expected=24",
-        "episode inventory mismatch: available=1 expected=24"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
-      "aniListId": 1535,
-      "title": "Death Note",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
       "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=1 expected=37",
         "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 16498,
+      "title": "Attack on Titan",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "episode inventory mismatch: available=1 expected=26",
+        "episode inventory mismatch: available=1 expected=26",
+        "episode inventory mismatch: available=1 expected=26"
+      ]
+    },
+    {
+      "aniListId": 113415,
+      "title": "JUJUTSU KAISEN",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 1535,
+      "title": "Death Note",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -1776,7 +1712,7 @@
       "aniListId": 1535,
       "title": "Death Note",
       "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
+      "catalogPath": "Sources/English/011",
       "sourceName": "AniDB",
       "errors": [
         "search: searchResults returned an unusable result"
@@ -1786,8 +1722,18 @@
       "aniListId": 1535,
       "title": "Death Note",
       "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
+      "catalogPath": "Sources/English/015",
       "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 113415,
+      "title": "JUJUTSU KAISEN",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -1814,60 +1760,18 @@
       ]
     },
     {
-      "aniListId": 21087,
-      "title": "One-Punch Man",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21087,
-      "title": "One-Punch Man",
+      "aniListId": 1535,
+      "title": "Death Note",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "episode inventory mismatch: available=1 expected=13",
-        "episode inventory mismatch: available=1 expected=13",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20605,
-      "title": "Tokyo Ghoul",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "first episode route too slow: 2232ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 20605,
-      "title": "Tokyo Ghoul",
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/002",
       "sourceName": "IPTV-org",
@@ -1886,13 +1790,95 @@
       ]
     },
     {
-      "aniListId": 20605,
-      "title": "Tokyo Ghoul",
+      "aniListId": 21459,
+      "title": "My Hero Academia",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21459,
+      "title": "My Hero Academia",
       "moduleId": "BmnXo",
       "catalogPath": "Sources/English/010",
       "sourceName": "OneTouch TV",
       "errors": [
-        "episode inventory mismatch: available=1 expected=12"
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "episode inventory mismatch: available=50 expected=148",
+        "episode inventory mismatch: available=25 expected=148",
+        "episode inventory mismatch: available=6 expected=148"
+      ]
+    },
+    {
+      "aniListId": 21087,
+      "title": "One-Punch Man",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/004",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2278ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 21087,
+      "title": "One-Punch Man",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 20605,
+      "title": "Tokyo Ghoul",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -1911,26 +1897,6 @@
       "moduleId": "jzBDQ",
       "catalogPath": "Sources/English/015",
       "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20958,
-      "title": "Attack on Titan Season 2",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
-      "errors": [
-        "first episode route too slow: 2270ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 20958,
-      "title": "Attack on Titan Season 2",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -1946,13 +1912,35 @@
       ]
     },
     {
-      "aniListId": 5114,
-      "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "aniListId": 20605,
+      "title": "Tokyo Ghoul",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
-        "first episode route too slow: 2370ms > 2200ms"
+        "episode inventory mismatch: available=1 expected=12",
+        "episode inventory mismatch: available=1 expected=12",
+        "episode inventory mismatch: available=1 expected=12"
+      ]
+    },
+    {
+      "aniListId": 21087,
+      "title": "One-Punch Man",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 20958,
+      "title": "Attack on Titan Season 2",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -1966,25 +1954,23 @@
       ]
     },
     {
-      "aniListId": 20958,
-      "title": "Attack on Titan Season 2",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "aniListId": 5114,
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "AniDB",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
+        "stored route too slow: 2311ms > 2200ms"
       ]
     },
     {
       "aniListId": 5114,
       "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=1 expected=64",
-        "episode inventory mismatch: available=1 expected=64",
-        "episodes: extractEpisodes returned an unusable result"
+        "stored route too slow: 2428ms > 2200ms"
       ]
     },
     {
@@ -2000,23 +1986,35 @@
       ]
     },
     {
-      "aniListId": 20,
-      "title": "Naruto",
-      "moduleId": "jzppd",
-      "catalogPath": "Sources/English/004",
-      "sourceName": "AllManga",
+      "aniListId": 5114,
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
       "errors": [
-        "first episode route too slow: 2304ms > 2200ms"
+        "episode inventory mismatch: available=4 expected=64",
+        "episode inventory mismatch: available=16 expected=64",
+        "episode inventory mismatch: available=50 expected=64"
+      ]
+    },
+    {
+      "aniListId": 20958,
+      "title": "Attack on Titan Season 2",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
       "aniListId": 5114,
       "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/011",
-      "sourceName": "AniDB",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -2032,35 +2030,13 @@
       ]
     },
     {
-      "aniListId": 5114,
-      "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "jzBDQ",
-      "catalogPath": "Sources/English/015",
-      "sourceName": "AniDB",
+      "aniListId": 20954,
+      "title": "A Silent Voice",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "IPTV-org",
       "errors": [
         "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20,
-      "title": "Naruto",
-      "moduleId": "BmnXo",
-      "catalogPath": "Sources/English/010",
-      "sourceName": "OneTouch TV",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 5114,
-      "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "mod_1833550373",
-      "catalogPath": "Sources/Spanish/001",
-      "sourceName": "AnimeAV1",
-      "errors": [
-        "episode inventory mismatch: available=4 expected=64",
-        "episode inventory mismatch: available=16 expected=64",
-        "episode inventory mismatch: available=50 expected=64"
       ]
     },
     {
@@ -2070,8 +2046,29 @@
       "catalogPath": "Sources/English/011",
       "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=56 expected=220",
-        "episode inventory mismatch: available=56 expected=220"
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 20954,
+      "title": "A Silent Voice",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 20,
+      "title": "Naruto",
+      "moduleId": "BmnXo",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "OneTouch TV",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -2081,18 +2078,9 @@
       "catalogPath": "Sources/English/015",
       "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=56 expected=220",
-        "episode inventory mismatch: available=56 expected=220"
-      ]
-    },
-    {
-      "aniListId": 20954,
-      "title": "A Silent Voice",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
