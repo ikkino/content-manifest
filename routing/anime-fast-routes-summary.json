@@ -1,78 +1,76 @@
 {
-  "generatedAt": "2026-12-11T20:57:51.417Z",
-  "mediaRequested": 5,
+  "generatedAt": "2026-12-12T07:43:30.992Z",
+  "mediaRequested": 25,
   "categories": {
     "trendingNow": {
-      "requested": 5,
-      "mediaChecked": 124,
-      "animeWithRoutes": 123
+      "requested": 25,
+      "mediaChecked": 125,
+      "animeWithRoutes": 124
     },
     "popularThisSeason": {
-      "requested": 5,
+      "requested": 25,
       "mediaChecked": 102,
       "animeWithRoutes": 96
     },
     "popularAllTime": {
-      "requested": 5,
+      "requested": 25,
       "mediaChecked": 51,
       "animeWithRoutes": 51
     }
   },
-  "mediaChecked": 178,
-  "modulesChecked": 3,
+  "mediaChecked": 59,
+  "modulesChecked": 10,
   "animeWithRoutes": 178,
-  "routeCount": 558,
-  "refreshedAnime": 0,
-  "mergeExisting": true,
-  "unresolvedAnime": 39,
-  "rejectedAttempts": 39,
-  "rejectedAttemptSummary": {
-    "byReason": {
-      "timeout": 13,
-      "search_no_usable_result": 13,
-      "media_probe_failed": 13
-    },
-    "topModules": [
-      {
-        "sourceName": "AnimeLand",
-        "count": 13,
-        "reasons": {
-          "timeout": 13
-        }
-      },
-      {
-        "sourceName": "IPTV-org",
-        "count": 13,
-        "reasons": {
-          "search_no_usable_result": 13
-        }
-      },
-      {
-        "sourceName": "JustAnime",
-        "count": 13,
-        "reasons": {
-          "media_probe_failed": 13
-        }
-      }
-    ]
-  },
-  "mediaProbeBudget": 24,
-  "mediaProbesUsed": 13,
-  "hostHealth": {
-    "successEvents": 0,
-    "failureEvents": 13,
-    "skippedByCooldown": 0,
-    "coolingDownHosts": 2
-  },
+  "routeCount": 536,
   "failures": [
     {
       "aniListId": 195516,
       "title": "The Apothecary Diaries Season 3",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
       "errors": [
-        "search: searchResults timed out"
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195516,
+      "title": "The Apothecary Diaries Season 3",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "implausible episode match: verified=10 available=10 expected<=11"
       ]
     },
     {
@@ -86,113 +84,95 @@
       ]
     },
     {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "stored route too slow: 2527ms > 2200ms"
+      ]
+    },
+    {
       "aniListId": 195516,
       "title": "The Apothecary Diaries Season 3",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "implausible episode match: verified=10 available=10 expected<=11"
       ]
     },
     {
       "aniListId": 205909,
       "title": "Firefly Wedding",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults timed out"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
       "aniListId": 205909,
       "title": "Firefly Wedding",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "IPTV-org",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195516,
+      "title": "The Apothecary Diaries Season 3",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 195516,
+      "title": "The Apothecary Diaries Season 3",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
       "aniListId": 205909,
       "title": "Firefly Wedding",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
-      "errors": [
-        "search: searchResults timed out"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
-      "errors": [
-        "media probe failed: host=fetch.nexabloom.top empty media response; host=fetch.nexabloom.top empty media response; host=fetch.nexabloom.top empty media response; host=fetch.nexabloom.top empty media response; host=fetch.nexabloom.top empty media response"
-      ]
-    },
-    {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
-      "errors": [
-        "search: searchResults timed out"
-      ]
-    },
-    {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
-      "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
       "aniListId": 180136,
       "title": "The Exiled Heavy Knight Knows How to Game the System",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
       "errors": [
-        "search: searchResults timed out"
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
       ]
     },
     {
@@ -206,83 +186,163 @@
       ]
     },
     {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "episode inventory mismatch: available=1 expected=1180",
+        "episode inventory mismatch: available=1 expected=1180",
+        "episode inventory mismatch: available=1 expected=1180"
+      ]
+    },
+    {
       "aniListId": 180136,
       "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2336ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=12 expected=1180",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=12 expected=1180",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
       "moduleId": "mangayomi_892345671",
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "episodes: The operation was aborted due to timeout"
       ]
     },
     {
-      "aniListId": 195539,
-      "title": "Cyberpunk: Edgerunners 2",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "aniListId": 21,
+      "title": "ONE PIECE",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
       "errors": [
-        "search: searchResults timed out"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 195539,
-      "title": "Cyberpunk: Edgerunners 2",
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/001",
       "sourceName": "IPTV-org",
       "errors": [
         "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195539,
-      "title": "Cyberpunk: Edgerunners 2",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
-      "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
-      "errors": [
-        "search: searchResults timed out"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "BiECa",
-      "catalogPath": "Sources/English/001",
-      "sourceName": "IPTV-org",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
-      "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
       ]
     },
     {
       "aniListId": 212888,
       "title": "Overgeared",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
       "errors": [
-        "search: searchResults timed out"
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -296,23 +356,861 @@
       ]
     },
     {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
       "aniListId": 212888,
       "title": "Overgeared",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
       "moduleId": "mangayomi_892345671",
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 3109ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 2820ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 204650,
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 204650,
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 204650,
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "moduleId": "j0y3E",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "Aniclipse",
+      "errors": [
+        "episode inventory mismatch: available=24 expected=11",
+        "episode inventory mismatch: available=24 expected=11",
+        "episode inventory mismatch: available=24 expected=11"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 204650,
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 204650,
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 204650,
+      "title": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=14 expected=366"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=13 expected=366",
+        "episode inventory mismatch: available=14 expected=366"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "episode inventory mismatch: available=50 expected=366",
+        "episode inventory mismatch: available=10 expected=366",
+        "episode inventory mismatch: available=14 expected=366"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "animesogo-local",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "AnimeSogo",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "first episode route too slow: 2218ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "episode inventory mismatch: available=1 expected=500"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "stored route too slow: 2220ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 2558ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 211778,
+      "title": "The World's Strongest Witch",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 211778,
+      "title": "The World's Strongest Witch",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 211778,
+      "title": "The World's Strongest Witch",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 211778,
+      "title": "The World's Strongest Witch",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=9 expected=10",
+        "episode inventory mismatch: available=9 expected=10"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
       "aniListId": 16498,
       "title": "Attack on Titan",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
       "errors": [
-        "search: searchResults timed out"
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 211778,
+      "title": "The World's Strongest Witch",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=9 expected=10",
+        "episode inventory mismatch: available=9 expected=10"
       ]
     },
     {
@@ -326,28 +1224,108 @@
       ]
     },
     {
+      "aniListId": 211778,
+      "title": "The World's Strongest Witch",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
       "aniListId": 16498,
       "title": "Attack on Titan",
       "moduleId": "mangayomi_892345671",
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "aniListId": 16498,
+      "title": "Attack on Titan",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
       "errors": [
-        "search: searchResults timed out"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=9 expected=10"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=9 expected=10"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/001",
       "sourceName": "IPTV-org",
@@ -356,28 +1334,60 @@
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
       "moduleId": "mangayomi_892345671",
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "episodes: The operation was aborted due to timeout"
       ]
     },
     {
-      "aniListId": 113415,
-      "title": "JUJUTSU KAISEN",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
       "errors": [
-        "search: searchResults timed out"
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
-      "aniListId": 113415,
-      "title": "JUJUTSU KAISEN",
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/001",
       "sourceName": "IPTV-org",
@@ -386,28 +1396,38 @@
       ]
     },
     {
-      "aniListId": 113415,
-      "title": "JUJUTSU KAISEN",
+      "aniListId": 172192,
+      "title": "A Returner's Magic Should be Special Season 2",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
       "moduleId": "mangayomi_892345671",
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "episodes: The operation was aborted due to timeout"
       ]
     },
     {
-      "aniListId": 1535,
-      "title": "Death Note",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
       "errors": [
-        "search: searchResults timed out"
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
-      "aniListId": 1535,
-      "title": "Death Note",
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/001",
       "sourceName": "IPTV-org",
@@ -416,28 +1436,18 @@
       ]
     },
     {
-      "aniListId": 1535,
-      "title": "Death Note",
-      "moduleId": "mangayomi_892345671",
-      "catalogPath": "Sources/English/002",
-      "sourceName": "JustAnime",
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
-      "moduleId": "mod_942337115",
-      "catalogPath": "Sources/English/014",
-      "sourceName": "AnimeLand",
-      "errors": [
-        "search: searchResults timed out"
-      ]
-    },
-    {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
+      "aniListId": 203490,
+      "title": "Please Excuse My Younger Brothers",
       "moduleId": "BiECa",
       "catalogPath": "Sources/English/001",
       "sourceName": "IPTV-org",
@@ -446,13 +1456,634 @@
       ]
     },
     {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "episode inventory mismatch: available=1 expected=11"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
       "moduleId": "mangayomi_892345671",
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
       "errors": [
-        "media probe failed: host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response; host=fetch1.nexabloom.top empty media response"
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "animesogo-local",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "AnimeSogo",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 203490,
+      "title": "Please Excuse My Younger Brothers",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "stored route too slow: 3357ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "j0y3E",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "Aniclipse",
+      "errors": [
+        "episode inventory mismatch: available=58 expected=11",
+        "episode inventory mismatch: available=58 expected=11",
+        "episode inventory mismatch: available=58 expected=11"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 203490,
+      "title": "Please Excuse My Younger Brothers",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=22 expected=23",
+        "episode inventory mismatch: available=22 expected=23"
+      ]
+    },
+    {
+      "aniListId": 203490,
+      "title": "Please Excuse My Younger Brothers",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 210482,
+      "title": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "episode inventory mismatch: available=13 expected=1",
+        "episode inventory mismatch: available=13 expected=1",
+        "episode inventory mismatch: available=13 expected=1"
+      ]
+    },
+    {
+      "aniListId": 203490,
+      "title": "Please Excuse My Younger Brothers",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "animesogo-local",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "AnimeSogo",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=13 expected=1",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=13 expected=1"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episode inventory mismatch: available=13 expected=1",
+        "episode inventory mismatch: available=13 expected=1",
+        "episode inventory mismatch: available=13 expected=1"
+      ]
+    },
+    {
+      "aniListId": 203490,
+      "title": "Please Excuse My Younger Brothers",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "j0y3E",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "Aniclipse",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "animesogo-local",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "AnimeSogo",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episode inventory mismatch: available=25 expected=1"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "j0y3E",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "Aniclipse",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 160275,
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 143103,
+      "title": "Witch on the Holy Night",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "animekai-unoriginal-local",
+      "catalogPath": "Sources/English/006",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "errors": [
+        "No matching route found"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/007",
+      "sourceName": "AllManga",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "j0y3E",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "Aniclipse",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "j0y3E",
+      "catalogPath": "Sources/English/011",
+      "sourceName": "Aniclipse",
+      "errors": [
+        "episode inventory mismatch: available=16 expected=10",
+        "episode inventory mismatch: available=16 expected=10",
+        "episode inventory mismatch: available=16 expected=10"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/010",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=25 expected=10",
+        "episode inventory mismatch: available=25 expected=10",
+        "episode inventory mismatch: available=25 expected=10"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 199340,
+      "title": "Rascal Does Not Dream of a Dear Friend",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "jzBDQ",
+      "catalogPath": "Sources/English/015",
+      "sourceName": "AniDB",
+      "errors": [
+        "episode inventory mismatch: available=25 expected=10",
+        "episode inventory mismatch: available=25 expected=10",
+        "episode inventory mismatch: available=25 expected=10"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "episodes: The operation was aborted due to timeout"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "jzppd",
+      "catalogPath": "Sources/English/012",
+      "sourceName": "AllAnime",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "mangayomi_892345671",
+      "catalogPath": "Sources/English/002",
+      "sourceName": "JustAnime",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "mod_1833550373",
+      "catalogPath": "Sources/Spanish/001",
+      "sourceName": "AnimeAV1",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 200929,
+      "title": "The Apothecary Diaries: The Late Lady’s Treasure",
+      "moduleId": "BiECa",
+      "catalogPath": "Sources/English/001",
+      "sourceName": "IPTV-org",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 200929,
+      "title": "The Apothecary Diaries: The Late Lady’s Treasure",
+      "moduleId": "animesogo-local",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "AnimeSogo",
+      "errors": [
+        "episode inventory mismatch: available=24 expected=1",
+        "episodes: extractEpisodes returned an unusable result",
+        "episode inventory mismatch: available=24 expected=1"
       ]
     }
   ]
