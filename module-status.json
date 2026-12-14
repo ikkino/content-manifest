@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:02:55.719Z",
+  "generatedAt": "2026-12-14T13:26:48.764Z",
   "catalog": {
     "repo": "ikkino/content-manifest",
     "ref": "config",
@@ -25,17 +25,17 @@
     "Sources/Arabic/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/001",
       "rank": 1,
-      "durationMs": 911,
+      "durationMs": 788,
       "durations": [
-        1122,
-        700
+        977,
+        599
       ],
-      "rankScore": 760,
-      "rankReason": "median=911ms · runs=1122ms/700ms",
+      "rankScore": 629,
+      "rankReason": "median=788ms · runs=977ms/599ms",
       "sourceName": "Kawaiianime",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/001/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/001/manifest.json",
@@ -58,17 +58,17 @@
     "Sources/Arabic/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/002",
       "rank": 2,
-      "durationMs": 1309,
+      "durationMs": 1231,
       "durations": [
-        1628,
-        989
+        1458,
+        1004
       ],
-      "rankScore": 1196,
-      "rankReason": "median=1309ms · runs=1628ms/989ms",
+      "rankScore": 1085,
+      "rankReason": "median=1231ms · runs=1458ms/1004ms",
       "sourceName": "AnimeCloud",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/002/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/002/manifest.json",
@@ -91,17 +91,17 @@
     "Sources/Arabic/003": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/003",
       "rank": 3,
-      "durationMs": 1888,
+      "durationMs": 2280,
       "durations": [
-        2409,
-        1367
+        2582,
+        1977
       ],
-      "rankScore": 1845,
-      "rankReason": "median=1888ms · runs=2409ms/1367ms",
+      "rankScore": 2161,
+      "rankReason": "median=2280ms · runs=2582ms/1977ms",
       "sourceName": "Risto Anime",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/003/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/003/manifest.json",
@@ -124,125 +124,75 @@
     "Sources/English/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/001",
       "rank": 1,
-      "durationMs": 776,
+      "durationMs": 196,
       "durations": [
-        926,
-        625
+        219,
+        173
       ],
-      "rankScore": 604,
-      "rankReason": "median=776ms · runs=926ms/625ms",
-      "sourceName": "AnimeKai (Unoriginal)",
+      "rankScore": 204,
+      "rankReason": "median=196ms · runs=219ms/173ms",
+      "sourceName": "JustAnime",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/001/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/001/manifest.json",
       "language": "English",
-      "registry": "content-manifest",
-      "origin": "current",
+      "registry": "mangayomi",
+      "origin": "mangayomi",
       "chosenCandidate": {
-        "id": "mod_1443824015",
-        "sourceName": "AnimeKai (Unoriginal)",
+        "id": "mangayomi_892345671",
+        "sourceName": "JustAnime",
         "language": "English",
-        "registry": "content-manifest",
-        "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/source.js",
+        "registry": "mangayomi",
+        "origin": "mangayomi",
+        "manifestUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/justanime.js",
+        "scriptUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/justanime.js",
         "repair": null
       },
-      "rejectedAlternatives": [],
+      "rejectedAlternatives": [
+        {
+          "id": "mod_291415925",
+          "sourceName": "JustAnime",
+          "language": "English",
+          "registry": "content-manifest",
+          "origin": "current",
+          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/002/manifest.json",
+          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/002/source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "working",
+          "durationMs": 737,
+          "errors": [],
+          "attempts": []
+        }
+      ],
       "repair": null
     },
     "Sources/English/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/002",
       "rank": 2,
-      "durationMs": 741,
+      "durationMs": 438,
       "durations": [
-        1152,
-        329
+        477,
+        398
       ],
-      "rankScore": 660,
-      "rankReason": "median=741ms · runs=1152ms/329ms",
-      "sourceName": "JustAnime",
+      "rankScore": 227,
+      "rankReason": "median=438ms · runs=477ms/398ms",
+      "sourceName": "IPTV-org",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/002/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/002/manifest.json",
       "language": "English",
       "registry": "content-manifest",
       "origin": "current",
       "chosenCandidate": {
-        "id": "mod_291415925",
-        "sourceName": "JustAnime",
-        "language": "English",
-        "registry": "content-manifest",
-        "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/002/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/002/source.js",
-        "repair": null
-      },
-      "rejectedAlternatives": [],
-      "repair": null
-    },
-    "Sources/English/003": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
-      "workingDomain": null,
-      "catalogPath": "Sources/English/003",
-      "rank": 3,
-      "durationMs": 861,
-      "durations": [
-        1192,
-        529
-      ],
-      "rankScore": 752,
-      "rankReason": "median=861ms · runs=1192ms/529ms",
-      "sourceName": "IPTV-org",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/003/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/003/manifest.json",
-      "language": "English",
-      "registry": "content-manifest",
-      "origin": "current",
-      "chosenCandidate": {
-        "id": "mod_1798967734",
-        "sourceName": "IPTV-org",
-        "language": "English",
-        "registry": "content-manifest",
-        "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/001/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/001/source.js",
-        "repair": null
-      },
-      "rejectedAlternatives": [],
-      "repair": null
-    },
-    "Sources/English/004": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
-      "workingDomain": null,
-      "catalogPath": "Sources/English/004",
-      "rank": 4,
-      "durationMs": 984,
-      "durations": [
-        1220,
-        747
-      ],
-      "rankScore": 842,
-      "rankReason": "median=984ms · runs=1220ms/747ms",
-      "sourceName": "AnimeSogo",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/manifest.json",
-      "language": "English",
-      "registry": "content-manifest",
-      "origin": "current",
-      "chosenCandidate": {
         "id": "mod_1216135884",
-        "sourceName": "AnimeSogo",
+        "sourceName": "IPTV-org",
         "language": "English",
         "registry": "content-manifest",
         "origin": "current",
@@ -253,29 +203,209 @@
       "rejectedAlternatives": [],
       "repair": null
     },
+    "Sources/English/003": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/003",
+      "rank": 3,
+      "durationMs": 675,
+      "durations": [
+        825,
+        525
+      ],
+      "rankScore": 503,
+      "rankReason": "median=675ms · runs=825ms/525ms",
+      "sourceName": "AnimeSogo",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/003/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/003/manifest.json",
+      "language": "English",
+      "registry": "content-manifest",
+      "origin": "current",
+      "chosenCandidate": {
+        "id": "mod_1571279603",
+        "sourceName": "AnimeSogo",
+        "language": "English",
+        "registry": "content-manifest",
+        "origin": "current",
+        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/manifest.json",
+        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/source.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [
+        {
+          "id": "animesogo-local",
+          "sourceName": "AnimeSogo",
+          "language": "English",
+          "registry": "mangayomi",
+          "origin": "mangayomi",
+          "manifestUrl": "source.js",
+          "scriptUrl": "source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "working",
+          "durationMs": 533,
+          "errors": [],
+          "attempts": []
+        }
+      ],
+      "repair": null
+    },
+    "Sources/English/004": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/004",
+      "rank": 4,
+      "durationMs": 714,
+      "durations": [
+        863,
+        564
+      ],
+      "rankScore": 541,
+      "rankReason": "median=714ms · runs=863ms/564ms",
+      "sourceName": "AnimeKai (Unoriginal)",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/manifest.json",
+      "language": "English",
+      "registry": "content-manifest",
+      "origin": "current",
+      "chosenCandidate": {
+        "id": "mod_1798967734",
+        "sourceName": "AnimeKai (Unoriginal)",
+        "language": "English",
+        "registry": "content-manifest",
+        "origin": "current",
+        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/001/manifest.json",
+        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/001/source.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [
+        {
+          "id": "animekai-unoriginal-local",
+          "sourceName": "AnimeKai (Unoriginal)",
+          "language": "English",
+          "registry": "mangayomi",
+          "origin": "mangayomi",
+          "manifestUrl": "source.js",
+          "scriptUrl": "source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "working",
+          "durationMs": 585,
+          "errors": [],
+          "attempts": []
+        }
+      ],
+      "repair": null
+    },
     "Sources/English/005": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/005",
       "rank": 5,
-      "durationMs": 1018,
+      "durationMs": 547,
       "durations": [
-        1491,
-        544
+        558,
+        536
       ],
-      "rankScore": 959,
-      "rankReason": "median=1018ms · runs=1491ms/544ms",
+      "rankScore": 551,
+      "rankReason": "median=547ms · runs=558ms/536ms",
       "sourceName": "AnimeHeaven",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/005/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/005/manifest.json",
+      "language": "English",
+      "registry": "mangayomi",
+      "origin": "mangayomi",
+      "chosenCandidate": {
+        "id": "mangayomi_1744325818",
+        "sourceName": "AnimeHeaven",
+        "language": "English",
+        "registry": "mangayomi",
+        "origin": "mangayomi",
+        "manifestUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/animeheaven.js",
+        "scriptUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/animeheaven.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [
+        {
+          "id": "mod_63727794",
+          "sourceName": "AnimeHeaven",
+          "language": "English",
+          "registry": "content-manifest",
+          "origin": "current",
+          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/005/manifest.json",
+          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/005/source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "working",
+          "durationMs": 1001,
+          "errors": [],
+          "attempts": []
+        }
+      ],
+      "repair": null
+    },
+    "Sources/English/006": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/006",
+      "rank": 6,
+      "durationMs": 720,
+      "durations": [
+        1025,
+        414
+      ],
+      "rankScore": 602,
+      "rankReason": "median=720ms · runs=1025ms/414ms",
+      "sourceName": "AllManga",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/manifest.json",
+      "language": "English",
+      "registry": "content-manifest",
+      "origin": "current",
+      "chosenCandidate": {
+        "id": "mod_1443824015",
+        "sourceName": "AllManga",
+        "language": "English",
+        "registry": "content-manifest",
+        "origin": "current",
+        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/manifest.json",
+        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/source.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [],
+      "repair": null
+    },
+    "Sources/English/007": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/007",
+      "rank": 7,
+      "durationMs": 853,
+      "durations": [
+        883,
+        822
+      ],
+      "rankScore": 639,
+      "rankReason": "median=853ms · runs=883ms/822ms",
+      "sourceName": "Anikura",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/007/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/007/manifest.json",
       "language": "English",
       "registry": "content-manifest",
       "origin": "current",
       "chosenCandidate": {
         "id": "mod_163960337",
-        "sourceName": "AnimeHeaven",
+        "sourceName": "Anikura",
         "language": "English",
         "registry": "content-manifest",
         "origin": "current",
@@ -286,29 +416,29 @@
       "rejectedAlternatives": [],
       "repair": null
     },
-    "Sources/English/006": {
+    "Sources/English/008": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
-      "catalogPath": "Sources/English/006",
-      "rank": 6,
-      "durationMs": 1147,
+      "catalogPath": "Sources/English/008",
+      "rank": 8,
+      "durationMs": 1028,
       "durations": [
-        1743,
-        551
+        1536,
+        520
       ],
-      "rankScore": 1131,
-      "rankReason": "median=1147ms · runs=1743ms/551ms",
-      "sourceName": "AllManga",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/006/manifest.json",
+      "rankScore": 981,
+      "rankReason": "median=1028ms · runs=1536ms/520ms",
+      "sourceName": "AnimeSalt",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/008/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/008/manifest.json",
       "language": "English",
       "registry": "content-manifest",
       "origin": "current",
       "chosenCandidate": {
         "id": "mod_1343591472",
-        "sourceName": "AllManga",
+        "sourceName": "AnimeSalt",
         "language": "English",
         "registry": "content-manifest",
         "origin": "current",
@@ -319,89 +449,56 @@
       "rejectedAlternatives": [],
       "repair": null
     },
-    "Sources/English/007": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
-      "workingDomain": null,
-      "catalogPath": "Sources/English/007",
-      "rank": 7,
-      "durationMs": 1768,
-      "durations": [
-        1508,
-        2028
-      ],
-      "rankScore": 1634,
-      "rankReason": "median=1768ms · runs=1508ms/2028ms",
-      "sourceName": "AnimeSalt",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/007/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/007/manifest.json",
-      "language": "English",
-      "registry": "content-manifest",
-      "origin": "current",
-      "chosenCandidate": {
-        "id": "mod_1571279603",
-        "sourceName": "AnimeSalt",
-        "language": "English",
-        "registry": "content-manifest",
-        "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/004/source.js",
-        "repair": null
-      },
-      "rejectedAlternatives": [],
-      "repair": null
-    },
-    "Sources/English/008": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
-      "workingDomain": null,
-      "catalogPath": "Sources/English/008",
-      "rank": 8,
-      "durationMs": 1610,
-      "durations": [
-        2400,
-        820
-      ],
-      "rankScore": 1662,
-      "rankReason": "median=1610ms · runs=2400ms/820ms",
-      "sourceName": "Anikura",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/008/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/008/manifest.json",
-      "language": "English",
-      "registry": "content-manifest",
-      "origin": "current",
-      "chosenCandidate": {
-        "id": "mod_1671512146",
-        "sourceName": "Anikura",
-        "language": "English",
-        "registry": "content-manifest",
-        "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/009/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/009/source.js",
-        "repair": null
-      },
-      "rejectedAlternatives": [],
-      "repair": null
-    },
     "Sources/English/009": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/009",
       "rank": 9,
-      "durationMs": 3731,
+      "durationMs": 977,
       "durations": [
-        5073,
-        2389
+        1164,
+        789
       ],
-      "rankScore": 3976,
-      "rankReason": "median=3731ms · runs=5073ms/2389ms",
-      "sourceName": "AniDB",
+      "rankScore": 1042,
+      "rankReason": "median=977ms · runs=1164ms/789ms",
+      "sourceName": "ReAnime",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/009/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/009/manifest.json",
+      "language": "English",
+      "registry": "mangayomi",
+      "origin": "mangayomi",
+      "chosenCandidate": {
+        "id": "mangayomi_631942785",
+        "sourceName": "ReAnime",
+        "language": "English",
+        "registry": "mangayomi",
+        "origin": "mangayomi",
+        "manifestUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/reanime.js",
+        "scriptUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/reanime.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [],
+      "repair": null
+    },
+    "Sources/English/010": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/010",
+      "rank": 10,
+      "durationMs": 1770,
+      "durations": [
+        1793,
+        1747
+      ],
+      "rankScore": 1553,
+      "rankReason": "median=1770ms · runs=1793ms/1747ms",
+      "sourceName": "AniDB",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/manifest.json",
       "language": "English",
       "registry": "content-manifest",
       "origin": "current",
@@ -417,73 +514,155 @@
       },
       "rejectedAlternatives": [
         {
-          "id": "mod_477913576",
+          "id": "mod_1671512146",
           "sourceName": "AniDB",
           "language": "English",
           "registry": "content-manifest",
           "origin": "current",
-          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/manifest.json",
-          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/source.js",
+          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/009/manifest.json",
+          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/009/source.js",
           "repair": null,
           "label": "initial",
           "status": "working",
-          "durationMs": 4841,
+          "durationMs": 2701,
           "errors": [],
           "attempts": []
         }
       ],
       "repair": null
     },
-    "Sources/English/010": {
+    "Sources/English/011": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
-      "catalogPath": "Sources/English/010",
-      "rank": 10,
-      "durationMs": 6292,
+      "catalogPath": "Sources/English/011",
+      "rank": 11,
+      "durationMs": 4190,
       "durations": [
-        6150,
-        6433
+        4067,
+        4313
       ],
-      "rankScore": 6116,
-      "rankReason": "median=6292ms · runs=6150ms/6433ms",
-      "sourceName": "VidCore",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/manifest.json",
+      "rankScore": 4233,
+      "rankReason": "median=4190ms · runs=4067ms/4313ms",
+      "sourceName": "AllWish",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/011/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/011/manifest.json",
       "language": "English",
-      "registry": "content-manifest",
-      "origin": "current",
+      "registry": "mangayomi",
+      "origin": "mangayomi",
       "chosenCandidate": {
-        "id": "mod_933289838",
-        "sourceName": "VidCore",
+        "id": "mangayomi_228451656",
+        "sourceName": "AllWish",
         "language": "English",
-        "registry": "content-manifest",
-        "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/016/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/016/source.js",
+        "registry": "mangayomi",
+        "origin": "mangayomi",
+        "manifestUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/allwish.js",
+        "scriptUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/allwish.js",
         "repair": null
       },
       "rejectedAlternatives": [],
       "repair": null
     },
-    "Sources/English/011": {
+    "Sources/English/012": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
-      "catalogPath": "Sources/English/011",
-      "rank": 11,
-      "durationMs": 19727,
+      "catalogPath": "Sources/English/012",
+      "rank": 12,
+      "durationMs": 4449,
       "durations": [
-        19917,
-        19537
+        4638,
+        4260
       ],
-      "rankScore": 19569,
-      "rankReason": "median=19727ms · runs=19917ms/19537ms",
+      "rankScore": 4515,
+      "rankReason": "median=4449ms · runs=4638ms/4260ms",
+      "sourceName": "VidLink",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/manifest.json",
+      "language": "English",
+      "registry": "mangayomi",
+      "origin": "mangayomi",
+      "chosenCandidate": {
+        "id": "vidlink-local",
+        "sourceName": "VidLink",
+        "language": "English",
+        "registry": "mangayomi",
+        "origin": "mangayomi",
+        "manifestUrl": "source.js",
+        "scriptUrl": "source.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [],
+      "repair": null
+    },
+    "Sources/English/013": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/013",
+      "rank": 13,
+      "durationMs": 5013,
+      "durations": [
+        5281,
+        4745
+      ],
+      "rankScore": 4882,
+      "rankReason": "median=5013ms · runs=5281ms/4745ms",
+      "sourceName": "VidCore",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/013/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/013/manifest.json",
+      "language": "English",
+      "registry": "content-manifest",
+      "origin": "current",
+      "chosenCandidate": {
+        "id": "mod_477913576",
+        "sourceName": "VidCore",
+        "language": "English",
+        "registry": "content-manifest",
+        "origin": "current",
+        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/manifest.json",
+        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/010/source.js",
+        "repair": null
+      },
+      "rejectedAlternatives": [
+        {
+          "id": "mod_933289838",
+          "sourceName": "VidCore",
+          "language": "English",
+          "registry": "content-manifest",
+          "origin": "current",
+          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/016/manifest.json",
+          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/016/source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "working",
+          "durationMs": 5360,
+          "errors": [],
+          "attempts": []
+        }
+      ],
+      "repair": null
+    },
+    "Sources/English/014": {
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/English/014",
+      "rank": 14,
+      "durationMs": 8196,
+      "durations": [
+        8361,
+        8030
+      ],
+      "rankScore": 8029,
+      "rankReason": "median=8196ms · runs=8361ms/8030ms",
       "sourceName": "Aniclipse",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/011/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/011/manifest.json",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/014/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/014/manifest.json",
       "language": "English",
       "registry": "content-manifest",
       "origin": "current",
@@ -500,34 +679,34 @@
       "rejectedAlternatives": [],
       "repair": null
     },
-    "Sources/English/012": {
+    "Sources/English/015": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
-      "catalogPath": "Sources/English/012",
-      "rank": 12,
-      "durationMs": 26302,
+      "catalogPath": "Sources/English/015",
+      "rank": 15,
+      "durationMs": 17258,
       "durations": [
-        26671,
-        25932
+        16757,
+        17758
       ],
-      "rankScore": 26206,
-      "rankReason": "median=26302ms · runs=26671ms/25932ms",
-      "sourceName": "AllAnime",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/manifest.json",
+      "rankScore": 17208,
+      "rankReason": "median=17258ms · runs=16757ms/17758ms",
+      "sourceName": "Peachify",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/015/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/015/manifest.json",
       "language": "English",
       "registry": "content-manifest",
       "origin": "current",
       "chosenCandidate": {
-        "id": "mod_801950102",
-        "sourceName": "AllAnime",
+        "id": "mod_346573840",
+        "sourceName": "Peachify",
         "language": "English",
         "registry": "content-manifest",
         "origin": "current",
-        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/manifest.json",
-        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/source.js",
+        "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/018/manifest.json",
+        "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/018/source.js",
         "repair": null
       },
       "rejectedAlternatives": [],
@@ -536,17 +715,17 @@
     "Sources/French/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/French/001",
       "rank": 1,
-      "durationMs": 1564,
+      "durationMs": 819,
       "durations": [
-        1788,
-        1340
+        950,
+        687
       ],
-      "rankScore": 1417,
-      "rankReason": "median=1564ms · runs=1788ms/1340ms",
+      "rankScore": 640,
+      "rankReason": "median=819ms · runs=950ms/687ms",
       "sourceName": "Purstream",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/French/001/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/French/001/manifest.json",
@@ -569,17 +748,17 @@
     "Sources/French/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/French/002",
       "rank": 2,
-      "durationMs": 18254,
+      "durationMs": 7819,
       "durations": [
-        20775,
-        15732
+        7701,
+        7937
       ],
-      "rankScore": 18911,
-      "rankReason": "median=18254ms · runs=20775ms/15732ms",
+      "rankScore": 7635,
+      "rankReason": "median=7819ms · runs=7701ms/7937ms",
       "sourceName": "Movix",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/French/002/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/French/002/manifest.json",
@@ -602,17 +781,17 @@
     "Sources/Multi/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Multi/001",
       "rank": 1,
-      "durationMs": 485,
+      "durationMs": 526,
       "durations": [
-        597,
-        373
+        788,
+        264
       ],
-      "rankScore": 299,
-      "rankReason": "median=485ms · runs=597ms/373ms",
+      "rankScore": 393,
+      "rankReason": "median=526ms · runs=788ms/264ms",
       "sourceName": "IPTV-org",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Multi/001/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Multi/001/manifest.json",
@@ -635,17 +814,17 @@
     "Sources/Russian/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Russian/001",
       "rank": 1,
-      "durationMs": 19013,
+      "durationMs": 9231,
       "durations": [
-        18984,
-        19042
+        10208,
+        8254
       ],
-      "rankScore": 18798,
-      "rankReason": "median=19013ms · runs=18984ms/19042ms",
+      "rankScore": 9348,
+      "rankReason": "median=9231ms · runs=10208ms/8254ms",
       "sourceName": "AnimeLib",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Russian/001/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Russian/001/manifest.json",
@@ -668,17 +847,17 @@
     "Sources/Spanish/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/001",
       "rank": 1,
-      "durationMs": 933,
+      "durationMs": 854,
       "durations": [
-        1067,
-        799
+        988,
+        720
       ],
-      "rankScore": 755,
-      "rankReason": "median=933ms · runs=1067ms/799ms",
+      "rankScore": 676,
+      "rankReason": "median=854ms · runs=988ms/720ms",
       "sourceName": "AnimeAV1",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Spanish/001/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Spanish/001/manifest.json",
@@ -701,17 +880,17 @@
     "Sources/Spanish/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/002",
       "rank": 2,
-      "durationMs": 1299,
+      "durationMs": 1156,
       "durations": [
-        1590,
-        1008
+        1257,
+        1055
       ],
-      "rankScore": 1176,
-      "rankReason": "median=1299ms · runs=1590ms/1008ms",
+      "rankScore": 966,
+      "rankReason": "median=1156ms · runs=1257ms/1055ms",
       "sourceName": "Monoschinos2",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Spanish/002/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Spanish/002/manifest.json",
@@ -734,17 +913,17 @@
     "Sources/Spanish/003": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/003",
       "rank": 3,
-      "durationMs": 2003,
+      "durationMs": 1503,
       "durations": [
-        2301,
-        1705
+        1837,
+        1169
       ],
-      "rankScore": 1882,
-      "rankReason": "median=2003ms · runs=2301ms/1705ms",
+      "rankScore": 1395,
+      "rankReason": "median=1503ms · runs=1837ms/1169ms",
       "sourceName": "FlixLatam",
       "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Spanish/003/source.js",
       "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Spanish/003/manifest.json",
@@ -764,10 +943,89 @@
       "rejectedAlternatives": [],
       "repair": null
     },
+    "Rejected/English/AllAnime": {
+      "status": "degraded",
+      "reason": "stream: extractStreamUrl returned an unusable result; stream: extractStreamUrl returned an unusable result",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Rejected/English/AllAnime",
+      "sourceName": "AllAnime",
+      "language": "English",
+      "candidates": [
+        {
+          "id": "mod_801950102",
+          "sourceName": "AllAnime",
+          "language": "English",
+          "registry": "content-manifest",
+          "origin": "current",
+          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/manifest.json",
+          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/012/source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "needs_fix",
+          "failureKind": "stream_resolution_failed_in_test_harness",
+          "durationMs": 93178,
+          "errors": [
+            "stream: extractStreamUrl returned an unusable result",
+            "stream: extractStreamUrl returned an unusable result",
+            "stream: extractStreamUrl returned an unusable result",
+            "stream: extractStreamUrl returned an unusable result",
+            "stream: extractStreamUrl returned an unusable result"
+          ],
+          "attempts": [],
+          "health": {
+            "base": {
+              "url": "https://allmanga.to/",
+              "status": 200,
+              "ok": true,
+              "contentType": "text/html; charset=utf-8",
+              "bytes": 5516,
+              "hasData": true,
+              "reason": "ok"
+            },
+            "endpoints": [
+              {
+                "url": "https://api.mkissa.net/api",
+                "status": 403,
+                "ok": false,
+                "contentType": "text/html; charset=UTF-8",
+                "bytes": 5463,
+                "hasData": false,
+                "reason": "http_403"
+              },
+              {
+                "url": "https://api.allanime.day/api",
+                "status": 403,
+                "ok": false,
+                "contentType": "text/html; charset=UTF-8",
+                "bytes": 5530,
+                "hasData": false,
+                "reason": "http_403"
+              },
+              {
+                "url": "https://allanime.day",
+                "ok": false,
+                "hasData": false,
+                "reason": "fetch failed"
+              },
+              {
+                "url": "https://api.mkissa.net/client-crypto/v1/bootstrap",
+                "status": 403,
+                "ok": false,
+                "contentType": "text/html; charset=UTF-8",
+                "bytes": 4570,
+                "hasData": false,
+                "reason": "http_403"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "Rejected/French/Anime-Sama": {
       "status": "degraded",
       "reason": "episodes: extractEpisodes returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/French/Anime-Sama",
       "sourceName": "Anime-Sama",
@@ -785,7 +1043,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "episodes_failed",
-          "durationMs": 7669,
+          "durationMs": 6328,
           "errors": [
             "episodes: extractEpisodes returned an unusable result"
           ],
@@ -832,8 +1090,8 @@
     },
     "Rejected/English/AnimeLand": {
       "status": "degraded",
-      "reason": "search: searchResults timed out",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/English/AnimeLand",
       "sourceName": "AnimeLand",
@@ -851,9 +1109,9 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 30195,
+          "durationMs": 30415,
           "errors": [
-            "search: searchResults timed out"
+            "search: searchResults returned an unusable result"
           ],
           "attempts": [
             {
@@ -929,7 +1187,7 @@
     "Rejected/English/AniWorld (ENG SUB)": {
       "status": "degraded",
       "reason": "search: searchResults returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/English/AniWorld (ENG SUB)",
       "sourceName": "AniWorld (ENG SUB)",
@@ -947,7 +1205,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 387,
+          "durationMs": 407,
           "errors": [
             "search: searchResults returned an unusable result"
           ],
@@ -958,7 +1216,7 @@
               "status": 200,
               "ok": true,
               "contentType": "text/html; charset=UTF-8",
-              "bytes": 269394,
+              "bytes": 277560,
               "hasData": true,
               "reason": "ok"
             },
@@ -1004,7 +1262,7 @@
     "Rejected/German/AniWorld (GER DUB)": {
       "status": "degraded",
       "reason": "search: searchResults returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/German/AniWorld (GER DUB)",
       "sourceName": "AniWorld (GER DUB)",
@@ -1022,7 +1280,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 562,
+          "durationMs": 1701,
           "errors": [
             "search: searchResults returned an unusable result"
           ],
@@ -1033,7 +1291,7 @@
               "status": 200,
               "ok": true,
               "contentType": "text/html; charset=UTF-8",
-              "bytes": 278252,
+              "bytes": 276428,
               "hasData": true,
               "reason": "ok"
             },
@@ -1079,7 +1337,7 @@
     "Rejected/German/AniWorld (GER SUB)": {
       "status": "degraded",
       "reason": "search: searchResults returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/German/AniWorld (GER SUB)",
       "sourceName": "AniWorld (GER SUB)",
@@ -1097,7 +1355,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 404,
+          "durationMs": 482,
           "errors": [
             "search: searchResults returned an unusable result"
           ],
@@ -1108,7 +1366,7 @@
               "status": 200,
               "ok": true,
               "contentType": "text/html; charset=UTF-8",
-              "bytes": 277403,
+              "bytes": 270192,
               "hasData": true,
               "reason": "ok"
             },
@@ -1154,7 +1412,7 @@
     "Rejected/English/HydraHD": {
       "status": "degraded",
       "reason": "search: searchResults returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/English/HydraHD",
       "sourceName": "HydraHD",
@@ -1172,7 +1430,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 541,
+          "durationMs": 462,
           "errors": [
             "search: searchResults returned an unusable result"
           ],
@@ -1226,193 +1484,10 @@
         }
       ]
     },
-    "Rejected/English/Peachify": {
-      "status": "degraded",
-      "reason": "Peachify candidate test exceeded 120000ms",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
-      "workingDomain": null,
-      "catalogPath": "Rejected/English/Peachify",
-      "sourceName": "Peachify",
-      "language": "English",
-      "candidates": [
-        {
-          "id": "mod_346573840",
-          "sourceName": "Peachify",
-          "language": "English",
-          "registry": "content-manifest",
-          "origin": "current",
-          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/018/manifest.json",
-          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/018/source.js",
-          "repair": null,
-          "label": "initial",
-          "status": "needs_fix",
-          "failureKind": "candidate_budget_exceeded",
-          "durationMs": 120000,
-          "errors": [
-            "Peachify candidate test exceeded 120000ms"
-          ],
-          "attempts": [
-            {
-              "name": "url_health",
-              "status": "skipped_dead_or_empty",
-              "health": {
-                "base": {
-                  "url": "https://peachify.top/",
-                  "status": 404,
-                  "ok": false,
-                  "contentType": null,
-                  "bytes": 0,
-                  "hasData": false,
-                  "reason": "http_404"
-                },
-                "endpoints": [
-                  {
-                    "url": "https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(",
-                    "status": 500,
-                    "ok": false,
-                    "contentType": "application/json; charset=utf-8",
-                    "bytes": 48,
-                    "hasData": false,
-                    "reason": "http_500"
-                  },
-                  {
-                    "url": "https://api.themoviedb.org/3/trending/all/week?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}",
-                    "status": 400,
-                    "ok": false,
-                    "contentType": "application/json;charset=utf-8",
-                    "bytes": 136,
-                    "hasData": false,
-                    "reason": "http_400"
-                  },
-                  {
-                    "url": "https://api.themoviedb.org/3/movie/top_rated?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}",
-                    "status": 400,
-                    "ok": false,
-                    "contentType": "application/json;charset=utf-8",
-                    "bytes": 136,
-                    "hasData": false,
-                    "reason": "http_400"
-                  },
-                  {
-                    "url": "https://api.themoviedb.org/3/tv/top_rated?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}",
-                    "status": 400,
-                    "ok": false,
-                    "contentType": "application/json;charset=utf-8",
-                    "bytes": 136,
-                    "hasData": false,
-                    "reason": "http_400"
-                  }
-                ]
-              }
-            }
-          ],
-          "health": {
-            "base": {
-              "url": "https://peachify.top/",
-              "status": 404,
-              "ok": false,
-              "contentType": null,
-              "bytes": 0,
-              "hasData": false,
-              "reason": "http_404"
-            },
-            "endpoints": [
-              {
-                "url": "https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(",
-                "status": 500,
-                "ok": false,
-                "contentType": "application/json; charset=utf-8",
-                "bytes": 48,
-                "hasData": false,
-                "reason": "http_500"
-              },
-              {
-                "url": "https://api.themoviedb.org/3/trending/all/week?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}",
-                "status": 400,
-                "ok": false,
-                "contentType": "application/json;charset=utf-8",
-                "bytes": 136,
-                "hasData": false,
-                "reason": "http_400"
-              },
-              {
-                "url": "https://api.themoviedb.org/3/movie/top_rated?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}",
-                "status": 400,
-                "ok": false,
-                "contentType": "application/json;charset=utf-8",
-                "bytes": 136,
-                "hasData": false,
-                "reason": "http_400"
-              },
-              {
-                "url": "https://api.themoviedb.org/3/tv/top_rated?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}",
-                "status": 400,
-                "ok": false,
-                "contentType": "application/json;charset=utf-8",
-                "bytes": 136,
-                "hasData": false,
-                "reason": "http_400"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "Rejected/English/VidHawk": {
-      "status": "degraded",
-      "reason": "VidHawk candidate test exceeded 120000ms",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
-      "workingDomain": null,
-      "catalogPath": "Rejected/English/VidHawk",
-      "sourceName": "VidHawk",
-      "language": "English",
-      "candidates": [
-        {
-          "id": "mod_63727794",
-          "sourceName": "VidHawk",
-          "language": "English",
-          "registry": "content-manifest",
-          "origin": "current",
-          "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/005/manifest.json",
-          "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/005/source.js",
-          "repair": null,
-          "label": "initial",
-          "status": "needs_fix",
-          "failureKind": "candidate_budget_exceeded",
-          "durationMs": 120000,
-          "errors": [
-            "VidHawk candidate test exceeded 120000ms"
-          ],
-          "attempts": [],
-          "health": {
-            "base": {
-              "url": "https://vidhawk.buzz/",
-              "status": 200,
-              "ok": true,
-              "contentType": "text/html; charset=utf-8",
-              "bytes": 51579,
-              "hasData": true,
-              "reason": "ok"
-            },
-            "endpoints": [
-              {
-                "url": "https://graphql.anilist.co",
-                "status": 404,
-                "ok": false,
-                "contentType": "application/json",
-                "bytes": 117,
-                "hasData": false,
-                "reason": "http_404"
-              }
-            ]
-          }
-        }
-      ]
-    },
     "Rejected/English/AniKoto (Zangetsu)": {
       "status": "degraded",
       "reason": "search: search returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/English/AniKoto (Zangetsu)",
       "sourceName": "AniKoto (Zangetsu)",
@@ -1430,7 +1505,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 466,
+          "durationMs": 453,
           "errors": [
             "search: search returned an unusable result"
           ],
@@ -1468,7 +1543,7 @@
     "Rejected/Chinese/AnimeCube (Zangetsu)": {
       "status": "degraded",
       "reason": "search: search returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/Chinese/AnimeCube (Zangetsu)",
       "sourceName": "AnimeCube (Zangetsu)",
@@ -1486,7 +1561,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 606,
+          "durationMs": 513,
           "errors": [
             "search: search returned an unusable result"
           ],
@@ -1503,7 +1578,7 @@
                 "status": 200,
                 "ok": true,
                 "contentType": "text/html; charset=utf-8",
-                "bytes": 734532,
+                "bytes": 734575,
                 "hasData": true,
                 "reason": "ok"
               }
@@ -1515,7 +1590,7 @@
     "Rejected/English/HiAnime (Zangetsu)": {
       "status": "degraded",
       "reason": "search: search returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/English/HiAnime (Zangetsu)",
       "sourceName": "HiAnime (Zangetsu)",
@@ -1533,7 +1608,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 532,
+          "durationMs": 506,
           "errors": [
             "search: search returned an unusable result"
           ],
@@ -1589,7 +1664,7 @@
     "Rejected/English/Kartoons (Zangetsu)": {
       "status": "degraded",
       "reason": "search: search returned an unusable result",
-      "lastChecked": "2026-12-14T13:02:55.719Z",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
       "workingDomain": null,
       "catalogPath": "Rejected/English/Kartoons (Zangetsu)",
       "sourceName": "Kartoons (Zangetsu)",
@@ -1607,7 +1682,7 @@
           "label": "initial",
           "status": "needs_fix",
           "failureKind": "module_runtime_failure",
-          "durationMs": 911,
+          "durationMs": 561,
           "errors": [
             "search: search returned an unusable result"
           ],
@@ -1688,6 +1763,47 @@
                 "reason": "http_404"
               }
             ]
+          }
+        }
+      ]
+    },
+    "Rejected/English/Anikage": {
+      "status": "offline",
+      "reason": "search: Anikage HTTP 404",
+      "lastChecked": "2026-12-14T13:26:48.764Z",
+      "workingDomain": null,
+      "catalogPath": "Rejected/English/Anikage",
+      "sourceName": "Anikage",
+      "language": "English",
+      "candidates": [
+        {
+          "id": "anikage-local",
+          "sourceName": "Anikage",
+          "language": "English",
+          "registry": "mangayomi",
+          "origin": "mangayomi",
+          "manifestUrl": "source.js",
+          "scriptUrl": "source.js",
+          "repair": null,
+          "label": "initial",
+          "status": "offline",
+          "failureKind": "content_endpoint_unreachable",
+          "durationMs": 138,
+          "errors": [
+            "search: Anikage HTTP 404"
+          ],
+          "attempts": [],
+          "health": {
+            "base": {
+              "url": "https://anikage.cc/",
+              "status": 200,
+              "ok": true,
+              "contentType": "text/html",
+              "bytes": 414294,
+              "hasData": true,
+              "reason": "ok"
+            },
+            "endpoints": []
           }
         }
       ]

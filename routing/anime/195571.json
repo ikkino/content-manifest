@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T13:08:23.930Z",
+  "generatedAt": "2026-12-14T13:31:08.994Z",
   "sourceCatalogRef": "config",
   "route": {
     "aniListId": 195571,
@@ -13,7 +13,7 @@
     "routes": [
       {
         "moduleId": "mangayomi_892345671",
-        "catalogPath": "Sources/English/002",
+        "catalogPath": "Sources/English/001",
         "sourceName": "JustAnime",
         "language": "English",
         "searchResultHref": "195571",
@@ -62,78 +62,18 @@
         "availableEpisodes": 10,
         "verifiedEpisode": 10,
         "searchMs": 252,
-        "episodesMs": 161,
-        "streamMs": 169,
-        "verificationMs": 331,
+        "episodesMs": 79,
+        "streamMs": 140,
+        "verificationMs": 221,
         "firstEpisodeVerified": 1,
-        "firstEpisodeEpisodesMs": 93,
-        "firstEpisodeStreamMs": 193,
-        "firstEpisodeVerificationMs": 287,
-        "verifiedAt": "2026-12-14T13:08:23.930Z"
-      },
-      {
-        "moduleId": "animesogo-local",
-        "catalogPath": "Sources/English/004",
-        "sourceName": "AnimeSogo",
-        "language": "English",
-        "searchResultHref": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\"}",
-        "episodeRoutes": [
-          {
-            "episode": 1,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":1,\"ids\":\"Wi9TUjM2Q1BhMytobEJKWUZVVXRPcVgwM0k0SDZ5dzduODZ5Rjg1ZG1zQWVoekk3WVhMeGlHWmNoUlFEWmNkbCtPU1pqb21FTy90SVNPRXhnUCtKUlBRUVJ4OTdrUmlneG1wYm8vMm9MaVZYU1VPa0VOYVBvYVJtVlVZbG15SlJ5U04zVVpzOU92RTBaUzh4OWQzTEZRPT0\"}"
-          },
-          {
-            "episode": 2,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":2,\"ids\":\"cGdjdmpKWVpWanVUR0wxY2E2UFJUMTFJNkNEWklEZ1RzQnhISVFGbjNKMmNncG85ZWlZaXF6SEsvYTZGSFVsKzFUM1hqNWw2YTVmS1labHZBQmI1clRjSXZEUjl1WFVlTzRWYlJyNWVMMEJhNmk0cVVJcWFtS2pWdHNvTFdNOGY2MFRxMGZIOGVHYS9XWEZORU9VZEJBPT0\"}"
-          },
-          {
-            "episode": 3,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":3,\"ids\":\"MzVWZW16Y205aUhIZUhaaUNhRzBmaU44bFFvb0ZBU3dZSHZJZk5yZy9UZlJ4Tm5lR1Zkdlp5WVBRKythdjdhcm5HU3V4dytEOTFEM0tGdllFSCtTM3R0djQza2ZwS3ErK3hhQ2ZVMW9GSjNrYlBJaUhIMi9GSnRGNlN3LzlTeFhDbWwwTUR5WU1nNk5NaFRhaFNHaUJnPT0\"}"
-          },
-          {
-            "episode": 4,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":4,\"ids\":\"ajJzR1pla0d5REE4WVpOZFIwU1l3cEwwNXVFWGJBa2VwNk5YcGw0WXlzRUk5U1BSdlZxKzVkMzFmSlRiNnE0Vk5OM2JnYkIvUUZGeStBbEFnT3U4dnFTcWVYV0E5VktvajFYZDNFdGRNQ3REeVVFM1RHR1d0WEJrWXRhTk5CT3lNckZvdTNzdDI5ZzVoQ1NhQUpFcnhRPT0\"}"
-          },
-          {
-            "episode": 5,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":5,\"ids\":\"UHkzb2pLUHJZdHJHcUttVjA2MUpnM0xmZXRrL0tSTUdzcmR2dUltNGdhdWs1cFFXcFVyUndKOEFnR3hJb25DMGZHaEdrQy9JNVFaOHg1emJlU0VUamhsd0dTS25Gb0tobWxsQ0M0STd2TUR6c3ltQlRmN1pxQWRybWdHUTBmSFhxRG1TcHJGb0FhZDl3aVp3VytIQTZnPT0\"}"
-          },
-          {
-            "episode": 6,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":6,\"ids\":\"SlBQekp3WUl4QXhzTldydDVMYUJmaENwOHhmQy96SytnZW0zaHAxSUkzM01BTlpQc2wyN2VlQ0FpTVlWaXR4QjNPaWFnZWJqZ3lMc0lHMEdZR3RXNW0zdDdNU204aVhiM0p0VTY4RDNRSTF5OVlXMXRjTFhTdGZKTitKQnJNaXpNWjZUeVZwZDVSaFRrS1c2VzZiQVZnPT0\"}"
-          },
-          {
-            "episode": 7,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":7,\"ids\":\"YmRPV1cvZmgrNE8xL01mbDlON1hsOVhzR2xTNFN2TGJETzQrbVN6SGorSnYvU2lZaDdXK3BicFMveWJBaEplRjBUVERJK016djdpOHNqUi9mWlNKbXM3KzZxUWh3c3llTEYzcEhPL2NMN3h2K2RGOVh5NzcwRWNZd3FXY1pMVGpjMXh1N01ERmxxNk80NzNGdUxrd3pBPT0\"}"
-          },
-          {
-            "episode": 8,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":8,\"ids\":\"ZUYxUUJ0NG1EaGNYME1pMkpoWFlVbHJtUmt6NFFHcHlwKzN4dXZ0empzaUVjbDNoMjl0amYyNTBMSXdJNVEvdkI5VVhRcWFoUUp0ejhNNkprNTh6Z3JjajZDWUhPUkZCQzJid1Rhb2hpK1QrZXk3V09zRWNDYVBxb0F3UTBZK0VDNFZqMEJPYVluaFFVVXc1Q1BaTlZBPT0\"}"
-          },
-          {
-            "episode": 9,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":9,\"ids\":\"ZHh5N0gxb2lHaHg4Y25VM0JuNXlNQm1vS1pzZklTSG5JeXpqMzNBdmNtQzZUWDVONXBrNUlZZGNsOU91Ym9HK1pydVh4VUhidVNhcy9BcDZESTg4QTV2SDFlQUpRdTYvR3FHN3dXZ0N5MXRpVkFHL3ozaDlQM1FkNVoxQ0l2MGMxNWhub0tRYnovZ0I3UkRPR01HS0pRPT0\"}"
-          },
-          {
-            "episode": 10,
-            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":10,\"ids\":\"MGRqY0tETVUyMDFQVlNqZVdKSjY3MThXWlAzblZ0SndQY2hQTGtyamZqZStuQzdtTUt0d3o4dG9RMHdlbHlhK3VvbnlTUEdFZ0hvNUZYOFhSTGRoS2oyOElvRlVmZHZBWnlQaE5Pc2ROT05HekV3UEhNN0cyTFMveDh3YWU0RXpYcmlYNUZ4aUE5TjFyZ2JNcGRQYWh3PT0\"}"
-          }
-        ],
-        "availableEpisodes": 10,
-        "verifiedEpisode": 10,
-        "searchMs": 260,
-        "episodesMs": 196,
-        "streamMs": 111,
-        "verificationMs": 308,
-        "firstEpisodeVerified": 1,
-        "firstEpisodeEpisodesMs": 201,
-        "firstEpisodeStreamMs": 146,
-        "firstEpisodeVerificationMs": 348,
-        "verifiedAt": "2026-12-14T13:08:23.930Z"
+        "firstEpisodeEpisodesMs": 81,
+        "firstEpisodeStreamMs": 261,
+        "firstEpisodeVerificationMs": 343,
+        "verifiedAt": "2026-12-14T13:31:08.994Z"
       },
       {
         "moduleId": "animekai-unoriginal-local",
-        "catalogPath": "Sources/English/001",
+        "catalogPath": "Sources/English/004",
         "sourceName": "AnimeKai (Unoriginal)",
         "language": "English",
         "searchResultHref": "{\"path\":\"/watch/the-vermilion-mask-cr9yg\",\"title\":\"The Vermilion Mask\"}",
@@ -182,14 +122,74 @@
         "availableEpisodes": 10,
         "verifiedEpisode": 10,
         "searchMs": 207,
-        "episodesMs": 190,
-        "streamMs": 641,
-        "verificationMs": 832,
+        "episodesMs": 209,
+        "streamMs": 124,
+        "verificationMs": 334,
         "firstEpisodeVerified": 1,
-        "firstEpisodeEpisodesMs": 309,
-        "firstEpisodeStreamMs": 779,
-        "firstEpisodeVerificationMs": 1089,
-        "verifiedAt": "2026-12-14T13:08:23.930Z"
+        "firstEpisodeEpisodesMs": 211,
+        "firstEpisodeStreamMs": 106,
+        "firstEpisodeVerificationMs": 317,
+        "verifiedAt": "2026-12-14T13:31:08.994Z"
+      },
+      {
+        "moduleId": "animesogo-local",
+        "catalogPath": "Sources/English/003",
+        "sourceName": "AnimeSogo",
+        "language": "English",
+        "searchResultHref": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\"}",
+        "episodeRoutes": [
+          {
+            "episode": 1,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":1,\"ids\":\"Wi9TUjM2Q1BhMytobEJKWUZVVXRPcVgwM0k0SDZ5dzduODZ5Rjg1ZG1zQWVoekk3WVhMeGlHWmNoUlFEWmNkbCtPU1pqb21FTy90SVNPRXhnUCtKUlBRUVJ4OTdrUmlneG1wYm8vMm9MaVZYU1VPa0VOYVBvYVJtVlVZbG15SlJ5U04zVVpzOU92RTBaUzh4OWQzTEZRPT0\"}"
+          },
+          {
+            "episode": 2,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":2,\"ids\":\"cGdjdmpKWVpWanVUR0wxY2E2UFJUMTFJNkNEWklEZ1RzQnhISVFGbjNKMmNncG85ZWlZaXF6SEsvYTZGSFVsKzFUM1hqNWw2YTVmS1labHZBQmI1clRjSXZEUjl1WFVlTzRWYlJyNWVMMEJhNmk0cVVJcWFtS2pWdHNvTFdNOGY2MFRxMGZIOGVHYS9XWEZORU9VZEJBPT0\"}"
+          },
+          {
+            "episode": 3,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":3,\"ids\":\"MzVWZW16Y205aUhIZUhaaUNhRzBmaU44bFFvb0ZBU3dZSHZJZk5yZy9UZlJ4Tm5lR1Zkdlp5WVBRKythdjdhcm5HU3V4dytEOTFEM0tGdllFSCtTM3R0djQza2ZwS3ErK3hhQ2ZVMW9GSjNrYlBJaUhIMi9GSnRGNlN3LzlTeFhDbWwwTUR5WU1nNk5NaFRhaFNHaUJnPT0\"}"
+          },
+          {
+            "episode": 4,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":4,\"ids\":\"ajJzR1pla0d5REE4WVpOZFIwU1l3cEwwNXVFWGJBa2VwNk5YcGw0WXlzRUk5U1BSdlZxKzVkMzFmSlRiNnE0Vk5OM2JnYkIvUUZGeStBbEFnT3U4dnFTcWVYV0E5VktvajFYZDNFdGRNQ3REeVVFM1RHR1d0WEJrWXRhTk5CT3lNckZvdTNzdDI5ZzVoQ1NhQUpFcnhRPT0\"}"
+          },
+          {
+            "episode": 5,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":5,\"ids\":\"UHkzb2pLUHJZdHJHcUttVjA2MUpnM0xmZXRrL0tSTUdzcmR2dUltNGdhdWs1cFFXcFVyUndKOEFnR3hJb25DMGZHaEdrQy9JNVFaOHg1emJlU0VUamhsd0dTS25Gb0tobWxsQ0M0STd2TUR6c3ltQlRmN1pxQWRybWdHUTBmSFhxRG1TcHJGb0FhZDl3aVp3VytIQTZnPT0\"}"
+          },
+          {
+            "episode": 6,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":6,\"ids\":\"SlBQekp3WUl4QXhzTldydDVMYUJmaENwOHhmQy96SytnZW0zaHAxSUkzM01BTlpQc2wyN2VlQ0FpTVlWaXR4QjNPaWFnZWJqZ3lMc0lHMEdZR3RXNW0zdDdNU204aVhiM0p0VTY4RDNRSTF5OVlXMXRjTFhTdGZKTitKQnJNaXpNWjZUeVZwZDVSaFRrS1c2VzZiQVZnPT0\"}"
+          },
+          {
+            "episode": 7,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":7,\"ids\":\"YmRPV1cvZmgrNE8xL01mbDlON1hsOVhzR2xTNFN2TGJETzQrbVN6SGorSnYvU2lZaDdXK3BicFMveWJBaEplRjBUVERJK016djdpOHNqUi9mWlNKbXM3KzZxUWh3c3llTEYzcEhPL2NMN3h2K2RGOVh5NzcwRWNZd3FXY1pMVGpjMXh1N01ERmxxNk80NzNGdUxrd3pBPT0\"}"
+          },
+          {
+            "episode": 8,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":8,\"ids\":\"ZUYxUUJ0NG1EaGNYME1pMkpoWFlVbHJtUmt6NFFHcHlwKzN4dXZ0empzaUVjbDNoMjl0amYyNTBMSXdJNVEvdkI5VVhRcWFoUUp0ejhNNkprNTh6Z3JjajZDWUhPUkZCQzJid1Rhb2hpK1QrZXk3V09zRWNDYVBxb0F3UTBZK0VDNFZqMEJPYVluaFFVVXc1Q1BaTlZBPT0\"}"
+          },
+          {
+            "episode": 9,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":9,\"ids\":\"ZHh5N0gxb2lHaHg4Y25VM0JuNXlNQm1vS1pzZklTSG5JeXpqMzNBdmNtQzZUWDVONXBrNUlZZGNsOU91Ym9HK1pydVh4VUhidVNhcy9BcDZESTg4QTV2SDFlQUpRdTYvR3FHN3dXZ0N5MXRpVkFHL3ozaDlQM1FkNVoxQ0l2MGMxNWhub0tRYnovZ0I3UkRPR01HS0pRPT0\"}"
+          },
+          {
+            "episode": 10,
+            "href": "{\"path\":\"/watch/the-vermilion-mask-dibyv\",\"title\":\"The Vermilion Mask\",\"id\":\"9072\",\"number\":10,\"ids\":\"MGRqY0tETVUyMDFQVlNqZVdKSjY3MThXWlAzblZ0SndQY2hQTGtyamZqZStuQzdtTUt0d3o4dG9RMHdlbHlhK3VvbnlTUEdFZ0hvNUZYOFhSTGRoS2oyOElvRlVmZHZBWnlQaE5Pc2ROT05HekV3UEhNN0cyTFMveDh3YWU0RXpYcmlYNUZ4aUE5TjFyZ2JNcGRQYWh3PT0\"}"
+          }
+        ],
+        "availableEpisodes": 10,
+        "verifiedEpisode": 10,
+        "searchMs": 260,
+        "episodesMs": 255,
+        "streamMs": 653,
+        "verificationMs": 910,
+        "firstEpisodeVerified": 1,
+        "firstEpisodeEpisodesMs": 277,
+        "firstEpisodeStreamMs": 628,
+        "firstEpisodeVerificationMs": 906,
+        "verifiedAt": "2026-12-14T13:31:08.994Z"
       }
     ]
   }

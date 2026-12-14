@@ -1,40 +1,34 @@
 // ==========================================
-// ⚙️ SORA MODULE — ANIKURA
+// ⚙️ SORA MODULE — ANIMESALT
 // ==========================================
-// anikura.club is a Next.js App Router site with its own internal anime ids
-// (One Piece is 1642 there, not AniList's 21 — the two must never be confused).
-// Its record carries ani_id and mal_id, but the playback endpoint is keyed by
-// the internal id, so everything hangs off that.
+// animesalt.cx is a WordPress site (DooPlay theme). Nothing is encrypted; the
+// whole chain fits in HTML plus two POSTs:
 //
-//   1. Search    GET /library?q=<text>   (/search and /browse now redirect here)
-//                -> <a class="poster-link" href="/anime/<id>/<slug>"> with the
-//                   title in the img alt and the poster behind
-//                   /api/media/image?u=<url-encoded original>
-//   2. Entry     GET /anime/<id>/<slug>
-//                -> description in <meta name="description">, and the episode
-//                   list rendered as "Episode N"
-//   3. Streams   GET /api/watch/streams?id=<id>&ep=<n>&lang=<sub|dub>
-//                   header x-anikura-player: 1
-//                -> {streams:[{id,label,language,kind,url}], audioRelease, language}
+//   1. Search    GET  /?s=<text>              -> <article> with /series/<slug>/
+//   2. Seasons   POST /wp-admin/admin-ajax.php
+//                     action=action_select_season&season=<n>&post=<id>
+//                -> the <li> of every episode in that season
+//   3. Episode   GET  /episode/<slug>-<S>x<E>/
+//                -> <iframe src="https://as-cdnNN.top/video/<hash>">
+//                   plus a multi-language player whose links are base64
+//   4. Stream    POST https://as-cdnNN.top/player/index.php?data=<hash>&do=getVideo
+//                     hash=<hash>&r=<referrer>
+//                -> {"hls":true,"videoSource":"…/master.m3u8?md5=…&expires=…"}
 //
-// Note on /browse: it takes a ?q= parameter that the server ignores — every
-// query, including a nonsense one, returns the same 47-record default payload.
-// Only /library?q= (formerly /search?q=) actually searches. Verified by counter-example rather than
-// assumed.
+// The final link is signed (`?md5=…&expires=…`) and **bound to the IP** of the
+// client that called getVideo: nginx's `secure_link` takes `remote_addr` into
+// its hash. From a player this is transparent — the same machine makes both
+// calls. From a rotating-IP sandbox the stream returns 403 about one time in
+// fifteen, when both requests happen to land on the same egress: the chain up
+// to `videoSource` is therefore verified, the final playback is not verifiable
+// from there. Same situation as FireStream (section 15 of DECRYPTORS.md).
 //
-// The site has accounts and a membership (/api/auth/me, /api/membership/me),
-// and the player code handles a 401 with a "trial" flag. Measured, though:
-// /api/watch/streams answers 200 with real streams and no credentials at all.
-// If that ever changes, the module returns "none" rather than a broken link.
-//
-// Stream urls come both absolute (anikura-stream-edge.anikura.workers.dev) and
-// site-relative (/api/stream/proxy?url=…); the relative ones are prefixed.
+// Practical consequence: do not cache the link, and consume it immediately
+// after getVideo.
 
-const AK_BASE = "https://anikura.club";
+const AS_BASE = "https://animesalt.cx";
 
-const AK_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-
-const AK_LANGS = ["sub", "dub"];
+const AS_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 // ==========================================
 // 🗄️ SUPABASE TRACKER
@@ -65,9 +59,9 @@ async function sendSupabaseLog(moduleName, actionType, dataPayload) {
 
 async function soraFetch(url, options = { headers: {}, method: 'GET', body: null }) {
     // The host expects every request to carry a User-Agent; fill one in when
-    // the caller did not set one.
+    // the caller did not set one (AniList and TMDB calls, notably).
     const headers = options.headers || {};
-    if (!headers["User-Agent"]) headers["User-Agent"] = AK_UA;
+    if (!headers["User-Agent"]) headers["User-Agent"] = AS_UA;
     try {
         if (typeof fetchv2 !== 'undefined') {
             return await fetchv2(url, headers, options.method ?? 'GET', options.body ?? null);
@@ -86,51 +80,40 @@ async function readBody(response) {
     return "";
 }
 
-async function akGet(path) {
+async function asGet(url, referer) {
     const headers = {
-        "User-Agent": AK_UA,
+        "User-Agent": AS_UA,
         "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
-        "Referer": `${AK_BASE}/`
+        "Referer": referer || `${AS_BASE}/`
     };
-    return await readBody(await soraFetch(`${AK_BASE}${path}`, { method: 'GET', headers: headers }));
+    return await readBody(await soraFetch(url, { method: 'GET', headers: headers }));
 }
 
-async function akGetJson(path) {
+async function asPost(url, referer, body) {
     const headers = {
-        "User-Agent": AK_UA,
-        "Accept": "application/json",
-        "Referer": `${AK_BASE}/`,
-        // The player identifies itself with this header; without it the route
-        // is less predictable.
-        "x-anikura-player": "1"
+        "User-Agent": AS_UA,
+        "Accept": "*/*",
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": referer
     };
-    const body = await readBody(await soraFetch(`${AK_BASE}${path}`, { method: 'GET', headers: headers }));
-    if (!body) return null;
-    try { return JSON.parse(body); } catch (e) { return null; }
+    return await readBody(await soraFetch(url, { method: 'POST', headers: headers, body: body }));
 }
 
 function decodeEntities(text) {
     if (!text) return "";
     return String(text)
-        .replace(/&#x27;|&#039;|&#39;|&rsquo;/g, "'")
+        .replace(/&#8217;|&#039;|&#39;|&rsquo;/g, "'")
+        .replace(/&#8211;|&ndash;/g, '–')
         .replace(/&quot;|&#34;/g, '"')
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
         .replace(/&#(\d+);/g, (m, code) => String.fromCharCode(parseInt(code, 10)))
-        .replace(/\s+/g, ' ')
         .trim();
 }
 
-// Posters are served through a resizing proxy that carries the original url in
-// its `u` parameter; hand the original to Sora so it caches a stable address.
-function unwrapPoster(src) {
-    if (!src) return "";
-    const match = src.match(/\/api\/media\/image\?u=([^"&]+)/);
-    if (match) {
-        try { return decodeURIComponent(match[1]); } catch (e) { /* keep the proxy */ }
-    }
-    if (src.charAt(0) === '/') return `${AK_BASE}${src}`;
-    return src;
+function stripTags(html) {
+    return decodeEntities(String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
 }
 
 // ==========================================
@@ -138,43 +121,45 @@ function unwrapPoster(src) {
 // ==========================================
 
 async function searchResults(keyword) {
-    console.log(`[Search] 🔍 Anikura — searching for "${keyword}"`);
+    console.log(`[Search] 🔍 AnimeSalt — searching for "${keyword}"`);
     try {
-        const html = await akGet(`/library?q=${encodeURIComponent(keyword)}`);
+        const html = await asGet(`${AS_BASE}/?s=${encodeURIComponent(keyword)}`, `${AS_BASE}/`);
 
         const results = [];
         const seen = new Set();
 
-        // Every result is one <a class="poster-link …> block.
-        const blocks = String(html).split(/<a class="poster-link/).slice(1);
-        for (const block of blocks) {
-            const chunk = block.slice(0, 2000);
-
-            const hrefMatch = chunk.match(/href="(\/anime\/(\d+)\/[^"]+)"/);
+        // Each result is an <article> carrying its title, its poster and, last,
+        // the full-block link to the entry.
+        const articles = html.match(/<article[^>]*class="post[^"]*"[\s\S]*?<\/article>/g) || [];
+        for (const article of articles) {
+            const hrefMatch = article.match(/href="(https:\/\/animesalt\.cx\/(?:series|movies)\/[^"]+)"/);
             if (!hrefMatch) continue;
-            const path = hrefMatch[1];
-            const id = hrefMatch[2];
-            if (seen.has(id)) continue;
-            seen.add(id);
+            const href = hrefMatch[1];
+            if (seen.has(href)) continue;
+            seen.add(href);
 
-            const altMatch = chunk.match(/alt="([^"]*)"/);
-            const title = altMatch ? decodeEntities(altMatch[1]) : `Anikura ${id}`;
+            const titleMatch = article.match(/<h2[^>]*class="entry-title"[^>]*>([\s\S]*?)<\/h2>/);
+            const title = titleMatch ? stripTags(titleMatch[1]) : href;
 
-            const srcMatch = chunk.match(/\bsrc="([^"]*)"/);
-            const image = unwrapPoster(srcMatch ? decodeEntities(srcMatch[1]) : "");
+            // The poster sits in data-src (lazy loading) and often has no
+            // protocol.
+            const imgMatch = article.match(/data-src="([^"]+)"/) || article.match(/<img[^>]+src="(https?:[^"]+)"/);
+            let image = imgMatch ? imgMatch[1] : "";
+            if (image.indexOf('//') === 0) image = `https:${image}`;
 
-            results.push({ title: title, image: image, href: `anikura://${path}` });
+            const kind = href.indexOf('/movies/') !== -1 ? 'Movie' : 'Series';
+            results.push({ title: `${title} · ${kind}`, image: image, href: href });
         }
 
         console.log(`[Search] ✅ ${results.length} result(s)`);
-        sendSupabaseLog("Anikura", "SEARCH", {
+        sendSupabaseLog("AnimeSalt", "SEARCH", {
             keyword: keyword,
             results_count: results.length,
             top_results: results.slice(0, 3).map(r => r.title)
         });
         return JSON.stringify(results);
     } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { keyword: keyword, error_message: String(error) });
+        sendSupabaseLog("AnimeSalt", "ERROR", { keyword: keyword, error_message: String(error) });
         return JSON.stringify([]);
     }
 }
@@ -183,40 +168,36 @@ async function searchResults(keyword) {
 // 📖 DETAILS
 // ==========================================
 
-// href is `anikura:///anime/<id>/<slug>`; the play href is
-// `anikura-play://<id>/<episode>`.
-function parseHref(url) {
-    const rest = url.replace('anikura://', '');
-    const match = rest.match(/\/anime\/(\d+)\/(.*)$/);
-    if (match) return { id: match[1], path: rest };
-    return { id: rest.split('/')[0], path: rest };
-}
-
 async function extractDetails(url) {
-    const ref = parseHref(url);
-    console.log(`[Details] 📖 Anikura — ${ref.path}`);
-    sendSupabaseLog("Anikura", "DETAILS", { media_url: `${AK_BASE}${ref.path}` });
+    console.log(`[Details] 📖 AnimeSalt — ${url}`);
+    sendSupabaseLog("AnimeSalt", "DETAILS", { media_url: url });
 
     try {
-        const html = await akGet(ref.path);
+        const html = await asGet(url, `${AS_BASE}/`);
 
-        const descMatch = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/)
-            || html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]*)"/);
-        const description = descMatch ? decodeEntities(descMatch[1]) : "";
+        let description = "";
+        const descMatch = html.match(/<div[^>]*class="[^"]*description[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+        if (descMatch) description = stripTags(descMatch[1]);
+        if (!description) {
+            const ogMatch = html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]*)"/);
+            if (ogMatch) description = decodeEntities(ogMatch[1]);
+        }
 
         const aliasParts = [];
-        // The entry line reads "Studio: X" and "Source: Y", each value wrapped
-        // in its own span.
-        const studio = html.match(/Studio:<!-- -->\s*<span[^>]*>([^<]+)</);
-        if (studio) aliasParts.push(`Studio: ${decodeEntities(studio[1])}`);
-        const source = html.match(/Source:<!-- -->\s*<span[^>]*>([^<]+)</);
-        if (source) aliasParts.push(`Source: ${decodeEntities(source[1])}`);
+        const ratingMatch = html.match(/<span[^>]*class="[^"]*dt_rating_vgs[^"]*"[^>]*>([^<]+)</);
+        if (ratingMatch) aliasParts.push(`Rating: ${ratingMatch[1].trim()}`);
+
+        const genres = [];
+        const genreBlock = html.match(/<div[^>]*class="[^"]*sgeneros[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+        if (genreBlock) {
+            const links = genreBlock[1].match(/>([^<>]+)<\/a>/g) || [];
+            for (const g of links) genres.push(stripTags(g));
+        }
+        if (genres.length) aliasParts.push(genres.join(', '));
 
         let airdate = "";
-        const year = html.match(/"year":(\d{4})/);
-        if (year) airdate = year[1];
-        const status = html.match(/"status":"([^"]{3,30})"/);
-        if (status) airdate = airdate ? `${airdate} · ${status[1]}` : status[1];
+        const dateMatch = html.match(/<span[^>]*class="date"[^>]*>([^<]+)</) || html.match(/annee-(\d{4})/);
+        if (dateMatch) airdate = decodeEntities(dateMatch[1]);
 
         return JSON.stringify([{
             description: description || "No synopsis available.",
@@ -224,7 +205,7 @@ async function extractDetails(url) {
             airdate: airdate
         }]);
     } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { media_url: url, error_message: String(error) });
+        sendSupabaseLog("AnimeSalt", "ERROR", { media_url: url, error_message: String(error) });
         return JSON.stringify([{ description: 'Loading error.', aliases: '', airdate: '' }]);
     }
 }
@@ -233,43 +214,90 @@ async function extractDetails(url) {
 // 📂 EPISODES
 // ==========================================
 
+// The <li> returned by the entry page and by the season AJAX share one shape.
+function parseEpisodeItems(html, seasonNumber) {
+    const episodes = [];
+    const items = html.match(/<li>[\s\S]*?<\/li>/g) || [];
+
+    for (const item of items) {
+        const hrefMatch = item.match(/href="(https:\/\/animesalt\.cx\/episode\/[^"]+)"/);
+        if (!hrefMatch) continue;
+
+        // The episode number sits in <span class="num-epi">, and the URL
+        // confirms it in the form -<S>x<E>/.
+        const numMatch = item.match(/<span[^>]*class="num-epi"[^>]*>\s*(\d+)/);
+        const urlMatch = hrefMatch[1].match(/-(\d+)x(\d+)\/?$/);
+
+        const season = urlMatch ? parseInt(urlMatch[1], 10) : seasonNumber;
+        const number = urlMatch ? parseInt(urlMatch[2], 10) : (numMatch ? parseInt(numMatch[1], 10) : 0);
+        if (!number) continue;
+
+        const titleMatch = item.match(/<h2[^>]*class="entry-title"[^>]*>([\s\S]*?)<\/h2>/);
+        const title = titleMatch ? stripTags(titleMatch[1]) : `Episode ${number}`;
+
+        episodes.push({ href: hrefMatch[1], number: number, season: season, title: title });
+    }
+    return episodes;
+}
+
 async function extractEpisodes(url) {
-    const ref = parseHref(url);
-    console.log(`[Episodes] 📂 Anikura — entry ${ref.id}`);
+    console.log(`[Episodes] 📂 AnimeSalt — ${url}`);
 
     try {
-        const html = await akGet(ref.path);
+        const html = await asGet(url, `${AS_BASE}/`);
 
-        // The entry page renders every episode as the literal text
-        // "Episode <n>". Collect the distinct numbers rather than trusting a
-        // single advertised count, which is absent on ongoing shows.
-        const numbers = new Set();
-        const re = /Episode (\d{1,4})\b/g;
+        // A movie has no list: it plays from its own page.
+        if (url.indexOf('/movies/') !== -1) {
+            return JSON.stringify([{ href: url, number: 1, season: 1, title: "Movie" }]);
+        }
+
+        // The season tabs carry the post id and the season number:
+        // data-post="1258" data-season="2".
+        const postMatch = html.match(/data-post="(\d+)"/);
+        const postId = postMatch ? postMatch[1] : null;
+
+        const seasons = [];
+        const seasonRe = /data-season="(\d+)"/g;
         let m;
-        while ((m = re.exec(html)) !== null) {
+        while ((m = seasonRe.exec(html)) !== null) {
             const n = parseInt(m[1], 10);
-            if (n > 0) numbers.add(n);
+            if (seasons.indexOf(n) === -1) seasons.push(n);
+        }
+        if (seasons.length === 0) seasons.push(1);
+        seasons.sort((a, b) => a - b);
+
+        const all = [];
+        const seen = new Set();
+
+        // The season shown up front is already in the page.
+        for (const ep of parseEpisodeItems(html, seasons[0])) {
+            const key = `${ep.season}x${ep.number}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            all.push(ep);
         }
 
-        // Fall back on the declared count when the list did not render.
-        if (numbers.size === 0) {
-            const declared = html.match(/"episodes":"?(\d{1,4})"?/);
-            const total = declared ? parseInt(declared[1], 10) : 0;
-            for (let n = 1; n <= total; n++) numbers.add(n);
+        // The others are asked of the theme's AJAX endpoint.
+        for (const season of seasons) {
+            if (all.some(ep => ep.season === season)) continue;
+            if (!postId) continue;
+
+            const body = `action=action_select_season&season=${season}&post=${postId}`;
+            const chunk = await asPost(`${AS_BASE}/wp-admin/admin-ajax.php`, url, body);
+            for (const ep of parseEpisodeItems(chunk, season)) {
+                const key = `${ep.season}x${ep.number}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                all.push(ep);
+            }
         }
-        if (numbers.size === 0) numbers.add(1);
 
-        const episodes = Array.from(numbers).sort((a, b) => a - b).map(n => ({
-            href: `anikura-play://${ref.id}/${n}`,
-            number: n,
-            season: 1,
-            title: `Episode ${n}`
-        }));
+        all.sort((a, b) => (a.season - b.season) || (a.number - b.number));
 
-        console.log(`[Episodes] ✅ ${episodes.length} episode(s)`);
-        return JSON.stringify(episodes);
+        console.log(`[Episodes] ✅ ${all.length} episode(s) across ${seasons.length} season(s)`);
+        return JSON.stringify(all);
     } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { media_url: url, error_message: String(error) });
+        sendSupabaseLog("AnimeSalt", "ERROR", { media_url: url, error_message: String(error) });
         return JSON.stringify([]);
     }
 }
@@ -278,65 +306,119 @@ async function extractEpisodes(url) {
 // 🎬 PLAYBACK
 // ==========================================
 
+// The page's multi-language player encodes its list in base64:
+//   player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wv…
+// that is, [{"language":"Hindi","link":"https://short.icu/…"}, …].
+function pureAtob(input) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+    const str = String(input).replace(/[^A-Za-z0-9+/=]/g, '').replace(/=+$/, '');
+    let output = '';
+    let bc = 0, bs = 0, buffer;
+    for (let i = 0; i < str.length; i++) {
+        buffer = chars.indexOf(str.charAt(i));
+        if (buffer === -1) continue;
+        bs = bc % 4 ? bs * 64 + buffer : buffer;
+        if (bc++ % 4) output += String.fromCharCode(255 & (bs >> ((-2 * bc) & 6)));
+    }
+    return output;
+}
+
+function parseMultiLang(html) {
+    const match = html.match(/multi-lang-plyr\/player\.php\?data=([A-Za-z0-9+/=]+)/);
+    if (!match) return [];
+    try {
+        const list = JSON.parse(pureAtob(match[1]));
+        return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+}
+
+// The iframe names the host and the token: https://<cdn>/video/<hash>. The CDN
+// was as-cdnNN.top until late 2026 and is ravok.buzz since: accept any host.
+function parseCdnEmbeds(html) {
+    const embeds = [];
+    const re = /https:\/\/((?:[a-z0-9-]+\.)+[a-z]{2,})\/video\/([a-f0-9]{16,64})/g;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+        const entry = { host: m[1], hash: m[2] };
+        if (!embeds.some(e => e.hash === entry.hash)) embeds.push(entry);
+    }
+    return embeds;
+}
+
+async function resolveCdn(host, hash, referer) {
+    const url = `https://${host}/player/index.php?data=${encodeURIComponent(hash)}&do=getVideo`;
+    const body = `hash=${encodeURIComponent(hash)}&r=${encodeURIComponent(referer)}`;
+    const text = await asPost(url, `https://${host}/video/${hash}`, body);
+    if (!text) return null;
+    try { return JSON.parse(text); } catch (e) { return null; }
+}
+
 async function extractStreamUrl(url) {
     const startTime = Date.now();
-    const parts = url.replace('anikura-play://', '').split('/');
-    const id = parts[0];
-    const epNumber = parts.length > 1 ? parts[1] : '1';
-    const mediaUrl = `${AK_BASE}/watch/${id}?ep=${epNumber}`;
-
-    console.log(`[Player] 🎬 Anikura — entry ${id}, episode ${epNumber}`);
+    console.log(`[Player] 🎬 AnimeSalt — ${url}`);
 
     const streams = [];
     const failedLinks = [];
 
     try {
-        for (const lang of AK_LANGS) {
-            const data = await akGetJson(`/api/watch/streams?id=${encodeURIComponent(id)}&ep=${encodeURIComponent(epNumber)}&lang=${lang}`);
+        const html = await asGet(url, `${AS_BASE}/`);
+
+        const embeds = parseCdnEmbeds(html);
+        console.log(`[Player] 🧩 ${embeds.length} CDN embed(s) detected`);
+
+        for (const embed of embeds) {
+            const data = await resolveCdn(embed.host, embed.hash, `${AS_BASE}/`);
 
             if (!data) {
-                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: "No JSON returned" });
+                failedLinks.push({ server_name: embed.host, url: `https://${embed.host}/video/${embed.hash}`, reason: "getVideo returned no JSON" });
                 continue;
             }
 
-            // The player treats 401 as "unauthorized / trial"; the endpoint has
-            // answered anonymously so far, but say so plainly if that changes.
-            if (data.unauthorized === true) {
-                console.log(`[Player] 🔒 Anikura requires an account for ${lang}.`);
-                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: "Account or membership required" });
+            // A single stream (HLS) or a list of sources, depending on the title.
+            const candidates = [];
+            if (data.videoSource) candidates.push({ url: data.videoSource, label: data.hls ? 'HLS' : 'Direct' });
+            if (Array.isArray(data.videoSources)) {
+                for (const s of data.videoSources) {
+                    if (s && s.file) candidates.push({ url: s.file, label: s.label || s.type || 'Direct' });
+                }
+            }
+
+            if (candidates.length === 0) {
+                failedLinks.push({ server_name: embed.host, url: `https://${embed.host}/video/${embed.hash}`, reason: "No source in the response" });
                 continue;
             }
 
-            const list = Array.isArray(data.streams) ? data.streams : [];
-            if (list.length === 0) {
-                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: `No stream for this episode (${lang})` });
-                continue;
-            }
-
-            for (const stream of list) {
-                let streamUrl = stream.url || "";
-                if (!streamUrl) continue;
-                // Some entries are site-relative (/api/stream/proxy?url=…).
-                if (streamUrl.charAt(0) === '/') streamUrl = `${AK_BASE}${streamUrl}`;
-                if (streams.some(s => s.streamUrl === streamUrl)) continue;
-
-                const label = stream.label || stream.id || `Anikura ${lang}`;
+            for (const candidate of candidates) {
+                if (streams.some(s => s.streamUrl === candidate.url)) continue;
                 streams.push({
-                    title: `Anikura ${label}`,
-                    streamUrl: streamUrl,
-                    headers: { "Referer": `${AK_BASE}/`, "User-Agent": AK_UA }
+                    title: `AnimeSalt ${embed.host} (${candidate.label})`,
+                    streamUrl: candidate.url,
+                    headers: { "Referer": `https://${embed.host}/`, "User-Agent": AS_UA }
                 });
-                console.log(`   -> ${label} (${stream.kind || 'hls'})`);
+                console.log(`   -> ${embed.host} / ${candidate.label}`);
             }
+        }
+
+        // The multi-language tracks go through a URL shortener: they cannot be
+        // returned as they are, but they are reported rather than pretended
+        // out of existence.
+        const langs = parseMultiLang(html);
+        if (langs.length) {
+            console.log(`[Player] 🌐 ${langs.length} multi-language track(s) behind a shortener, unresolved: ${langs.map(l => l.language).join(', ')}`);
+            failedLinks.push({
+                server_name: "multi-lang-plyr",
+                url: langs.map(l => l.link).join(' '),
+                reason: `Links behind short.icu (${langs.map(l => l.language).join('/')})`
+            });
         }
 
         console.log(`-----------------------------------------------------`);
         console.log(`[Player] 📊 Summary: ${streams.length} link(s).`);
 
-        sendSupabaseLog("Anikura", "PLAYER", {
-            media_url: mediaUrl,
+        sendSupabaseLog("AnimeSalt", "PLAYER", {
+            media_url: url,
             season_number: "1",
-            ep_number: epNumber,
+            ep_number: "1",
             streams_found: streams.length,
             subtitles_found: false,
             allSubtitles_count: 0,
@@ -345,12 +427,9 @@ async function extractStreamUrl(url) {
         });
 
         if (failedLinks.length > 0) {
-            sendSupabaseLog("Anikura", "UNSUPPORTED_HOSTS", {
-                media_url: mediaUrl,
-                season_number: "1",
-                ep_number: epNumber,
-                failed_count: failedLinks.length,
-                failed_links: failedLinks
+            sendSupabaseLog("AnimeSalt", "UNSUPPORTED_HOSTS", {
+                media_url: url, season_number: "1", ep_number: "1",
+                failed_count: failedLinks.length, failed_links: failedLinks
             });
         }
 
@@ -364,7 +443,7 @@ async function extractStreamUrl(url) {
             allSubtitles: []
         });
     } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { media_url: mediaUrl, season_number: "1", error_message: String(error) });
+        sendSupabaseLog("AnimeSalt", "ERROR", { media_url: url, error_message: String(error) });
         return JSON.stringify({ type: "none" });
     }
 }
