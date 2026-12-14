@@ -1,24 +1,28 @@
 {
-  "sourceName": "Anikura",
-  "iconUrl": "https://www.anikura.club/anikura-mark.png",
+  "sourceName": "AnimeKai (Unoriginal)",
+  "iconUrl": "https://animekaitv.to/favicon.ico",
   "author": {
-    "name": "MXFia19",
-    "icon": "https://i.pinimg.com/1200x/89/78/33/89783349d3270e4ab071db9a038db8ea.jpg",
-    "url": "https://github.com/MXFia19"
+    "name": "Yuzono AnikotoTheme"
   },
-  "version": "1.0.1",
+  "version": "1.0.0",
   "language": "English",
   "streamType": "HLS",
   "quality": "1080p",
-  "baseUrl": "https://anikura.club/",
-  "searchBaseUrl": "https://anikura.club/library?q=",
+  "baseUrl": "https://animekaitv.to/",
+  "searchBaseUrl": "https://animekaitv.to/",
   "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/007/source.js",
   "type": "anime",
-  "downloadSupport": true,
   "asyncJS": true,
-  "softsub": false,
+  "softsub": true,
+  "downloadSupport": false,
   "supportsSora": true,
   "supportsLuna": true,
-  "changelog": "recherche via /library?q= (l'ancienne /search redirige), domaine sans www",
-  "id": "jKuZ6"
+  "supportsMojuru": true,
+  "supportsDartotsu": true,
+  "supportsAnymex": true,
+  "supportsTsumi": true,
+  "supportsHiyoku": true,
+  "supportsShirox": true,
+  "supportsEclipse": true,
+  "id": "animekai-unoriginal-local"
 }

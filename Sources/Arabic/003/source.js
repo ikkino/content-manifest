@@ -1,106 +1,168 @@
-const BASE_URL = "https://ristoanime.me";
-const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-
-async function getText(url, referer) {
-    const response = await fetchv2(url, {
-        "User-Agent": USER_AGENT,
-        "Referer": referer || BASE_URL + "/"
-    });
-    return response.text();
-}
-
-function text(value) {
-    return value.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim();
-}
-
-function absoluteUrl(url) {
-    return url.startsWith("http") ? url : BASE_URL + (url.startsWith("/") ? url : "/" + url);
-}
-
 async function searchResults(keyword) {
     try {
-        const html = await getText(BASE_URL + "/?s=" + encodeURIComponent(keyword));
+        const encodedKeyword = encodeURIComponent(keyword);
+        const response = await soraFetch(`https://ristoanime.co/?s=${encodedKeyword}`);
+        const html = await response.text();
+
+        const regex = /<div class="MovieItem">[\s\S]*?<a href="([^"]+)"[\s\S]*?background-image:\s*url\(([^)]+)\)[\s\S]*?<h4>(.*?)<\/h4>/g;
+
         const results = [];
-        const pattern = /<div[^>]+class=["'][^"']*\bMovieItem\b[^"']*["'][^>]*>\s*<a[^>]+href=["']([^"']+)["'][^>]*>[\s\S]*?<div[^>]+class=["'][^"']*\bposter\b[^"']*["'][^>]+(?:style|data-style)=["'][^"']*?url\(([^)]+)\)[^"']*["'][^>]*>[\s\S]*?<h4[^>]*>([\s\S]*?)<\/h4>/gi;
         let match;
 
-        while ((match = pattern.exec(html)) !== null) {
+        while ((match = regex.exec(html)) !== null) {
             results.push({
-                title: text(match[3]),
-                image: absoluteUrl(match[2].replace(/["']/g, "").trim()),
-                href: absoluteUrl(match[1])
+                title: match[3].trim(),
+                image: match[2].trim(),
+                href: match[1].trim()
             });
         }
 
+        console.log(results);
         return JSON.stringify(results);
     } catch (error) {
-        console.log("Risto Anime search error: " + error);
-        return JSON.stringify([]);
+        console.log("Fetch error in searchResults: " + error);
+        return JSON.stringify([{ title: "Error", image: "", href: "" }]);
     }
 }
 
 async function extractDetails(url) {
     try {
-        const html = await getText(url);
-        const description = text((html.match(/<div[^>]+class=["'][^"']*\bStoryArea\b[^"']*["'][^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i) || [, ""])[1]) || "No description available";
-        const airdate = text((html.match(/تاريخ الاصدار\s*:[\s\S]{0,200}?<a[^>]*>([\s\S]*?)<\/a>/i) || [, ""])[1]) || "Unknown";
+        const response = await soraFetch(url);
+        const html = await response.text();
 
-        return JSON.stringify([{
-            description: description,
-            aliases: "N/A",
-            airdate: airdate
-        }]);
+        const descriptionMatch = html.match(/<div class="StoryArea">[\s\S]*?<p>(.*?)<\/p>/);
+        const description = descriptionMatch ? descriptionMatch[1].trim() : 'No description available';
+
+        const aliasesMatch = html.match(/<h1 class="PostTitle">[\s\S]*?<a[^>]*>(.*?)<\/a>/);
+        const aliases = aliasesMatch ? aliasesMatch[1].trim() : 'No aliases available';
+
+        const airdateMatch = html.match(/<li>\s*<div class="icon">\s*<i class="far fa-calendar"><\/i>\s*<\/div>\s*<span>\s*تاريخ الاصدار\s*:\s*<\/span>\s*<a[^>]*>\s*(\d{4})\s*<\/a>/);
+        const airdate = airdateMatch ? `Aired: ${airdateMatch[1].trim()}` : 'Aired: Unknown';
+
+        const transformedResults = [{
+            description,
+            aliases,
+            airdate
+        }];
+
+        return JSON.stringify(transformedResults);
     } catch (error) {
-        console.log("Risto Anime details error: " + error);
-        return JSON.stringify([]);
+        console.log('Details error:', error);
+        return JSON.stringify([{
+            description: 'Error loading description',
+            aliases: 'No aliases available',
+            airdate: 'Aired: Unknown'
+        }]);
     }
 }
 
 async function extractEpisodes(url) {
     try {
-        const html = await getText(url);
+        const response = await soraFetch(url);
+        const html = await response.text();
+
+        const episodeRegex = /<a href="([^"]+)">\s*الحلقة\s*<em>(\d+)<\/em>\s*<\/a>/g;
         const episodes = [];
-        const pattern = /<a[^>]+href=["']([^"']+)["'][^>]*>\s*الحلقة\s*<em>\s*(\d+)\s*<\/em>/gi;
         let match;
 
-        while ((match = pattern.exec(html)) !== null) {
-            const episodeUrl = absoluteUrl(match[1]);
+        while ((match = episodeRegex.exec(html)) !== null) {
+            const href = match[1].trim();
+            const number = match[2].trim();
+
             episodes.push({
-                href: episodeUrl.endsWith("/watch/") ? episodeUrl : episodeUrl + (episodeUrl.endsWith("/") ? "watch/" : "/watch/"),
-                number: Number(match[2])
+                href: `${href}watch/`,
+                number: Number(number)
             });
         }
 
-        episodes.sort((a, b) => a.number - b.number);
+        if (episodes.length > 0 && episodes[0].number !== "1") {
+            episodes.reverse();
+        }
+
         return JSON.stringify(episodes);
     } catch (error) {
-        console.log("Risto Anime episodes error: " + error);
+        console.log("Fetch error in extractEpisodes:", error);
         return JSON.stringify([]);
     }
 }
 
 async function extractStreamUrl(url) {
+    console.log("Ristoanime URL: " + url);
+
     try {
-        const html = await getText(url);
-        const providerMatch = html.match(/data-watch=["']([^"']*vidmoly[^"']+)["']/i)
-            || html.match(/<iframe[^>]+src=["']([^"']*vidmoly[^"']+)["']/i);
-        if (!providerMatch) return JSON.stringify({ streams: [], subtitles: "" });
+        const response = await soraFetch(url);
+        const html = await response.text();
 
-        const providerUrl = providerMatch[1].replace(/&amp;/g, "&");
-        const providerHtml = await getText(providerUrl, url);
-        const streamMatch = providerHtml.match(/\bsources\s*:\s*\[\s*\{\s*file\s*:\s*["'](https?:\/\/[^"']+\.m3u8\?[^"']+)["']/i);
-        if (!streamMatch) return JSON.stringify({ streams: [], subtitles: "" });
+        // Grab the active hoster embed (first data-watch entry)
+        const watchMatch = html.match(/data-watch="([^"]+)"/);
+        if (!watchMatch) {
+            console.log("No hoster embed found on watch page");
+            return JSON.stringify({ streams: [], subtitles: "" });
+        }
+        let embedUrl = watchMatch[1];
+        if (embedUrl.startsWith('//')) embedUrl = 'https:' + embedUrl;
 
-        return JSON.stringify({
-            streams: [{
-                title: "VidMoly",
-                streamUrl: streamMatch[1].replace(/&amp;/g, "&"),
-                headers: { "User-Agent": USER_AGENT }
-            }],
-            subtitles: ""
+        const hostMatch = embedUrl.match(/https?:\/\/([^\/]+)/);
+        const embedHost = hostMatch ? hostMatch[1] : 'vidmoly.net';
+
+        const embedRes = await soraFetch(embedUrl, {
+            headers: { 'Referer': url, 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' }
         });
+        const embedHtml = embedRes ? await embedRes.text() : "";
+
+        // vidmoly-style player: sources: [{ file: 'https://...master.m3u8?...' }]
+        const streams = [];
+        const fileRegex = /file\s*:\s*['"]([^'"]+\.m3u8[^'"]*)['"]/g;
+        let fm;
+        while ((fm = fileRegex.exec(embedHtml)) !== null) {
+            streams.push({
+                title: "Stream",
+                streamUrl: fm[1],
+                headers: {
+                    "Referer": "https://" + embedHost + "/",
+                    "Origin": "https://" + embedHost
+                }
+            });
+        }
+
+        if (streams.length === 0) {
+            console.log("No m3u8 found in embed page");
+            return JSON.stringify({ streams: [], subtitles: "" });
+        }
+
+        return JSON.stringify({ streams, subtitles: "" });
     } catch (error) {
-        console.log("Risto Anime stream error: " + error);
+        console.log('Fetch error in extractStreamUrl: ' + error);
         return JSON.stringify({ streams: [], subtitles: "" });
+    }
+}
+
+function decodeHTMLEntities(text) {
+    text = text.replace(/&#(\d+);/g, (match, dec) => String.fromCharCode(dec));
+    
+    const entities = {
+        '&quot;': '"',
+        '&amp;': '&',
+        '&apos;': "'",
+        '&lt;': '<',
+        '&gt;': '>'
+    };
+    
+    for (const entity in entities) {
+        text = text.replace(new RegExp(entity, 'g'), entities[entity]);
+    }
+
+    return text;
+}
+
+async function soraFetch(url, options = { headers: {}, method: 'GET', body: null }) {
+    try {
+        return await fetchv2(url, options.headers ?? {}, options.method ?? 'GET', options.body ?? null);
+    } catch(e) {
+        try {
+            return await fetch(url, options);
+        } catch(error) {
+            return null;
+        }
     }
 }

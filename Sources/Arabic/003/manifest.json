@@ -1,23 +1,21 @@
 {
-  "sourceName": "Risto Anime",
-  "iconUrl": "https://ristoanime.me/favicon.ico",
+  "sourceName": "RistoAnime",
+  "iconUrl": "https://git.luna-app.eu/ibro/services/raw/branch/main/ristoanime/icon.png",
   "author": {
-    "name": "Cheikh Hachem",
-    "icon": "https://avatars.githubusercontent.com/u/255023163?v=4",
-    "url": "https://github.com/cheikhhachem"
+    "name": "xdfkenny",
+    "icon": "https://yt3.googleusercontent.com/NHr6Y6qhYIUeoyIBdgeEYArXI1_ebVcLAuf562jPB6WSFTunOwPVuWC90eAG1zmeD6_Wy9_0mTs=s160-c-k-c0x00ffffff-no-rj",
+    "url": "https://github.com/xdfkenny"
   },
-  "version": "1.0.1",
+  "version": "2.0.6",
   "language": "Arabic",
-  "languageType": [
-    "Subbed"
-  ],
-  "streamType": "HLS",
+  "streamType": "MP4",
   "quality": "1080p",
-  "baseUrl": "https://ristoanime.me",
-  "searchBaseUrl": "https://ristoanime.me/?s=%s",
+  "baseUrl": "https://ristoanime.org/",
+  "searchBaseUrl": "https://ristoanime.org/?s=%s",
   "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Arabic/003/source.js",
-  "asyncJS": true,
   "type": "anime",
-  "downloadSupport": false,
-  "id": "jNkOf"
+  "asyncJS": true,
+  "softsub": true,
+  "scriptURL": "https://raw.githubusercontent.com/xdfkenny/xdfkenny-sora-modules/main/ristoanime/ristoanime.js",
+  "id": "mod_387660215"
 }

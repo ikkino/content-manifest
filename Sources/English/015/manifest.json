@@ -1,28 +1,22 @@
 {
-  "sourceName": "Peachify",
-  "iconUrl": "https://peachify.top/favicon.ico",
+  "sourceName": "Anizone",
+  "iconUrl": "https://git.luna-app.eu/ibro/services/raw/branch/main/anizone/icon.png",
   "author": {
-    "name": "50/50",
-    "icon": "https://files.catbox.moe/741wp7.png"
+    "name": "xdfkenny",
+    "icon": "https://yt3.googleusercontent.com/NHr6Y6qhYIUeoyIBdgeEYArXI1_ebVcLAuf562jPB6WSFTunOwPVuWC90eAG1zmeD6_Wy9_0mTs=s160-c-k-c0x00ffffff-no-rj",
+    "url": "https://github.com/xdfkenny"
   },
-  "version": "1.0.1",
+  "version": "2.0.1",
   "language": "English",
-  "languageType": [
-    "Native"
-  ],
   "streamType": "HLS",
   "quality": "1080p",
-  "baseUrl": "https://peachify.top/",
-  "searchBaseUrl": "https://peachify.top/",
+  "baseUrl": "https://anizone.to/",
+  "searchBaseUrl": "https://anizone.to/anime?search=%s",
   "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/015/source.js",
-  "type": "shows/movies/anime",
+  "type": "anime",
+  "note": "Use default (Apple Player) or external player to watch the streams (e.g. VLC).",
   "asyncJS": true,
   "softsub": true,
-  "downloadSupport": false,
-  "supportsSora": true,
-  "supportsLuna": true,
-  "supportsTsumi": true,
-  "supportsHiyoku": true,
-  "supportsEclipse": true,
-  "id": "mod_1741430395"
+  "scriptURL": "https://raw.githubusercontent.com/xdfkenny/xdfkenny-sora-modules/main/anizone/anizone.js",
+  "id": "mod_205761093"
 }

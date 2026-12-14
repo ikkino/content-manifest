@@ -1,24 +1,24 @@
 {
-  "sourceName": "Aniclipse",
-  "iconUrl": "https://aniclipse.com/logo/aniclipse-icon-192.png",
+  "sourceName": "Anikura",
+  "iconUrl": "https://www.anikura.club/anikura-mark.png",
   "author": {
     "name": "MXFia19",
     "icon": "https://i.pinimg.com/1200x/89/78/33/89783349d3270e4ab071db9a038db8ea.jpg",
     "url": "https://github.com/MXFia19"
   },
-  "version": "1.1.0",
+  "version": "1.0.1",
   "language": "English",
   "streamType": "HLS",
   "quality": "1080p",
-  "baseUrl": "https://aniclipse.com/",
-  "searchBaseUrl": "https://aniclipse.com/",
+  "baseUrl": "https://anikura.club/",
+  "searchBaseUrl": "https://anikura.club/library?q=",
   "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/English/014/source.js",
   "type": "anime",
   "downloadSupport": true,
   "asyncJS": true,
-  "softsub": true,
+  "softsub": false,
   "supportsSora": true,
   "supportsLuna": true,
-  "changelog": "réécrit pour la nouvelle API d'aniclipse (identifiants « mid », serveurs kaze/hoshi en VO et VF, sous-titres)",
-  "id": "j0y3E"
+  "changelog": "recherche via /library?q= (l'ancienne /search redirige), domaine sans www",
+  "id": "jKuZ6"
 }

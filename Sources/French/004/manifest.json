@@ -1,0 +1,25 @@
+{
+  "sourceName": "Movix",
+  "iconUrl": "https://movix.online/movix.png",
+  "author": {
+    "name": "xdfkenny & MXFia19",
+    "icon": "https://yt3.googleusercontent.com/NHr6Y6qhYIUeoyIBdgeEYArXI1_ebVcLAuf562jPB6WSFTunOwPVuWC90eAG1zmeD6_Wy9_0mTs=s160-c-k-c0x00ffffff-no-rj",
+    "url": "https://github.com/xdfkenny"
+  },
+  "version": "2.0.19",
+  "language": "French",
+  "streamType": "HLS/MP4",
+  "quality": "1080p",
+  "baseUrl": "https://movix.cloud/",
+  "searchBaseUrl": "https://api.themoviedb.org/3/search/",
+  "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/French/004/source.js",
+  "type": "anime/shows/movies",
+  "downloadSupport": true,
+  "asyncJS": true,
+  "softsub": false,
+  "supportsSora": true,
+  "supportsLuna": true,
+  "changelog": "anime now queries the anime probe AND all standard sources in parallel (more links); filemoon fully local + PoW worker offload with fallback; skip hanging hosts -> faster",
+  "scriptURL": "https://raw.githubusercontent.com/xdfkenny/xdfkenny-sora-modules/main/movix/movix.js",
+  "id": "mod_1600537969"
+}

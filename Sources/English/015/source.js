@@ -1,337 +1,247 @@
-// Sora module for Peachify using enc-dec.app API
+// AniZone module v2.0.0 — rebuilt for the Laravel Livewire/Alpine front-end.
+// Search/detail/episode data is embedded server-side as Alpine `items: JSON.parse('...')`
+// payloads (6-char anime codes, e.g. /anime/xcve2ypo/1); stream is a Vidstack player
+// payload on the watch page. All scraping = indexOf/substring/regex, no DOM APIs.
 
 async function searchResults(keyword) {
     try {
-        let transformedResults = [];
-
-        const keywordGroups = {
-            trending: ["!trending", "!hot", "!tr", "!!"],
-            topRatedMovie: ["!top-rated-movie", "!topmovie", "!tm", "??"],
-            topRatedTV: ["!top-rated-tv", "!toptv", "!tt", "::"],
-            popularMovie: ["!popular-movie", "!popmovie", "!pm", ";;"],
-            popularTV: ["!popular-tv", "!poptv", "!pt", "++"],
-        };
-
-        const skipTitleFilter = Object.values(keywordGroups).flat();
-        const shouldFilter = !matchesKeyword(keyword, skipTitleFilter);
-
         const encodedKeyword = encodeURIComponent(keyword);
-        let baseUrlTemplate = null;
+        const responseText = await soraFetch(`https://anizone.to/anime?search=${encodedKeyword}`);
+        const html = await responseText.text();
 
-        if (matchesKeyword(keyword, keywordGroups.trending)) {
-            baseUrlTemplate = (page) => `https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/trending/all/week?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}`)}&simple=true`;
-        } else if (matchesKeyword(keyword, keywordGroups.topRatedMovie)) {
-            baseUrlTemplate = (page) => `https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/movie/top_rated?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}`)}&simple=true`;
-        } else if (matchesKeyword(keyword, keywordGroups.topRatedTV)) {
-            baseUrlTemplate = (page) => `https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/tv/top_rated?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}`)}&simple=true`;
-        } else if (matchesKeyword(keyword, keywordGroups.popularMovie)) {
-            baseUrlTemplate = (page) => `https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/movie/popular?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}`)}&simple=true`;
-        } else if (matchesKeyword(keyword, keywordGroups.popularTV)) {
-            baseUrlTemplate = (page) => `https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/tv/popular?api_key=9801b6b0548ad57581d111ea690c85c8&include_adult=false&page=${page}`)}&simple=true`;
-        } else {
-            baseUrlTemplate = (page) => `https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/search/multi?api_key=9801b6b0548ad57581d111ea690c85c8&query=${encodedKeyword}&include_adult=false&page=${page}`)}&simple=true`;
+        const results = [];
+
+        const items = extractAlpineJson(html, "items");
+        if (items && items.length) {
+            for (const item of items) {
+                const title = item.main_title || pickTitle(item.title_list) || 'Unknown';
+                let href = String(item.url || `https://anizone.to/anime/${item.slug || ''}`);
+                href = href.replace(/^http:\/\//i, 'https://');
+                const image = item.cover || '';
+                if (!href || !/anizone\.to\/anime\//.test(href)) continue;
+                results.push({ title: String(title).trim(), image: image, href: href });
+            }
         }
 
-        let dataResults = [];
-
-        if (baseUrlTemplate) {
-            const pagePromises = Array.from({ length: 5 }, (_, i) =>
-                soraFetch(baseUrlTemplate(i + 1)).then(r => r.json())
-            );
-            const pages = await Promise.all(pagePromises);
-            dataResults = pages.flatMap(p => p.results || []);
-        }
-
-        if (dataResults.length > 0) {
-            transformedResults = transformedResults.concat(
-                dataResults
-                    .map(result => {
-                        if (result.media_type === "movie" || result.title) {
-                            return {
-                                title: result.title || result.name || result.original_title || result.original_name || "Untitled",
-                                image: result.poster_path ? `https://image.tmdb.org/t/p/w500${result.poster_path}` : "",
-                                href: `movie/${result.id}`,
-                            };
-                        } else if (result.media_type === "tv" || result.name) {
-                            return {
-                                title: result.name || result.title || result.original_name || result.original_title || "Untitled",
-                                image: result.poster_path ? `https://image.tmdb.org/t/p/w500${result.poster_path}` : "",
-                                href: `tv/${result.id}/1/1`,
-                            };
-                        }
-                    })
-                    .filter(Boolean)
-                    .filter(result => result.title !== "Overflow")
-                    .filter(result => result.title !== "My Marriage Partner Is My Student, a Cocky Troublemaker")
-                    .filter(r => !shouldFilter || r.title.toLowerCase().includes(keyword.toLowerCase()))
-            );
-        }
-
-        console.log("Transformed Results: " + JSON.stringify(transformedResults));
-        return JSON.stringify(transformedResults);
+        console.log(`[AniZone] search "${keyword}" -> ${results.length} results`);
+        return JSON.stringify(results);
     } catch (error) {
-        console.log("Fetch error in searchResults: " + error);
-        return JSON.stringify([{ title: "Error", image: "", href: "" }]);
+        console.log('Fetch error in searchResults: ' + error);
+        return JSON.stringify([{ title: 'Error', image: '', href: '' }]);
     }
-}
-
-function matchesKeyword(keyword, commands) {
-    const lower = keyword.toLowerCase();
-    return commands.some(cmd => lower.startsWith(cmd.toLowerCase()));
 }
 
 async function extractDetails(url) {
     try {
-        if (url.includes('movie')) {
-            const match = url.match(/movie\/([^\/]+)/);
-            if (!match) throw new Error("Invalid URL format");
+        const response = await soraFetch(url);
+        const htmlText = await response.text();
 
-            const movieId = match[1];
-            const responseText = await soraFetch(`https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/movie/${movieId}?api_key=ad301b7cc82ffe19273e55e4d4206885`)}&simple=true`);
-            const data = await responseText.json();
+        const descriptionMatch = htmlText.match(/<h3 class="sr-only">Synopsis<\/h3>\s*<div>([\s\S]*?)<\/div>/);
+        const description = descriptionMatch ? descriptionMatch[1].replace(/\s+/g, ' ').trim() : 'No description available';
 
-            const transformedResults = [{
-                description: data.overview || 'No description available',
-                aliases: `Duration: ${data.runtime ? data.runtime + " minutes" : 'Unknown'}`,
-                airdate: `Released: ${data.release_date ? data.release_date : 'Unknown'}`
-            }];
+        const yearMatch = htmlText.match(/<span class="inline-block">(\d{4})<\/span>/);
+        const airdate = yearMatch ? `Released: ${yearMatch[1]}` : 'Released: Unknown';
 
-            return JSON.stringify(transformedResults);
-        } else if (url.includes('tv')) {
-            const match = url.match(/tv\/([^\/]+)/);
-            if (!match) throw new Error("Invalid URL format");
+        const typeMatch = htmlText.match(/<span class="inline-block">(TV Series|Movie|ONA|OVA|Special|Music Video|TV Special|Web|Other)<\/span>/);
+        const mediaType = typeMatch ? typeMatch[1].trim() : 'Unknown';
 
-            const showId = match[1];
-            const responseText = await soraFetch(`https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/tv/${showId}?api_key=ad301b7cc82ffe19273e55e4d4206885`)}&simple=true`);
-            const data = await responseText.json();
+        const statusMatch = htmlText.match(/<span class="inline-block">(Completed|Ongoing|Upcoming)<\/span>/);
+        const status = statusMatch ? statusMatch[1].trim() : 'Unknown';
 
-            const transformedResults = [{
-                description: data.overview || 'No description available',
-                aliases: `Duration: ${data.episode_run_time && data.episode_run_time.length ? data.episode_run_time.join(', ') + " minutes" : 'Unknown'}`,
-                airdate: `Aired: ${data.first_air_date ? data.first_air_date : 'Unknown'}`
-            }];
+        const items = extractAlpineJson(htmlText, "items");
+        const episodeCount = items && items.length ? items.length : 'Unknown';
 
-            console.log(JSON.stringify(transformedResults));
-            return JSON.stringify(transformedResults);
-        } else {
-            throw new Error("Invalid URL format");
+        const genreRegex = /href="https:\/\/anizone\.to\/tag\/[^"]+" title="([^"]+)"/g;
+        let genreList = [];
+        let match;
+        while ((match = genreRegex.exec(htmlText)) !== null) {
+            if (genreList.indexOf(match[1].trim()) === -1) genreList.push(match[1].trim());
         }
+
+        const aliases = `
+Type: ${mediaType}
+Status: ${status}
+Episodes: ${episodeCount}
+Genres: ${genreList.join(', ') || 'Unknown'}
+        `.trim();
+
+        const transformedResults = [{
+            description,
+            aliases,
+            airdate
+        }];
+
+        console.log(transformedResults);
+        return JSON.stringify(transformedResults);
     } catch (error) {
         console.log('Details error: ' + error);
         return JSON.stringify([{
             description: 'Error loading description',
-            aliases: 'Duration: Unknown',
-            airdate: 'Aired/Released: Unknown'
+            aliases: 'Unknown',
+            airdate: 'Unknown'
         }]);
     }
 }
 
 async function extractEpisodes(url) {
     try {
-        if (url.includes('movie')) {
-            const match = url.match(/movie\/([^\/]+)/);
-            if (!match) throw new Error("Invalid URL format");
+        const response = await soraFetch(url);
+        const html = await response.text();
 
-            const movieId = match[1];
-            const movie = [
-                { href: `/movie/${movieId}`, number: 1, title: "Full Movie" }
-            ];
+        const items = extractAlpineJson(html, "items");
+        const episodes = [];
 
-            console.log(movie);
-            return JSON.stringify(movie);
-        } else if (url.includes('tv')) {
-            const match = url.match(/tv\/([^\/]+)\/([^\/]+)\/([^\/]+)/);
-            if (!match) throw new Error("Invalid URL format");
-
-            const showId = match[1];
-
-            const showResponseText = await soraFetch(`https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/tv/${showId}?api_key=ad301b7cc82ffe19273e55e4d4206885`)}&simple=true`);
-            const showData = await showResponseText.json();
-
-            let allEpisodes = [];
-            for (const season of showData.seasons) {
-                const seasonNumber = season.season_number;
-                if (seasonNumber === 0) continue;
-
-                const seasonResponseText = await soraFetch(`https://post-eosin.vercel.app/api/proxy?url=${encodeURIComponent(`https://api.themoviedb.org/3/tv/${showId}/season/${seasonNumber}?api_key=ad301b7cc82ffe19273e55e4d4206885`)}&simple=true`);
-                const seasonData = await seasonResponseText.json();
-
-                if (seasonData.episodes && seasonData.episodes.length) {
-                    const episodes = seasonData.episodes.map(episode => ({
-                        href: `/tv/${showId}/${seasonNumber}/${episode.episode_number}`,
-                        number: episode.episode_number,
-                        title: episode.name || ""
-                    }));
-                    allEpisodes = allEpisodes.concat(episodes);
-                }
+        if (items && items.length) {
+            for (const item of items) {
+                const num = parseInt(item.slug, 10);
+                const number = isNaN(num) ? (episodes.length + 1) : num;
+                let href = String(item.url || `${url}/${number}`);
+                href = href.replace(/^http:\/\//i, 'https://');
+                const epTitle = (item.title_list && (item.title_list['1'] || item.title_list['5'] || item.title_list['8']))
+                    ? String(item.title_list['1'] || item.title_list['5'] || item.title_list['8']).trim()
+                    : `Episode ${number}`;
+                episodes.push({
+                    title: epTitle,
+                    href: href,
+                    number: number
+                });
             }
-
-            console.log(allEpisodes);
-            return JSON.stringify(allEpisodes);
         } else {
-            throw new Error("Invalid URL format");
+            // Fallback: old behaviour, derive from episode count if the JSON payload is absent
+            const episodeMatch = html.match(/>\s*(\d+)\s*Episodes?\s*</i);
+            const episodeCount = episodeMatch ? parseInt(episodeMatch[1], 10) : 0;
+            for (let i = 1; i <= episodeCount; i++) {
+                episodes.push({ title: `Episode ${i}`, href: `${url}/${i}`, number: i });
+            }
         }
+
+        console.log(`[AniZone] episodes: ${episodes.length}`);
+        return JSON.stringify(episodes);
     } catch (error) {
         console.log('Fetch error in extractEpisodes: ' + error);
         return JSON.stringify([]);
     }
 }
 
-function getQualityWeight(title) {
-    if (title.includes("2160p") || title.includes("4K")) return 2160;
-    if (title.includes("1080p")) return 1080;
-    if (title.includes("720p")) return 720;
-    if (title.includes("480p")) return 480;
-    if (title.includes("360p")) return 360;
-    if (title.includes("Auto")) return 1;
-    return 0;
-}
-
-async function extractStreamUrl(ID) {
+async function extractStreamUrl(url) {
     try {
-        let isMovie = ID.includes('movie');
-        let tmdbID, seasonNumber = "1", episodeNumber = "1";
-        let mediaType = "";
+        const response = await soraFetch(url);
+        const htmlText = await response.text();
 
-        const parts = ID.split('/').filter(Boolean);
-        if (isMovie) {
-            tmdbID = parts[parts.length - 1];
-            mediaType = "movie";
-        } else if (ID.includes('tv')) {
-            tmdbID = parts[1];
-            seasonNumber = parts[2];
-            episodeNumber = parts[3];
-            mediaType = "tv";
-        } else {
-            return JSON.stringify({ streams: [] });
+        const player = extractAlpineJson(htmlText, "vidstackPlayer");
+        let streamUrl = null;
+        let subtitleUrl = null;
+
+        if (player && player.src) {
+            streamUrl = String(player.src);
+            if (player.subtitles && player.subtitles.length) {
+                for (const sub of player.subtitles) {
+                    const label = String(sub.title || '');
+                    if (sub.file && !/song/i.test(label)) {
+                        subtitleUrl = String(sub.file);
+                        break;
+                    }
+                }
+            }
         }
 
-        const servers = [
-            {"label": "Wolf", "path": "air", "api": "https://usa.eat-peach.sbs"},
-            {"label": "Spider", "path": "holly", "api": "https://usa.eat-peach.sbs"},
-            {"label": "Iron", "path": "moviebox", "api": "https://uwu.eat-peach.sbs"},
-            {"label": "Multi", "path": "multi", "api": "https://usa.eat-peach.sbs"},
-            {"label": "Dark", "path": "net", "api": "https://uwu.eat-peach.sbs"},
-        ];
+        if (!streamUrl) {
+            const streamMatch = htmlText.match(/"(https:[^"]+\.m3u8)"/);
+            streamUrl = streamMatch ? streamMatch[1] : null;
+        }
 
-        const requestHeaders = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Origin": "https://peachify.top",
-            "Referer": "https://peachify.top/"
+        const result = {
+            streams: streamUrl ? [{ title: 'HLS', streamUrl: streamUrl }] : [],
+            stream: streamUrl,
+            subtitles: subtitleUrl ? [{ title: 'English', url: subtitleUrl }] : [],
+            subtitle: subtitleUrl || ''
         };
 
-        let streamObjects = [];
-        let allSubtitles = [];
-
-        const serverPromises = servers.map(async (server) => {
-            try {
-                const url = mediaType === "movie"
-                    ? `${server.api}/${server.path}/movie/${tmdbID}`
-                    : `${server.api}/${server.path}/tv/${tmdbID}/${seasonNumber}/${episodeNumber}`;
-
-                const response = await soraFetch(url, { headers: requestHeaders });
-                if (!response) return null;
-                const jsonRes = await response.json();
-                if (!jsonRes || !jsonRes.data) return null;
-
-                const dec_peachify = "https://enc-dec.app/api/dec-peachify";
-                const decResponse = await fetchv2(dec_peachify, { "Content-Type": "application/json" }, "POST", JSON.stringify({ text: jsonRes.data }));
-                const decData = await decResponse.json();
-
-                if (decData && decData.status === 200 && decData.result) {
-                    return {
-                        serverLabel: server.label,
-                        sources: decData.result.sources || [],
-                        subtitles: decData.result.subtitles || []
-                    };
-                }
-            } catch (err) {
-                console.log(`Error processing Peachify server ${server.label}: ${err.message}`);
-            }
-            return null;
-        });
-
-        const results = await Promise.all(serverPromises);
-
-        results.forEach(res => {
-            if (!res) return;
-            const { serverLabel, sources, subtitles } = res;
-
-            sources.forEach(src => {
-                if (src.url && !streamObjects.some(existing => existing.streamUrl === src.url)) {
-                    streamObjects.push({
-                        title: `[Peachify - ${serverLabel}] ${src.dub || 'HLS'}`,
-                        streamUrl: src.url,
-                        headers: {
-                            "Origin": "https://peachify.top",
-                            "Referer": "https://peachify.top/",
-                            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                            ...(src.headers || {})
-                        }
-                    });
-                }
-            });
-
-            subtitles.forEach(sub => {
-                if (sub.url && !allSubtitles.some(existing => existing.url === sub.url)) {
-                    allSubtitles.push(sub);
-                }
-            });
-        });
-
-        streamObjects.sort((a, b) => {
-            const weightA = getQualityWeight(a.title);
-            const weightB = getQualityWeight(b.title);
-            return weightB - weightA;
-        });
-
-        if (streamObjects.length === 0) {
-            const fallbackUrl = mediaType === "movie"
-                ? `https://vidlink.pro/movie/${tmdbID}`
-                : `https://vidlink.pro/tv/${tmdbID}/${seasonNumber}/${episodeNumber}`;
-            streamObjects.push({
-                title: "Peachify Backup",
-                streamUrl: fallbackUrl,
-                headers: { "Referer": "https://vidlink.pro/" }
-            });
-        }
-
-        const englishSubtitle = allSubtitles.find(sub => (sub.language || sub.lang || sub.label || '').toLowerCase() === 'english');
-        let subtitleUrl = englishSubtitle ? englishSubtitle.url : "";
-
-        if (subtitleUrl) {
-            subtitleUrl = `https://passthrough-worker.simplepostrequest.workers.dev/?url=${encodeURIComponent(subtitleUrl)}&type=vtt&referer=https%3A%2F%2Fpeachify.top%2F`;
-        }
-
-        return JSON.stringify({
-            streams: streamObjects,
-            subtitles: subtitleUrl
-        });
+        console.log(`[AniZone] stream: ${streamUrl ? 'found' : 'not found'}`);
+        return JSON.stringify(result);
     } catch (error) {
         console.log('Fetch error in extractStreamUrl: ' + error);
-        let fallbackUrl = "https://vidlink.pro/";
-        if (ID.includes('movie')) {
-            const mId = ID.replace('/movie/', '').replace('/', '');
-            fallbackUrl = `https://vidlink.pro/movie/${mId}`;
-        } else if (ID.includes('tv')) {
-            const parts = ID.split('/');
-            fallbackUrl = `https://vidlink.pro/tv/${parts[2]}/${parts[3]}/${parts[4]}`;
-        }
-        return JSON.stringify({ streams: [{ title: "Peachify Backup", streamUrl: fallbackUrl, headers: { Referer: "https://vidlink.pro/" } }], subtitles: "" });
+        return JSON.stringify({ streams: [], subtitles: [] });
     }
+}
+
+// Extracts and decodes an Alpine x-data payload, either as a property
+//   <name>: JSON.parse('ESCAPED_JSON')
+// or as a function-call argument
+//   <name>(JSON.parse('ESCAPED_JSON'))
+// Livewire escapes quotes as \u0022/\u0027 inside the attribute, so the first
+// unescaped "')" after the payload start marks its true end.
+function extractAlpineJson(html, name) {
+    try {
+        let marker = name + ": JSON.parse('";
+        let idx = html.indexOf(marker);
+        if (idx === -1) {
+            marker = name + "(JSON.parse('";
+            idx = html.indexOf(marker);
+        }
+        if (idx === -1) return null;
+        const start = idx + marker.length;
+        const end = html.indexOf("')", start);
+        if (end === -1) return null;
+        const raw = html.substring(start, end);
+        const decoded = decodeJsEscapes(raw);
+        return JSON.parse(decoded);
+    } catch (error) {
+        console.log('extractAlpineJson error: ' + error);
+        return null;
+    }
+}
+
+function decodeJsEscapes(str) {
+    try {
+        let out = '';
+        for (let i = 0; i < str.length; i++) {
+            const c = str[i];
+            if (c === '\\') {
+                const n = str[i + 1];
+                if (n === 'u') {
+                    const hex = str.substring(i + 2, i + 6);
+                    const code = parseInt(hex, 16);
+                    if (!isNaN(code)) {
+                        out += String.fromCharCode(code);
+                        i += 5;
+                    } else {
+                        out += c;
+                    }
+                } else if (n === 'n') { out += '\n'; i++; }
+                else if (n === 't') { out += '\t'; i++; }
+                else if (n === 'r') { out += '\r'; i++; }
+                else if (n === 'b') { out += '\b'; i++; }
+                else if (n === 'f') { out += '\f'; i++; }
+                else if (n === '/') { out += '/'; i++; }
+                else if (n === '\\') { out += '\\'; i++; }
+                else if (n === '"') { out += '"'; i++; }
+                else if (n === "'") { out += "'"; i++; }
+                else if (n !== undefined) { out += n; i++; }
+                else { out += c; }
+            } else {
+                out += c;
+            }
+        }
+        return out;
+    } catch (error) {
+        console.log('decodeJsEscapes error: ' + error);
+        return str;
+    }
+}
+
+function pickTitle(titleList) {
+    if (!titleList) return '';
+    return titleList['1'] || titleList['5'] || titleList['8'] || Object.values(titleList)[0] || '';
 }
 
 async function soraFetch(url, options = { headers: {}, method: 'GET', body: null }) {
-    const headers = options.headers || {};
-    if (!headers["User-Agent"]) {
-        headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-    }
     try {
-        return await fetchv2(url, headers, options.method || 'GET', options.body || null);
-    } catch (e) {
+        return await fetchv2(url, options.headers ?? {}, options.method ?? 'GET', options.body ?? null);
+    } catch(e) {
         try {
             return await fetch(url, options);
-        } catch (error) {
+        } catch(error) {
             return null;
         }
     }

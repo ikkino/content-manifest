@@ -1,370 +1,152 @@
-// ==========================================
-// ⚙️ SORA MODULE — ANIKURA
-// ==========================================
-// anikura.club is a Next.js App Router site with its own internal anime ids
-// (One Piece is 1642 there, not AniList's 21 — the two must never be confused).
-// Its record carries ani_id and mal_id, but the playback endpoint is keyed by
-// the internal id, so everything hangs off that.
-//
-//   1. Search    GET /library?q=<text>   (/search and /browse now redirect here)
-//                -> <a class="poster-link" href="/anime/<id>/<slug>"> with the
-//                   title in the img alt and the poster behind
-//                   /api/media/image?u=<url-encoded original>
-//   2. Entry     GET /anime/<id>/<slug>
-//                -> description in <meta name="description">, and the episode
-//                   list rendered as "Episode N"
-//   3. Streams   GET /api/watch/streams?id=<id>&ep=<n>&lang=<sub|dub>
-//                   header x-anikura-player: 1
-//                -> {streams:[{id,label,language,kind,url}], audioRelease, language}
-//
-// Note on /browse: it takes a ?q= parameter that the server ignores — every
-// query, including a nonsense one, returns the same 47-record default payload.
-// Only /library?q= (formerly /search?q=) actually searches. Verified by counter-example rather than
-// assumed.
-//
-// The site has accounts and a membership (/api/auth/me, /api/membership/me),
-// and the player code handles a 401 with a "trial" flag. Measured, though:
-// /api/watch/streams answers 200 with real streams and no credentials at all.
-// If that ever changes, the module returns "none" rather than a broken link.
-//
-// Stream urls come both absolute (anikura-stream-edge.anikura.workers.dev) and
-// site-relative (/api/stream/proxy?url=…); the relative ones are prefixed.
+const ANIKOTO_BASE = "https://animekaitv.to";
+const ANIKOTO_NAME = "AnimeKai (Unoriginal)";
 
-const AK_BASE = "https://anikura.club";
+async function anikotoText(url, headers) {
+  const response = await fetchv2(url, {
+    headers: {
+      "Accept": "text/html,application/xhtml+xml,application/json,*/*",
+      "Referer": ANIKOTO_BASE + "/",
+      "X-Requested-With": "XMLHttpRequest",
+      ...(headers || {})
+    }
+  });
+  if (!response.ok) throw new Error(`${ANIKOTO_NAME} HTTP ${response.status}`);
+  return response.text();
+}
 
-const AK_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+function rc4Base64Url(key, input) {
+  const s = Array.from({ length: 256 }, (_, i) => i);
+  const k = Array.from(String(key), (c) => c.charCodeAt(0));
+  let j = 0;
+  for (let i = 0; i < 256; i += 1) {
+    j = (j + s[i] + k[i % k.length]) & 255;
+    const tmp = s[i]; s[i] = s[j]; s[j] = tmp;
+  }
+  let i = 0; j = 0;
+  let binary = "";
+  for (const ch of String(input)) {
+    i = (i + 1) & 255;
+    j = (j + s[i]) & 255;
+    const tmp = s[i]; s[i] = s[j]; s[j] = tmp;
+    binary += String.fromCharCode(ch.charCodeAt(0) ^ s[(s[i] + s[j]) & 255]);
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
 
-const AK_LANGS = ["sub", "dub"];
+function exchange(input, from, to) {
+  return Array.from(String(input), (ch) => {
+    const index = from.indexOf(ch);
+    return index >= 0 ? to[index] : ch;
+  }).join("");
+}
 
-// ==========================================
-// 🗄️ SUPABASE TRACKER
-// ==========================================
-const SUPABASE_URL = "https://qyeisgowjisqbatrmqta.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_F68CBjFVPh71U0SdD9BQJg_UJgL9-Fj";
+function vrfEncrypt(value) {
+  let vrf = String(value);
+  vrf = exchange(vrf, "AP6GeR8H0lwUz1", "UAz8Gwl10P6ReH");
+  vrf = rc4Base64Url("ItFKjuWokn4ZpB", vrf);
+  vrf = rc4Base64Url("fOyt97QWFB3", vrf);
+  vrf = exchange(vrf, "1majSlPQd2M5", "da1l2jSmP5QM");
+  vrf = exchange(vrf, "CPYvHj09Au3", "0jHA9CPYu3v");
+  vrf = Array.from(vrf).reverse().join("");
+  vrf = rc4Base64Url("736y1uTJpBLUX", vrf);
+  return encodeURIComponent(btoa(vrf).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""));
+}
 
-async function sendSupabaseLog(moduleName, actionType, dataPayload) {
+function stripTags(html) {
+  return String(html || "").replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function decodeHtml(value) {
+  return String(value || "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+
+function showPath(href) {
+  const path = String(href || "").replace(ANIKOTO_BASE, "").split("?")[0];
+  return path.replace(/\/ep-\d+.*$/, "");
+}
+
+function titleFromPath(path) {
+  const slug = String(path || "").split("/watch/").pop() || "";
+  return slug
+    .replace(/-[a-z0-9]{5}$/i, "")
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase())
+    .trim();
+}
+
+async function searchResults(query) {
+  const html = await anikotoText(`${ANIKOTO_BASE}/filter?keyword=${encodeURIComponent(query)}&page=1&vrf=${vrfEncrypt(query)}`);
+  const seen = new Set();
+  const results = [];
+  const regex = /<a\b[^>]*href=["']([^"']*\/watch\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+  while ((match = regex.exec(html)) && results.length < 20) {
+    const path = showPath(match[1]);
+    if (!path || seen.has(path)) continue;
+    seen.add(path);
+    const block = match[2];
+    const rawTitle = decodeHtml((block.match(/class=["'][^"']*(?:name|title)[^"']*["'][^>]*>([^<]+)/i) || [])[1] || stripTags(block));
+    const title = /[a-z]{3,}/i.test(rawTitle) ? rawTitle : titleFromPath(path);
+    results.push({ title, href: JSON.stringify({ path, title }), image: ((block.match(/(?:data-src|src)=["']([^"']+)/i) || [])[1] || ""), source: ANIKOTO_NAME });
+  }
+  return results.filter((item) => item.title && item.href);
+}
+
+async function extractDetails(href) {
+  const data = JSON.parse(href);
+  const html = await anikotoText(ANIKOTO_BASE + data.path);
+  const id = (html.match(/data-id=["']([^"']+)/i) || [])[1] || (html.match(/data-tip=["']([^"']+)/i) || [])[1] || "";
+  const title = decodeHtml((html.match(/<h[12][^>]*class=["'][^"']*title[^"']*["'][^>]*>([^<]+)/i) || [])[1] || data.title || "");
+  const description = decodeHtml(stripTags((html.match(/<(?:div|p)[^>]*class=["'][^"']*(?:synopsis|description|content)[^"']*["'][^>]*>([\s\S]*?)<\/(?:div|p)>/i) || [])[1] || title));
+  return [{ title, description, aliases: id ? `${title}, ${id}` : title, airdate: "", href: JSON.stringify({ ...data, id }) }];
+}
+
+async function extractEpisodes(href) {
+  const data = JSON.parse(href);
+  let id = data.id;
+  if (!id) {
+    const detail = await extractDetails(href);
+    id = JSON.parse(detail[0].href).id;
+  }
+  if (!id) throw new Error(`${ANIKOTO_NAME}: missing anime id`);
+  const text = await anikotoText(`${ANIKOTO_BASE}/ajax/episode/list/${id}?vrf=${vrfEncrypt(id)}`, { "Referer": ANIKOTO_BASE + data.path });
+  const payload = JSON.parse(text);
+  const html = payload.result || "";
+  const episodes = [];
+  const regex = /<a\b([^>]*data-num=["'][^"']+["'][^>]*)>/gi;
+  let match;
+  while ((match = regex.exec(html))) {
+    const attrs = match[1];
+    const number = Number((attrs.match(/data-num=["']([^"']+)/i) || [])[1]);
+    const ids = (attrs.match(/data-ids=["']([^"']+)/i) || [])[1] || "";
+    const title = decodeHtml((html.slice(Math.max(0, match.index - 180), match.index).match(/<li[^>]*title=["']([^"']+)/i) || [])[1] || `Episode ${number}`);
+    if (Number.isFinite(number) && ids) {
+      episodes.push({ number, title, href: JSON.stringify({ ...data, id, number, ids }) });
+    }
+  }
+  return episodes.sort((lhs, rhs) => lhs.number - rhs.number);
+}
+
+async function extractStreamUrl(href) {
+  const data = JSON.parse(href);
+  const epPath = `${data.path}/ep-${data.number}`;
+  const text = await anikotoText(`${ANIKOTO_BASE}/ajax/server/list?servers=${encodeURIComponent(data.ids)}`, { "Referer": ANIKOTO_BASE + epPath });
+  const payload = JSON.parse(text);
+  const html = payload.result || "";
+  const serverIds = Array.from(html.matchAll(/data-link-id=["']([^"']+)["'][^>]*>([\s\S]*?)<\/(?:li|a)>/gi))
+    .map((match) => ({ id: match[1], name: stripTags(match[2]) }))
+    .filter((item) => item.id);
+  for (const server of serverIds.slice(0, 5)) {
     try {
-        const payload = { module: moduleName, action: actionType, data: dataPayload };
-        const headers = {
-            "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY,
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`, "Prefer": "return=minimal"
-        };
-        if (typeof fetchv2 !== 'undefined') {
-            await fetchv2(`${SUPABASE_URL}/rest/v1/app_logs`, headers, "POST", JSON.stringify(payload));
-        } else {
-            await fetch(`${SUPABASE_URL}/rest/v1/app_logs`, { method: "POST", headers: headers, body: JSON.stringify(payload) });
-        }
-    } catch (e) {
-        console.log(`[Tracker] 🚨 Failed to send to Supabase: ${e.message}`);
-    }
-}
-
-// ==========================================
-// 🌐 NETWORK
-// ==========================================
-
-async function soraFetch(url, options = { headers: {}, method: 'GET', body: null }) {
-    // The host expects every request to carry a User-Agent; fill one in when
-    // the caller did not set one.
-    const headers = options.headers || {};
-    if (!headers["User-Agent"]) headers["User-Agent"] = AK_UA;
-    try {
-        if (typeof fetchv2 !== 'undefined') {
-            return await fetchv2(url, headers, options.method ?? 'GET', options.body ?? null);
-        } else {
-            return await fetch(url, { ...options, headers: headers });
-        }
-    } catch (e) {
-        try { return await fetch(url, { ...options, headers: headers }); } catch (error) { return null; }
-    }
-}
-
-async function readBody(response) {
-    if (!response) return "";
-    if (typeof response.text === 'function') return await response.text();
-    if (typeof response.data === 'string') return response.data;
-    return "";
-}
-
-async function akGet(path) {
-    const headers = {
-        "User-Agent": AK_UA,
-        "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
-        "Referer": `${AK_BASE}/`
-    };
-    return await readBody(await soraFetch(`${AK_BASE}${path}`, { method: 'GET', headers: headers }));
-}
-
-async function akGetJson(path) {
-    const headers = {
-        "User-Agent": AK_UA,
-        "Accept": "application/json",
-        "Referer": `${AK_BASE}/`,
-        // The player identifies itself with this header; without it the route
-        // is less predictable.
-        "x-anikura-player": "1"
-    };
-    const body = await readBody(await soraFetch(`${AK_BASE}${path}`, { method: 'GET', headers: headers }));
-    if (!body) return null;
-    try { return JSON.parse(body); } catch (e) { return null; }
-}
-
-function decodeEntities(text) {
-    if (!text) return "";
-    return String(text)
-        .replace(/&#x27;|&#039;|&#39;|&rsquo;/g, "'")
-        .replace(/&quot;|&#34;/g, '"')
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
-        .replace(/&#(\d+);/g, (m, code) => String.fromCharCode(parseInt(code, 10)))
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
-// Posters are served through a resizing proxy that carries the original url in
-// its `u` parameter; hand the original to Sora so it caches a stable address.
-function unwrapPoster(src) {
-    if (!src) return "";
-    const match = src.match(/\/api\/media\/image\?u=([^"&]+)/);
-    if (match) {
-        try { return decodeURIComponent(match[1]); } catch (e) { /* keep the proxy */ }
-    }
-    if (src.charAt(0) === '/') return `${AK_BASE}${src}`;
-    return src;
-}
-
-// ==========================================
-// 🔍 SEARCH
-// ==========================================
-
-async function searchResults(keyword) {
-    console.log(`[Search] 🔍 Anikura — searching for "${keyword}"`);
-    try {
-        const html = await akGet(`/library?q=${encodeURIComponent(keyword)}`);
-
-        const results = [];
-        const seen = new Set();
-
-        // Every result is one <a class="poster-link …> block.
-        const blocks = String(html).split(/<a class="poster-link/).slice(1);
-        for (const block of blocks) {
-            const chunk = block.slice(0, 2000);
-
-            const hrefMatch = chunk.match(/href="(\/anime\/(\d+)\/[^"]+)"/);
-            if (!hrefMatch) continue;
-            const path = hrefMatch[1];
-            const id = hrefMatch[2];
-            if (seen.has(id)) continue;
-            seen.add(id);
-
-            const altMatch = chunk.match(/alt="([^"]*)"/);
-            const title = altMatch ? decodeEntities(altMatch[1]) : `Anikura ${id}`;
-
-            const srcMatch = chunk.match(/\bsrc="([^"]*)"/);
-            const image = unwrapPoster(srcMatch ? decodeEntities(srcMatch[1]) : "");
-
-            results.push({ title: title, image: image, href: `anikura://${path}` });
-        }
-
-        console.log(`[Search] ✅ ${results.length} result(s)`);
-        sendSupabaseLog("Anikura", "SEARCH", {
-            keyword: keyword,
-            results_count: results.length,
-            top_results: results.slice(0, 3).map(r => r.title)
-        });
-        return JSON.stringify(results);
-    } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { keyword: keyword, error_message: String(error) });
-        return JSON.stringify([]);
-    }
-}
-
-// ==========================================
-// 📖 DETAILS
-// ==========================================
-
-// href is `anikura:///anime/<id>/<slug>`; the play href is
-// `anikura-play://<id>/<episode>`.
-function parseHref(url) {
-    const rest = url.replace('anikura://', '');
-    const match = rest.match(/\/anime\/(\d+)\/(.*)$/);
-    if (match) return { id: match[1], path: rest };
-    return { id: rest.split('/')[0], path: rest };
-}
-
-async function extractDetails(url) {
-    const ref = parseHref(url);
-    console.log(`[Details] 📖 Anikura — ${ref.path}`);
-    sendSupabaseLog("Anikura", "DETAILS", { media_url: `${AK_BASE}${ref.path}` });
-
-    try {
-        const html = await akGet(ref.path);
-
-        const descMatch = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/)
-            || html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]*)"/);
-        const description = descMatch ? decodeEntities(descMatch[1]) : "";
-
-        const aliasParts = [];
-        // The entry line reads "Studio: X" and "Source: Y", each value wrapped
-        // in its own span.
-        const studio = html.match(/Studio:<!-- -->\s*<span[^>]*>([^<]+)</);
-        if (studio) aliasParts.push(`Studio: ${decodeEntities(studio[1])}`);
-        const source = html.match(/Source:<!-- -->\s*<span[^>]*>([^<]+)</);
-        if (source) aliasParts.push(`Source: ${decodeEntities(source[1])}`);
-
-        let airdate = "";
-        const year = html.match(/"year":(\d{4})/);
-        if (year) airdate = year[1];
-        const status = html.match(/"status":"([^"]{3,30})"/);
-        if (status) airdate = airdate ? `${airdate} · ${status[1]}` : status[1];
-
-        return JSON.stringify([{
-            description: description || "No synopsis available.",
-            aliases: aliasParts.join(' | '),
-            airdate: airdate
-        }]);
-    } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { media_url: url, error_message: String(error) });
-        return JSON.stringify([{ description: 'Loading error.', aliases: '', airdate: '' }]);
-    }
-}
-
-// ==========================================
-// 📂 EPISODES
-// ==========================================
-
-async function extractEpisodes(url) {
-    const ref = parseHref(url);
-    console.log(`[Episodes] 📂 Anikura — entry ${ref.id}`);
-
-    try {
-        const html = await akGet(ref.path);
-
-        // The entry page renders every episode as the literal text
-        // "Episode <n>". Collect the distinct numbers rather than trusting a
-        // single advertised count, which is absent on ongoing shows.
-        const numbers = new Set();
-        const re = /Episode (\d{1,4})\b/g;
-        let m;
-        while ((m = re.exec(html)) !== null) {
-            const n = parseInt(m[1], 10);
-            if (n > 0) numbers.add(n);
-        }
-
-        // Fall back on the declared count when the list did not render.
-        if (numbers.size === 0) {
-            const declared = html.match(/"episodes":"?(\d{1,4})"?/);
-            const total = declared ? parseInt(declared[1], 10) : 0;
-            for (let n = 1; n <= total; n++) numbers.add(n);
-        }
-        if (numbers.size === 0) numbers.add(1);
-
-        const episodes = Array.from(numbers).sort((a, b) => a - b).map(n => ({
-            href: `anikura-play://${ref.id}/${n}`,
-            number: n,
-            season: 1,
-            title: `Episode ${n}`
-        }));
-
-        console.log(`[Episodes] ✅ ${episodes.length} episode(s)`);
-        return JSON.stringify(episodes);
-    } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { media_url: url, error_message: String(error) });
-        return JSON.stringify([]);
-    }
-}
-
-// ==========================================
-// 🎬 PLAYBACK
-// ==========================================
-
-async function extractStreamUrl(url) {
-    const startTime = Date.now();
-    const parts = url.replace('anikura-play://', '').split('/');
-    const id = parts[0];
-    const epNumber = parts.length > 1 ? parts[1] : '1';
-    const mediaUrl = `${AK_BASE}/watch/${id}?ep=${epNumber}`;
-
-    console.log(`[Player] 🎬 Anikura — entry ${id}, episode ${epNumber}`);
-
-    const streams = [];
-    const failedLinks = [];
-
-    try {
-        for (const lang of AK_LANGS) {
-            const data = await akGetJson(`/api/watch/streams?id=${encodeURIComponent(id)}&ep=${encodeURIComponent(epNumber)}&lang=${lang}`);
-
-            if (!data) {
-                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: "No JSON returned" });
-                continue;
-            }
-
-            // The player treats 401 as "unauthorized / trial"; the endpoint has
-            // answered anonymously so far, but say so plainly if that changes.
-            if (data.unauthorized === true) {
-                console.log(`[Player] 🔒 Anikura requires an account for ${lang}.`);
-                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: "Account or membership required" });
-                continue;
-            }
-
-            const list = Array.isArray(data.streams) ? data.streams : [];
-            if (list.length === 0) {
-                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: `No stream for this episode (${lang})` });
-                continue;
-            }
-
-            for (const stream of list) {
-                let streamUrl = stream.url || "";
-                if (!streamUrl) continue;
-                // Some entries are site-relative (/api/stream/proxy?url=…).
-                if (streamUrl.charAt(0) === '/') streamUrl = `${AK_BASE}${streamUrl}`;
-                if (streams.some(s => s.streamUrl === streamUrl)) continue;
-
-                const label = stream.label || stream.id || `Anikura ${lang}`;
-                streams.push({
-                    title: `Anikura ${label}`,
-                    streamUrl: streamUrl,
-                    headers: { "Referer": `${AK_BASE}/`, "User-Agent": AK_UA }
-                });
-                console.log(`   -> ${label} (${stream.kind || 'hls'})`);
-            }
-        }
-
-        console.log(`-----------------------------------------------------`);
-        console.log(`[Player] 📊 Summary: ${streams.length} link(s).`);
-
-        sendSupabaseLog("Anikura", "PLAYER", {
-            media_url: mediaUrl,
-            season_number: "1",
-            ep_number: epNumber,
-            streams_found: streams.length,
-            subtitles_found: false,
-            allSubtitles_count: 0,
-            execution_time_ms: Date.now() - startTime,
-            servers: streams.map(s => ({ nom: s.title, lien: s.streamUrl }))
-        });
-
-        if (failedLinks.length > 0) {
-            sendSupabaseLog("Anikura", "UNSUPPORTED_HOSTS", {
-                media_url: mediaUrl,
-                season_number: "1",
-                ep_number: epNumber,
-                failed_count: failedLinks.length,
-                failed_links: failedLinks
-            });
-        }
-
-        if (streams.length === 0) return JSON.stringify({ type: "none" });
-
-        return JSON.stringify({
-            type: "servers",
-            streams: streams,
-            subtitles: "",
-            subtitlesHeaders: {},
-            allSubtitles: []
-        });
-    } catch (error) {
-        sendSupabaseLog("Anikura", "ERROR", { media_url: mediaUrl, season_number: "1", error_message: String(error) });
-        return JSON.stringify({ type: "none" });
-    }
+      const serverText = await anikotoText(`${ANIKOTO_BASE}/ajax/server?get=${encodeURIComponent(server.id)}`, { "Referer": ANIKOTO_BASE + epPath });
+      const serverPayload = JSON.parse(serverText);
+      const url = serverPayload?.result?.url || serverPayload?.url || "";
+      if (!url) continue;
+      if (/\.m3u8|\/stream\//i.test(url)) return [{ title: `${ANIKOTO_NAME} ${server.name}`.trim(), streamUrl: url, headers: { "Referer": ANIKOTO_BASE + "/" } }];
+      const page = await anikotoText(url, { "Referer": ANIKOTO_BASE + "/" });
+      const m3u8 = (page.match(/https?:\/\/[^\s"'<>]+\.m3u8[^\s"'<>]*/i) || [])[0];
+      if (m3u8) return [{ title: `${ANIKOTO_NAME} ${server.name}`.trim(), streamUrl: m3u8, headers: { "Referer": url } }];
+    } catch (_) {}
+  }
+  throw new Error(`${ANIKOTO_NAME}: no playable streams`);
 }
