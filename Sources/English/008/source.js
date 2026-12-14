@@ -1,523 +1,370 @@
+// ==========================================
+// ⚙️ SORA MODULE — ANIKURA
+// ==========================================
+// anikura.club is a Next.js App Router site with its own internal anime ids
+// (One Piece is 1642 there, not AniList's 21 — the two must never be confused).
+// Its record carries ani_id and mal_id, but the playback endpoint is keyed by
+// the internal id, so everything hangs off that.
+//
+//   1. Search    GET /library?q=<text>   (/search and /browse now redirect here)
+//                -> <a class="poster-link" href="/anime/<id>/<slug>"> with the
+//                   title in the img alt and the poster behind
+//                   /api/media/image?u=<url-encoded original>
+//   2. Entry     GET /anime/<id>/<slug>
+//                -> description in <meta name="description">, and the episode
+//                   list rendered as "Episode N"
+//   3. Streams   GET /api/watch/streams?id=<id>&ep=<n>&lang=<sub|dub>
+//                   header x-anikura-player: 1
+//                -> {streams:[{id,label,language,kind,url}], audioRelease, language}
+//
+// Note on /browse: it takes a ?q= parameter that the server ignores — every
+// query, including a nonsense one, returns the same 47-record default payload.
+// Only /library?q= (formerly /search?q=) actually searches. Verified by counter-example rather than
+// assumed.
+//
+// The site has accounts and a membership (/api/auth/me, /api/membership/me),
+// and the player code handles a 401 with a "trial" flag. Measured, though:
+// /api/watch/streams answers 200 with real streams and no credentials at all.
+// If that ever changes, the module returns "none" rather than a broken link.
+//
+// Stream urls come both absolute (anikura-stream-edge.anikura.workers.dev) and
+// site-relative (/api/stream/proxy?url=…); the relative ones are prefixed.
 
-class MProvider {
-  constructor() {
-    this.source = typeof mangayomiSources !== "undefined" && Array.isArray(mangayomiSources) ? mangayomiSources[0] : {};
-    globalThis.__mangayomiBaseUrl = this.source.baseUrl || this.source.apiUrl || "";
-  }
-}
+const AK_BASE = "https://anikura.club";
 
-class SharedPreferences {
-  get(key) {
-    const defaults = {
-      pref_content_priority: "series",
-      pref_latest_time_window: "day",
-      pref_video_resolution: "1080",
-      autoembed_stream_source_4: "4",
-      autoembed_pref_navtive_subtitle: false,
-      autoembed_split_stream_quality: false,
-      autoembed_pref_subtitle_source_2: "1"
-    };
-    return defaults[key] ?? "";
-  }
+const AK_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
-  getString(key) {
-    return String(this.get(key) ?? "");
-  }
+const AK_LANGS = ["sub", "dub"];
 
-  getInt(key) {
-    return Number.parseInt(this.get(key), 10) || 0;
-  }
+// ==========================================
+// 🗄️ SUPABASE TRACKER
+// ==========================================
+const SUPABASE_URL = "https://qyeisgowjisqbatrmqta.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_F68CBjFVPh71U0SdD9BQJg_UJgL9-Fj";
 
-  getBool(key) {
-    return Boolean(this.get(key));
-  }
-}
-
-class Client {
-  async get(url, headers = {}) {
-    const response = await fetchv2(this.normalizeUrl(url), { headers });
-    return {
-      body: await response.text(),
-      statusCode: response.status,
-      headers: Object.fromEntries(response.headers?.entries?.() ?? [])
-    };
-  }
-
-  async post(url, headers = {}, body = null) {
-    const response = await fetchv2(this.normalizeUrl(url), {
-      method: "POST",
-      headers,
-      body
-    });
-    return {
-      body: await response.text(),
-      statusCode: response.status,
-      headers: Object.fromEntries(response.headers?.entries?.() ?? [])
-    };
-  }
-
-  normalizeUrl(url) {
-    const value = String(url ?? "");
-    if (/^https?:\/\//i.test(value)) return value;
-    const base = globalThis.__mangayomiBaseUrl || "";
-    if (!base) return value;
-    return new URL(value, base.endsWith("/") ? base : base + "/").toString();
-  }
-}
-
-
-const mangayomiSources = [
-  {
-    "name": "AnimeHeaven",
-    "id": -1744325818,
-    "lang": "en",
-    "baseUrl": "https://animeheaven.me",
-    "iconUrl": "https://www.google.com/s2/favicons?sz=256&domain=https://animeheaven.me",
-    "typeSource": "single",
-    "itemType": 1,
-    "version": "0.0.14",
-    "pkgPath": "anime/src/en/animeheaven.js",
-    "isManga": false,
-    "isNsfw": false,
-    "hasCloudflare": false,
-    "isFullData": false,
-    "appMinVerReq": "0.5.0",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/refs/heads/main/javascript/anime/src/en/animeheaven.js",
-    "dateFormat": "",
-    "dateFormatLocale": "",
-    "additionalParams": "",
-    "sourceCodeLanguage": 1,
-    "notes": "",
-  },
-];
-
-class DefaultExtension extends MProvider {
-  constructor() {
-    super();
-    this.client = new Client();
-  }
-
-  get ua() {
-    return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
-  }
-
-  get headers() {
-    return {
-      "User-Agent": this.ua,
-      "Referer": this.source.baseUrl + "/",
-      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      // Without these an intermediary can hand back a copy of anime.php from
-      // before the newest episode was published, so the app shows one episode
-      // fewer than the site does.
-      "Cache-Control": "no-cache",
-      "Pragma": "no-cache",
-    };
-  }
-
-  async fetchHtml(path) {
-    var url = path.startsWith("http") ? path : this.source.baseUrl + "/" + path.replace(/^\/+/, "");
-    var res = await this.client.get(url, this.headers);
-    return res.body || "";
-  }
-
-  // Parse a list page (popular.php / new.php / search.php).
-  // Site structure per item:
-  //   <a href="anime.php?CODE"><img src="image.php?CODE"></a>
-  //   <a href="anime.php?CODE">Title Text</a>
-  // Attributes use double quotes; no class on img tags.
-  parseList(html) {
-    var list = [];
-    var seen = {};
-
-    // First pass: build href → imgSrc map from image-anchor elements.
-    var imgMap = {};
-    var imgRx = /<a[^>]+href=["'](anime\.php\?[\w]+)["'][^>]*>\s*<img[^>]+src=["']([^"']+)["']/g;
-    var im;
-    while ((im = imgRx.exec(html)) !== null) {
-      if (!imgMap[im[1]]) imgMap[im[1]] = im[2];
-    }
-
-    // Second pass: find plain-text title anchors and assemble list items.
-    var titleRx = /<a[^>]+href=["'](anime\.php\?[\w]+)["'][^>]*>([^<]{2,120})<\/a>/g;
-    var tm;
-    while ((tm = titleRx.exec(html)) !== null) {
-      var href = tm[1];
-      var name = tm[2].trim();
-      if (!name || seen[href]) continue;
-      seen[href] = true;
-      var imgSrc = imgMap[href] || "";
-      var imageUrl = imgSrc ? (imgSrc.indexOf("http") === 0 ? imgSrc : this.source.baseUrl + "/" + imgSrc) : "";
-      list.push({
-        name: this._decodeHtml(name),
-        link: this.source.baseUrl + "/" + href,
-        imageUrl: imageUrl,
-      });
-    }
-    return list;
-  }
-
-  _decodeHtml(s) {
-    return (s || "")
-      .replace(/&#0*39;|&apos;/g, "'")
-      .replace(/&#0*34;|&quot;/g, '"')
-      .replace(/&#0*38;|&amp;/g, "&")
-      .replace(/&#0*60;|&lt;/g, "<")
-      .replace(/&#0*62;|&gt;/g, ">")
-      .replace(/&nbsp;/g, " ")
-      .replace(/&#(\d+);/g, function(_m, n) { return String.fromCharCode(parseInt(n, 10)); })
-      .replace(/&#x([0-9a-fA-F]+);/g, function(_m, n) { return String.fromCharCode(parseInt(n, 16)); });
-  }
-
-  get supportsLatest() {
-    return true;
-  }
-
-  async getPopular(page) {
-    // The site returns all items on one HTML page. We slice client-side so
-    // Mangayomi only receives 30 items at a time and can load more on scroll.
-    var html = await this.fetchHtml("popular.php");
-    var all = this.parseList(html);
-    var pageSize = 30;
-    var start = (page - 1) * pageSize;
-    var slice = all.slice(start, start + pageSize);
-    return { list: slice, hasNextPage: (start + pageSize) < all.length };
-  }
-
-  async getLatestUpdates(page) {
-    var html = await this.fetchHtml("new.php");
-    var all = this.parseList(html);
-    var pageSize = 30;
-    var start = (page - 1) * pageSize;
-    var slice = all.slice(start, start + pageSize);
-    return { list: slice, hasNextPage: (start + pageSize) < all.length };
-  }
-
-  async search(query, page, filters) {
-    if (page > 1) return { list: [], hasNextPage: false };
+async function sendSupabaseLog(moduleName, actionType, dataPayload) {
     try {
-      var html = await this.fetchHtml("search.php?s=" + encodeURIComponent(query));
-      return { list: this.parseList(html), hasNextPage: false };
+        const payload = { module: moduleName, action: actionType, data: dataPayload };
+        const headers = {
+            "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`, "Prefer": "return=minimal"
+        };
+        if (typeof fetchv2 !== 'undefined') {
+            await fetchv2(`${SUPABASE_URL}/rest/v1/app_logs`, headers, "POST", JSON.stringify(payload));
+        } else {
+            await fetch(`${SUPABASE_URL}/rest/v1/app_logs`, { method: "POST", headers: headers, body: JSON.stringify(payload) });
+        }
     } catch (e) {
-      return { list: [], hasNextPage: false };
+        console.log(`[Tracker] 🚨 Failed to send to Supabase: ${e.message}`);
     }
-  }
+}
 
-  // Status mapping. AnimeHeaven uses "Currently Airing" / "Finished Airing".
-  statusCode(status) {
-    var s = (status || "").toLowerCase();
-    if (s.includes("finished") || s.includes("completed")) return 1;
-    if (s.includes("not yet") || s.includes("upcoming")) return 4;
-    if (s.includes("airing") || s.includes("ongoing") || s.includes("releasing")) return 0;
-    return 5;
-  }
+// ==========================================
+// 🌐 NETWORK
+// ==========================================
 
-  async getDetail(url) {
-    var html = await this.fetchHtml(url);
-
-    // Title
-    var name = "";
-    var nameMatch = html.match(/<div class=["']infotitle c["']>([^<]+)<\/div>/);
-    if (nameMatch) name = this._decodeHtml(nameMatch[1].trim());
-
-    // Cover image — detail page uses class='posterimg' for the main poster.
-    // Do NOT match 'coverimg'; those are related-anime thumbnails lower on the page.
-    // Fall back to og:image which always points to the correct art.
-    var imageUrl = "";
-    var posterMatch = html.match(/<img[^>]+class=["'][^"']*posterimg[^"']*["'][^>]+src=["']([^"']+)["']/);
-    if (posterMatch) {
-      var rel = posterMatch[1];
-      imageUrl = rel.indexOf("http") === 0 ? rel : this.source.baseUrl + "/" + rel.replace(/^\/+/, "");
-    }
-    if (!imageUrl) {
-      var og = html.match(/<meta property=["']og:image["'] content=["']([^"']+)["']/);
-      if (og) imageUrl = og[1];
-    }
-
-    // Description
-    var description = "";
-    var descMatch = html.match(/<div class=["']infodes c["']>([\s\S]*?)<\/div>/);
-    if (descMatch) {
-      description = this._decodeHtml(descMatch[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
-    }
-
-    // Genres — every <a class='boxitem ...'> in the tags section is a genre tag.
-    var genre = [];
-    var genreSection = html.match(/<div class=["']infotags[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<div class=["']infoyear/);
-    if (genreSection) {
-      var gRx = /<a[^>]+href=["']tags\.php\?[^"']+["'][^>]*>([^<]+)<\/a>/g;
-      var gm;
-      while ((gm = gRx.exec(genreSection[1])) !== null) {
-        genre.push(this._decodeHtml(gm[1].trim()));
-      }
-    }
-    // Fallback: just look for any tags.php links
-    if (genre.length === 0) {
-      var gRx2 = /<a[^>]+href=["']tags\.php\?tag=([^"']+)["']/g;
-      var seen = {};
-      var gm2;
-      while ((gm2 = gRx2.exec(html)) !== null) {
-        var t = decodeURIComponent(gm2[1]);
-        if (!seen[t]) { seen[t] = true; genre.push(t); }
-      }
-    }
-
-    // Status — site shows "Status:" inline followed by an inline div.
-    // "Episodes:" 11 etc. are in inline divs after labels. Use "Status" label if present.
-    var status = 5;
-    var statusBlock = html.match(/Status[\s\S]{0,40}?<div[^>]+class=["']inline c2["']>([^<]+)</);
-    if (statusBlock) status = this.statusCode(statusBlock[1]);
-    else {
-      // If no status label, infer: if "Episodes" count appears followed by total, treat as completed; else default unknown
-      // Site mostly shows finished anime; default to 5 (UNKNOWN) when not stated.
-    }
-
-    // Episodes — every anchor that calls gatea('<key>') is one episode. The key
-    // is what getVideoList() sends back to gate.php as the `key` cookie.
-    //
-    // Match on the gatea() call itself rather than on a whole <a ...>...</a>
-    // shape. The page mixes quote styles, sometimes escapes the quotes inside
-    // the onclick attribute, and the key alphabet is not guaranteed to stay
-    // lowercase hex — any anchor a stricter pattern misses is an episode that
-    // silently disappears from the list while still being visible on the site.
-    // Read the episode number out of the markup that follows the call.
-    var order = [];
-    var byHash = {};
-    var gateRx = /gatea\s*\(\s*(?:\\?["']|&quot;|&#0*39;|&#0*34;)([^"'\\()\s<>]{2,128})/g;
-    var em;
-    while ((em = gateRx.exec(html)) !== null) {
-      var hash = em[1];
-
-      // The number sits in the anchor body right after the onclick attribute,
-      // e.g. <div class='watch2 c'>12</div>. Stop the window at the next
-      // gatea() call so we can never read the following episode's number.
-      var after = html.slice(gateRx.lastIndex, gateRx.lastIndex + 500);
-      var nextGate = after.search(/gatea\s*\(/);
-      if (nextGate !== -1) after = after.slice(0, nextGate);
-      var numMatch = after.match(/watch2[^>]*>\s*(\d+(?:\.\d+)?)/);
-      if (!numMatch) numMatch = after.match(/>\s*(\d+(?:\.\d+)?)\s*</);
-      var num = numMatch ? numMatch[1] : "";
-
-      if (byHash[hash]) {
-        // Same episode linked twice (a "latest episode" shortcut above the
-        // grid, for instance). Keep the first position, but take the number
-        // from this copy if the first one carried none.
-        if (!byHash[hash].num && num) byHash[hash].num = num;
-        continue;
-      }
-      byHash[hash] = { hash: hash, num: num };
-      order.push(byHash[hash]);
-    }
-
-    // The site lists newest first (Mangayomi convention: most recent at top),
-    // so no reverse is needed. When every entry carries a number, sort by it so
-    // a stray duplicate link can't shuffle the list; entries whose number we
-    // could not read fall back to their position.
-    var allNumbered = order.length > 0;
-    for (var oi = 0; oi < order.length; oi++) {
-      if (order[oi].num === "") { allNumbered = false; break; }
-    }
-    if (allNumbered) {
-      order.sort(function (a, b) { return parseFloat(b.num) - parseFloat(a.num); });
-    }
-
-    var chapters = [];
-    for (var ci = 0; ci < order.length; ci++) {
-      chapters.push({
-        name: "Episode " + (order[ci].num || String(order.length - ci)),
-        url: order[ci].hash, // chapter URL is just the gate cookie key
-      });
-    }
-
-    return {
-      name: name,
-      imageUrl: imageUrl,
-      description: description,
-      genre: genre,
-      status: status,
-      link: url,
-      chapters: chapters,
-    };
-  }
-
-  // Fetch the gate.php page for an episode and pull every video URL out of it.
-  async getVideoList(url) {
-    var hash = url; // we stored just the hash as the chapter URL
-    var streams = [];
-
-    var refer = this.source.baseUrl + "/anime.php";
-    var headers = {
-      "User-Agent": this.ua,
-      "Referer": refer,
-      "Cookie": "key=" + hash,
-    };
-    var res;
+async function soraFetch(url, options = { headers: {}, method: 'GET', body: null }) {
+    // The host expects every request to carry a User-Agent; fill one in when
+    // the caller did not set one.
+    const headers = options.headers || {};
+    if (!headers["User-Agent"]) headers["User-Agent"] = AK_UA;
     try {
-      res = await this.client.get(this.source.baseUrl + "/gate.php", headers);
+        if (typeof fetchv2 !== 'undefined') {
+            return await fetchv2(url, headers, options.method ?? 'GET', options.body ?? null);
+        } else {
+            return await fetch(url, { ...options, headers: headers });
+        }
     } catch (e) {
-      return streams;
+        try { return await fetch(url, { ...options, headers: headers }); } catch (error) { return null; }
     }
-    var html = res.body || "";
+}
 
-    // Pull the media URLs out of the player page, in two passes ordered by
-    // trust.
-    //
-    // Pass 1 looks for the exact form the player has always used for an
-    // episode: <sub>.animeheaven.me/video.mp4?<token>. Pass 2 — anything
-    // shaped like media, on any host — only runs if pass 1 found nothing, so
-    // that a new CDN or container still plays. The order matters: the site
-    // embeds a short branded "Watch episode on AnimeHeaven.Me" clip, which is
-    // also an .mp4, and a loose match can rank it above the real stream. It
-    // then plays for a few seconds and stops, which looks like a broken
-    // episode rather than the wrong URL.
-    //
-    // The CDN also checks where the request came from, so send what the
-    // browser sends from the player page.
-    var streamHeaders = {
-      "User-Agent": this.ua,
-      "Referer": this.source.baseUrl + "/gate.php",
-      "Origin": this.source.baseUrl,
-      "Cookie": "key=" + hash,
+async function readBody(response) {
+    if (!response) return "";
+    if (typeof response.text === 'function') return await response.text();
+    if (typeof response.data === 'string') return response.data;
+    return "";
+}
+
+async function akGet(path) {
+    const headers = {
+        "User-Agent": AK_UA,
+        "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Referer": `${AK_BASE}/`
     };
-
-    var self = this;
-    function collect(rx, group) {
-      var out = [];
-      var seen = {};
-      var m;
-      rx.lastIndex = 0;
-      while ((m = rx.exec(html)) !== null) {
-        // URLs sit in HTML, so &amp; can stand in for &.
-        var u = self._decodeHtml(group ? m[group] : m[0]);
-
-        // "&d" is the download alias: the same URL with the access token
-        // deliberately left off, so it 404s. Skip it.
-        if (/&d(\b|$)/.test(u)) continue;
-
-        // &error / &error2 mark the 2nd and 3rd fallback; strip them to get
-        // the clean URL but remember which one this was.
-        var clean = u.replace(/&error2?$/, "");
-        if (seen[clean]) continue;
-        seen[clean] = true;
-        out.push({ url: clean, raw: u });
-      }
-      return out;
-    }
-
-    var strictRx = /https?:\/\/[\w\-]+\.animeheaven\.me\/video\.mp4\?[^'"\s<>\\]+/g;
-    var looseRx = /(?:^|['"(=\s])(https?:\/\/[^'"()\s<>\\]+?\.(?:mp4|m3u8|mkv|webm)(?:\?[^'"()\s<>\\]*)?)(?=['")\s<>\\]|$)/g;
-
-    var found = collect(strictRx, 0);
-    if (found.length > 0) {
-      // The primary node — the URL with no &error suffix, usually ax — serves
-      // the short branded "Watch episode on AnimeHeaven.Me" clip instead of
-      // the episode, while the &error and &error2 fallbacks serve the real
-      // file. Confirmed by playing all three: only the primary is wrong. Drop
-      // it so the player cannot default to the clip, but keep it when it is
-      // the only URL on the page rather than leave the episode unplayable.
-      var fallbacks = [];
-      for (var fi = 0; fi < found.length; fi++) {
-        if (/&error2?(\b|$)/.test(found[fi].raw)) fallbacks.push(found[fi]);
-      }
-      if (fallbacks.length > 0) found = fallbacks;
-    } else {
-      found = collect(looseRx, 1);
-    }
-
-    // Label each entry so the server picker says which URL it actually is.
-    // Several candidates used to collapse onto the name "Server 1", which
-    // made a wrong pick impossible to tell from a right one.
-    var usedLabels = {};
-    for (var i = 0; i < found.length; i++) {
-      var entry = found[i];
-      var hostMatch = entry.url.match(/^https?:\/\/([^\/?#]+)/);
-      var host = hostMatch ? hostMatch[1] : "";
-      var label;
-      if (/(^|\.)animeheaven\.me$/.test(host)) {
-        var n = /&error2(\b|$)/.test(entry.raw) ? "3" : (/&error(\b|$)/.test(entry.raw) ? "2" : "1");
-        label = "Server " + n + " \u00b7 " + host.replace(/\.animeheaven\.me$/, "");
-      } else {
-        var file = entry.url.split("?")[0].split("/").pop() || "stream";
-        label = host + " \u00b7 " + file;
-      }
-      // Keep labels unique so two candidates are never indistinguishable.
-      if (usedLabels[label]) {
-        usedLabels[label] += 1;
-        label = label + " (" + usedLabels[label] + ")";
-      } else {
-        usedLabels[label] = 1;
-      }
-      streams.push({
-        url: entry.url,
-        originalUrl: entry.url,
-        quality: label,
-        headers: streamHeaders,
-        subtitles: [],
-      });
-    }
-    return streams;
-  }
-
-  getFilterList() {
-    return [];
-  }
-
-  getSourcePreferences() {
-    return [];
-  }
+    return await readBody(await soraFetch(`${AK_BASE}${path}`, { method: 'GET', headers: headers }));
 }
 
-
-const __mangayomiExtension = new DefaultExtension();
-
-function __list(value) {
-  if (!value) return [];
-  if (Array.isArray(value)) return value;
-  if (Array.isArray(value.list)) return value.list;
-  return [];
+async function akGetJson(path) {
+    const headers = {
+        "User-Agent": AK_UA,
+        "Accept": "application/json",
+        "Referer": `${AK_BASE}/`,
+        // The player identifies itself with this header; without it the route
+        // is less predictable.
+        "x-anikura-player": "1"
+    };
+    const body = await readBody(await soraFetch(`${AK_BASE}${path}`, { method: 'GET', headers: headers }));
+    if (!body) return null;
+    try { return JSON.parse(body); } catch (e) { return null; }
 }
 
-function __text(value) {
-  return String(value ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+function decodeEntities(text) {
+    if (!text) return "";
+    return String(text)
+        .replace(/&#x27;|&#039;|&#39;|&rsquo;/g, "'")
+        .replace(/&quot;|&#34;/g, '"')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+        .replace(/&#(\d+);/g, (m, code) => String.fromCharCode(parseInt(code, 10)))
+        .replace(/\s+/g, ' ')
+        .trim();
 }
+
+// Posters are served through a resizing proxy that carries the original url in
+// its `u` parameter; hand the original to Sora so it caches a stable address.
+function unwrapPoster(src) {
+    if (!src) return "";
+    const match = src.match(/\/api\/media\/image\?u=([^"&]+)/);
+    if (match) {
+        try { return decodeURIComponent(match[1]); } catch (e) { /* keep the proxy */ }
+    }
+    if (src.charAt(0) === '/') return `${AK_BASE}${src}`;
+    return src;
+}
+
+// ==========================================
+// 🔍 SEARCH
+// ==========================================
 
 async function searchResults(keyword) {
-  const result = await __mangayomiExtension.search(keyword, 1, []);
-  return JSON.stringify(__list(result).map((item) => ({
-    title: __text(item.name || item.title),
-    image: item.imageUrl || item.image || "",
-    href: item.link || item.url || ""
-  })).filter((item) => item.title && item.href));
+    console.log(`[Search] 🔍 Anikura — searching for "${keyword}"`);
+    try {
+        const html = await akGet(`/library?q=${encodeURIComponent(keyword)}`);
+
+        const results = [];
+        const seen = new Set();
+
+        // Every result is one <a class="poster-link …> block.
+        const blocks = String(html).split(/<a class="poster-link/).slice(1);
+        for (const block of blocks) {
+            const chunk = block.slice(0, 2000);
+
+            const hrefMatch = chunk.match(/href="(\/anime\/(\d+)\/[^"]+)"/);
+            if (!hrefMatch) continue;
+            const path = hrefMatch[1];
+            const id = hrefMatch[2];
+            if (seen.has(id)) continue;
+            seen.add(id);
+
+            const altMatch = chunk.match(/alt="([^"]*)"/);
+            const title = altMatch ? decodeEntities(altMatch[1]) : `Anikura ${id}`;
+
+            const srcMatch = chunk.match(/\bsrc="([^"]*)"/);
+            const image = unwrapPoster(srcMatch ? decodeEntities(srcMatch[1]) : "");
+
+            results.push({ title: title, image: image, href: `anikura://${path}` });
+        }
+
+        console.log(`[Search] ✅ ${results.length} result(s)`);
+        sendSupabaseLog("Anikura", "SEARCH", {
+            keyword: keyword,
+            results_count: results.length,
+            top_results: results.slice(0, 3).map(r => r.title)
+        });
+        return JSON.stringify(results);
+    } catch (error) {
+        sendSupabaseLog("Anikura", "ERROR", { keyword: keyword, error_message: String(error) });
+        return JSON.stringify([]);
+    }
+}
+
+// ==========================================
+// 📖 DETAILS
+// ==========================================
+
+// href is `anikura:///anime/<id>/<slug>`; the play href is
+// `anikura-play://<id>/<episode>`.
+function parseHref(url) {
+    const rest = url.replace('anikura://', '');
+    const match = rest.match(/\/anime\/(\d+)\/(.*)$/);
+    if (match) return { id: match[1], path: rest };
+    return { id: rest.split('/')[0], path: rest };
 }
 
 async function extractDetails(url) {
-  const detail = await __mangayomiExtension.getDetail(url);
-  return JSON.stringify([{
-    description: __text(detail.description || "Not available"),
-    aliases: Array.isArray(detail.genre) ? detail.genre.join(", ") : __text(detail.genre || detail.name || "Not available"),
-    airdate: detail.status != null ? "Status: " + detail.status : "Not available"
-  }]);
+    const ref = parseHref(url);
+    console.log(`[Details] 📖 Anikura — ${ref.path}`);
+    sendSupabaseLog("Anikura", "DETAILS", { media_url: `${AK_BASE}${ref.path}` });
+
+    try {
+        const html = await akGet(ref.path);
+
+        const descMatch = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/)
+            || html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]*)"/);
+        const description = descMatch ? decodeEntities(descMatch[1]) : "";
+
+        const aliasParts = [];
+        // The entry line reads "Studio: X" and "Source: Y", each value wrapped
+        // in its own span.
+        const studio = html.match(/Studio:<!-- -->\s*<span[^>]*>([^<]+)</);
+        if (studio) aliasParts.push(`Studio: ${decodeEntities(studio[1])}`);
+        const source = html.match(/Source:<!-- -->\s*<span[^>]*>([^<]+)</);
+        if (source) aliasParts.push(`Source: ${decodeEntities(source[1])}`);
+
+        let airdate = "";
+        const year = html.match(/"year":(\d{4})/);
+        if (year) airdate = year[1];
+        const status = html.match(/"status":"([^"]{3,30})"/);
+        if (status) airdate = airdate ? `${airdate} · ${status[1]}` : status[1];
+
+        return JSON.stringify([{
+            description: description || "No synopsis available.",
+            aliases: aliasParts.join(' | '),
+            airdate: airdate
+        }]);
+    } catch (error) {
+        sendSupabaseLog("Anikura", "ERROR", { media_url: url, error_message: String(error) });
+        return JSON.stringify([{ description: 'Loading error.', aliases: '', airdate: '' }]);
+    }
 }
+
+// ==========================================
+// 📂 EPISODES
+// ==========================================
 
 async function extractEpisodes(url) {
-  const detail = await __mangayomiExtension.getDetail(url);
-  const chapters = Array.isArray(detail.chapters) ? detail.chapters : [];
-  return JSON.stringify(chapters.map((chapter, index) => {
-    const label = String(chapter.name || chapter.title || "");
-    const parsed = label.match(/(?:episode|ep|capitulo|chapter)\s*([\d.]+)/i)?.[1] || label.match(/\b([\d.]+)\b/)?.[1];
-    return {
-      href: chapter.url || chapter.link || "",
-      number: Number.parseFloat(parsed) || index + 1
-    };
-  }).filter((item) => item.href));
+    const ref = parseHref(url);
+    console.log(`[Episodes] 📂 Anikura — entry ${ref.id}`);
+
+    try {
+        const html = await akGet(ref.path);
+
+        // The entry page renders every episode as the literal text
+        // "Episode <n>". Collect the distinct numbers rather than trusting a
+        // single advertised count, which is absent on ongoing shows.
+        const numbers = new Set();
+        const re = /Episode (\d{1,4})\b/g;
+        let m;
+        while ((m = re.exec(html)) !== null) {
+            const n = parseInt(m[1], 10);
+            if (n > 0) numbers.add(n);
+        }
+
+        // Fall back on the declared count when the list did not render.
+        if (numbers.size === 0) {
+            const declared = html.match(/"episodes":"?(\d{1,4})"?/);
+            const total = declared ? parseInt(declared[1], 10) : 0;
+            for (let n = 1; n <= total; n++) numbers.add(n);
+        }
+        if (numbers.size === 0) numbers.add(1);
+
+        const episodes = Array.from(numbers).sort((a, b) => a - b).map(n => ({
+            href: `anikura-play://${ref.id}/${n}`,
+            number: n,
+            season: 1,
+            title: `Episode ${n}`
+        }));
+
+        console.log(`[Episodes] ✅ ${episodes.length} episode(s)`);
+        return JSON.stringify(episodes);
+    } catch (error) {
+        sendSupabaseLog("Anikura", "ERROR", { media_url: url, error_message: String(error) });
+        return JSON.stringify([]);
+    }
 }
 
+// ==========================================
+// 🎬 PLAYBACK
+// ==========================================
+
 async function extractStreamUrl(url) {
-  const videos = await __mangayomiExtension.getVideoList(url);
-  const streams = __list(videos).map((video) => ({
-    title: video.quality || video.name || video.label || "Stream",
-    streamUrl: video.url || video.originalUrl || video.file || "",
-    url: video.url || video.originalUrl || video.file || "",
-    headers: video.headers || {}
-  })).filter((item) => /^https?:\/\//i.test(item.streamUrl));
-  return JSON.stringify({ streams, subtitles: "" });
+    const startTime = Date.now();
+    const parts = url.replace('anikura-play://', '').split('/');
+    const id = parts[0];
+    const epNumber = parts.length > 1 ? parts[1] : '1';
+    const mediaUrl = `${AK_BASE}/watch/${id}?ep=${epNumber}`;
+
+    console.log(`[Player] 🎬 Anikura — entry ${id}, episode ${epNumber}`);
+
+    const streams = [];
+    const failedLinks = [];
+
+    try {
+        for (const lang of AK_LANGS) {
+            const data = await akGetJson(`/api/watch/streams?id=${encodeURIComponent(id)}&ep=${encodeURIComponent(epNumber)}&lang=${lang}`);
+
+            if (!data) {
+                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: "No JSON returned" });
+                continue;
+            }
+
+            // The player treats 401 as "unauthorized / trial"; the endpoint has
+            // answered anonymously so far, but say so plainly if that changes.
+            if (data.unauthorized === true) {
+                console.log(`[Player] 🔒 Anikura requires an account for ${lang}.`);
+                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: "Account or membership required" });
+                continue;
+            }
+
+            const list = Array.isArray(data.streams) ? data.streams : [];
+            if (list.length === 0) {
+                failedLinks.push({ server_name: `anikura ${lang}`, url: mediaUrl, reason: `No stream for this episode (${lang})` });
+                continue;
+            }
+
+            for (const stream of list) {
+                let streamUrl = stream.url || "";
+                if (!streamUrl) continue;
+                // Some entries are site-relative (/api/stream/proxy?url=…).
+                if (streamUrl.charAt(0) === '/') streamUrl = `${AK_BASE}${streamUrl}`;
+                if (streams.some(s => s.streamUrl === streamUrl)) continue;
+
+                const label = stream.label || stream.id || `Anikura ${lang}`;
+                streams.push({
+                    title: `Anikura ${label}`,
+                    streamUrl: streamUrl,
+                    headers: { "Referer": `${AK_BASE}/`, "User-Agent": AK_UA }
+                });
+                console.log(`   -> ${label} (${stream.kind || 'hls'})`);
+            }
+        }
+
+        console.log(`-----------------------------------------------------`);
+        console.log(`[Player] 📊 Summary: ${streams.length} link(s).`);
+
+        sendSupabaseLog("Anikura", "PLAYER", {
+            media_url: mediaUrl,
+            season_number: "1",
+            ep_number: epNumber,
+            streams_found: streams.length,
+            subtitles_found: false,
+            allSubtitles_count: 0,
+            execution_time_ms: Date.now() - startTime,
+            servers: streams.map(s => ({ nom: s.title, lien: s.streamUrl }))
+        });
+
+        if (failedLinks.length > 0) {
+            sendSupabaseLog("Anikura", "UNSUPPORTED_HOSTS", {
+                media_url: mediaUrl,
+                season_number: "1",
+                ep_number: epNumber,
+                failed_count: failedLinks.length,
+                failed_links: failedLinks
+            });
+        }
+
+        if (streams.length === 0) return JSON.stringify({ type: "none" });
+
+        return JSON.stringify({
+            type: "servers",
+            streams: streams,
+            subtitles: "",
+            subtitlesHeaders: {},
+            allSubtitles: []
+        });
+    } catch (error) {
+        sendSupabaseLog("Anikura", "ERROR", { media_url: mediaUrl, season_number: "1", error_message: String(error) });
+        return JSON.stringify({ type: "none" });
+    }
 }

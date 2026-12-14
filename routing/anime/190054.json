@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T05:04:56.789Z",
+  "generatedAt": "2026-12-14T13:08:23.930Z",
   "sourceCatalogRef": "config",
   "route": {
     "aniListId": 190054,
@@ -11,8 +11,40 @@
     ],
     "routes": [
       {
+        "moduleId": "mangayomi_892345671",
+        "catalogPath": "Sources/English/002",
+        "sourceName": "JustAnime",
+        "language": "English",
+        "searchResultHref": "190054",
+        "episodeRoutes": [
+          {
+            "episode": 1,
+            "href": "190054||1"
+          },
+          {
+            "episode": 2,
+            "href": "190054||2"
+          },
+          {
+            "episode": 3,
+            "href": "190054||3"
+          }
+        ],
+        "availableEpisodes": 3,
+        "verifiedEpisode": 3,
+        "searchMs": 225,
+        "episodesMs": 123,
+        "streamMs": 428,
+        "verificationMs": 552,
+        "firstEpisodeVerified": 1,
+        "firstEpisodeEpisodesMs": 144,
+        "firstEpisodeStreamMs": 382,
+        "firstEpisodeVerificationMs": 528,
+        "verifiedAt": "2026-11-12T09:59:24.083Z"
+      },
+      {
         "moduleId": "animesogo-local",
-        "catalogPath": "Sources/English/003",
+        "catalogPath": "Sources/English/004",
         "sourceName": "AnimeSogo",
         "language": "English",
         "searchResultHref": "{\"path\":\"/watch/my-happy-marriage-special-episodes-wpnki\",\"title\":\"My Happy Marriage Special Episodes\"}",
