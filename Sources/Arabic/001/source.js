@@ -71,13 +71,13 @@ async function extractDetails(url) {
             if (trData?.arabic) description = trData.arabic;
         } catch (_) { }
 
-        return JSON.stringify({
+        return JSON.stringify([{
             description,
             aliases: `${m.studios.nodes[0]?.name || 'Unknown'} | ${m.genres.map(g => GENRES[g] || g).join(', ')}`,
             airdate: `${SEASONS[m.season] || ''} ${m.seasonYear || ''} | ${m.episodes || '?'} حلقة | ${m.duration || '?'} دقيقة`
-        });
+        }]);
     } catch (e) {
-        return JSON.stringify({ description: 'Error', aliases: 'Unknown', airdate: 'Unknown' });
+        return JSON.stringify([]);
     }
 }
 async function extractEpisodes(url) {
