@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T08:06:10.194Z",
+  "generatedAt": "2026-12-25T10:27:42.077Z",
   "sourceCatalogRef": "config",
   "route": {
     "aniListId": 21519,
@@ -24,6 +24,30 @@
     ],
     "routes": [
       {
+        "moduleId": "sora_animegg",
+        "catalogPath": "Sources/English/024",
+        "sourceName": "AnimeGG",
+        "language": "English",
+        "searchResultHref": "https://www.animegg.org/series/kimi-no-na-wa",
+        "episodeRoutes": [
+          {
+            "episode": 1,
+            "href": "https://www.animegg.org/kimi-no-na-wa-episode-1-4242-3157-7223"
+          }
+        ],
+        "availableEpisodes": 1,
+        "verifiedEpisode": 1,
+        "searchMs": 238,
+        "episodesMs": 257,
+        "streamMs": 187,
+        "verificationMs": 446,
+        "firstEpisodeVerified": 1,
+        "firstEpisodeEpisodesMs": 205,
+        "firstEpisodeStreamMs": 168,
+        "firstEpisodeVerificationMs": 375,
+        "verifiedAt": "2026-12-25T10:27:42.077Z"
+      },
+      {
         "moduleId": "mod_560898401",
         "catalogPath": "Sources/English/003",
         "sourceName": "Anikoto",
@@ -38,14 +62,38 @@
         "availableEpisodes": 1,
         "verifiedEpisode": 1,
         "searchMs": 199,
-        "episodesMs": 71,
-        "streamMs": 184,
-        "verificationMs": 257,
+        "episodesMs": 325,
+        "streamMs": 853,
+        "verificationMs": 1198,
         "firstEpisodeVerified": 1,
-        "firstEpisodeEpisodesMs": 61,
-        "firstEpisodeStreamMs": 125,
-        "firstEpisodeVerificationMs": 187,
-        "verifiedAt": "2026-12-25T08:06:10.194Z"
+        "firstEpisodeEpisodesMs": 161,
+        "firstEpisodeStreamMs": 436,
+        "firstEpisodeVerificationMs": 601,
+        "verifiedAt": "2026-12-25T10:27:42.077Z"
+      },
+      {
+        "moduleId": "mangayomi_892345671",
+        "catalogPath": "Sources/English/002",
+        "sourceName": "JustAnime",
+        "language": "English",
+        "searchResultHref": "21519",
+        "episodeRoutes": [
+          {
+            "episode": 1,
+            "href": "21519||1"
+          }
+        ],
+        "availableEpisodes": 1,
+        "verifiedEpisode": 1,
+        "searchMs": 8997,
+        "episodesMs": 160,
+        "streamMs": 974,
+        "verificationMs": 1139,
+        "firstEpisodeVerified": 1,
+        "firstEpisodeEpisodesMs": 156,
+        "firstEpisodeStreamMs": 531,
+        "firstEpisodeVerificationMs": 689,
+        "verifiedAt": "2026-12-25T10:27:42.077Z"
       },
       {
         "moduleId": "mod_1344770921",
@@ -62,38 +110,14 @@
         "availableEpisodes": 1,
         "verifiedEpisode": 1,
         "searchMs": 153,
-        "episodesMs": 276,
-        "streamMs": 122,
-        "verificationMs": 398,
+        "episodesMs": 1085,
+        "streamMs": 393,
+        "verificationMs": 1484,
         "firstEpisodeVerified": 1,
-        "firstEpisodeEpisodesMs": 225,
-        "firstEpisodeStreamMs": 129,
-        "firstEpisodeVerificationMs": 355,
-        "verifiedAt": "2026-12-25T08:06:10.194Z"
-      },
-      {
-        "moduleId": "jmpfr",
-        "catalogPath": "Sources/English/008",
-        "sourceName": "AnimeSalt",
-        "language": "English",
-        "searchResultHref": "https://animesalt.cx/movies/your-name/",
-        "episodeRoutes": [
-          {
-            "episode": 1,
-            "href": "https://animesalt.cx/movies/your-name/"
-          }
-        ],
-        "availableEpisodes": 1,
-        "verifiedEpisode": 1,
-        "searchMs": 208,
-        "episodesMs": 172,
-        "streamMs": 253,
-        "verificationMs": 426,
-        "firstEpisodeVerified": 1,
-        "firstEpisodeEpisodesMs": 139,
-        "firstEpisodeStreamMs": 252,
-        "firstEpisodeVerificationMs": 392,
-        "verifiedAt": "2026-12-25T08:06:10.194Z"
+        "firstEpisodeEpisodesMs": 692,
+        "firstEpisodeStreamMs": 363,
+        "firstEpisodeVerificationMs": 1058,
+        "verifiedAt": "2026-12-25T10:27:42.077Z"
       }
     ]
   }
