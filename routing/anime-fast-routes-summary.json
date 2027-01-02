@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T08:56:18.565Z",
+  "generatedAt": "2027-01-02T11:31:08.251Z",
   "mediaRequested": 60,
   "categories": {
     "trendingNow": {
@@ -18,10 +18,10 @@
       "animeWithRoutes": 50
     }
   },
-  "mediaChecked": 89,
+  "mediaChecked": 90,
   "modulesChecked": 18,
-  "animeWithRoutes": 89,
-  "routeCount": 228,
+  "animeWithRoutes": 90,
+  "routeCount": 246,
   "failures": [
     {
       "aniListId": 174427,
@@ -34,11 +34,11 @@
       ]
     },
     {
-      "aniListId": 174427,
-      "title": "In a World Full of Zombies I'm the Only One Who Doesn't Get Attacked",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -55,35 +55,85 @@
       ]
     },
     {
+      "aniListId": 174427,
+      "title": "In a World Full of Zombies I'm the Only One Who Doesn't Get Attacked",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "episode inventory mismatch: available=5 expected=170",
+        "episode inventory mismatch: available=13 expected=170"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episode inventory mismatch: available=12 expected=13"
+      ]
+    },
+    {
       "aniListId": 21,
       "title": "ONE PIECE",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
       "errors": [
-        "stored route too slow: 2714ms > 2200ms"
+        "stored route too slow: 2842ms > 2200ms"
       ]
     },
     {
-      "aniListId": 174427,
-      "title": "In a World Full of Zombies I'm the Only One Who Doesn't Get Attacked",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
       "aniListId": 21,
       "title": "ONE PIECE",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3288ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 195604,
+      "title": "Black Clover Season 2",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 207782,
+      "title": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "episode inventory mismatch: available=1 expected=1180",
-        "episode inventory mismatch: available=1 expected=1180",
-        "episode inventory mismatch: available=52 expected=1180"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -99,6 +149,26 @@
       ]
     },
     {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213497,
+      "title": "The Fledgling Demon Lord's Starter Shop",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
       "aniListId": 21,
       "title": "ONE PIECE",
       "moduleId": "mod_1839369313",
@@ -109,170 +179,78 @@
       ]
     },
     {
-      "aniListId": 213497,
-      "title": "The Fledgling Demon Lord's Starter Shop",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 97940,
+      "title": "Black Clover",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=6 expected=12",
+        "episode inventory mismatch: available=6 expected=12",
+        "episode inventory mismatch: available=6 expected=12"
       ]
     },
     {
       "aniListId": 21,
       "title": "ONE PIECE",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
-        "episode inventory mismatch: available=1156 expected=1180",
-        "episode inventory mismatch: available=21 expected=1180",
-        "episode inventory mismatch: available=5 expected=1180"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
+      "aniListId": 205896,
+      "title": "Full Clearing Another World under a Goddess with Zero Believers",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 205896,
+      "title": "Full Clearing Another World under a Goddess with Zero Believers",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
       "errors": [
-        "episode inventory mismatch: available=12 expected=13"
+        "episode inventory mismatch: available=8 expected=12",
+        "episode inventory mismatch: available=8 expected=12",
+        "episode inventory mismatch: available=8 expected=12"
       ]
     },
     {
-      "aniListId": 207782,
-      "title": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 207782,
-      "title": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195604,
-      "title": "Black Clover Season 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "verified episode map does not contain episode 1"
-      ]
-    },
-    {
-      "aniListId": 97940,
-      "title": "Black Clover",
+      "aniListId": 180136,
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
       "errors": [
-        "episode inventory mismatch: available=5 expected=170",
-        "episode inventory mismatch: available=13 expected=170"
-      ]
-    },
-    {
-      "aniListId": 97940,
-      "title": "Black Clover",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=120 expected=170",
-        "episode inventory mismatch: available=13 expected=170",
-        "episode inventory mismatch: available=1 expected=170"
-      ]
-    },
-    {
-      "aniListId": 97940,
-      "title": "Black Clover",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 212888,
-      "title": "Overgeared",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 212888,
-      "title": "Overgeared",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 97940,
-      "title": "Black Clover",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 212888,
-      "title": "Overgeared",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "verify process hard timeout after 6500ms"
-      ]
-    },
-    {
-      "aniListId": 202503,
-      "title": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -287,13 +265,14 @@
       ]
     },
     {
-      "aniListId": 202503,
-      "title": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 212888,
+      "title": "Overgeared",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "stored route too slow: 2546ms > 2200ms"
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -309,34 +288,35 @@
       ]
     },
     {
-      "aniListId": 195516,
-      "title": "The Apothecary Diaries Season 3",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episode inventory mismatch: available=20 expected=12",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 219548,
-      "title": "Spirit Circle",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=2 expected=7"
-      ]
-    },
-    {
-      "aniListId": 219548,
-      "title": "Spirit Circle",
+      "aniListId": 212888,
+      "title": "Overgeared",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "episode inventory mismatch: available=1 expected=7"
+        "stored route too slow: 4691ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "mod_560898401",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "Anikoto",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "mod_560898401",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "Anikoto",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -352,13 +332,49 @@
       ]
     },
     {
-      "aniListId": 219548,
-      "title": "Spirit Circle",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "episode inventory mismatch: available=11 expected=12"
+      ]
+    },
+    {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=8 expected=13",
+        "episode inventory mismatch: available=8 expected=13",
+        "episode inventory mismatch: available=8 expected=13"
+      ]
+    },
+    {
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 213805,
+      "title": "The Ramparts of Ice Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -374,6 +390,17 @@
       ]
     },
     {
+      "aniListId": 186541,
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
       "aniListId": 213805,
       "title": "The Ramparts of Ice Season 2",
       "moduleId": "sora_animegg",
@@ -386,23 +413,55 @@
       ]
     },
     {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
+      "aniListId": 191656,
+      "title": "Even the Student Council Has Its Holes!",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
       "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
         "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
-      "aniListId": 180136,
-      "title": "The Exiled Heavy Knight Knows How to Game the System",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
+      "moduleId": "mod_560898401",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "Anikoto",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -413,6 +472,16 @@
       "sourceName": "AniNeko",
       "errors": [
         "episode inventory mismatch: available=10 expected=366"
+      ]
+    },
+    {
+      "aniListId": 213457,
+      "title": "Fool Night",
+      "moduleId": "mod_1179573303",
+      "catalogPath": "Sources/Italian/001",
+      "sourceName": "AnimeUnity",
+      "errors": [
+        "episode inventory mismatch: available=2 expected=12"
       ]
     },
     {
@@ -428,18 +497,30 @@
       ]
     },
     {
-      "aniListId": 213805,
-      "title": "The Ramparts of Ice Season 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 202503,
+      "title": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
-        "verified episode map does not contain episode 1"
+        "stream: extractStreamUrl timed out"
       ]
     },
     {
       "aniListId": 189123,
       "title": "Blue Box Season 2",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
       "moduleId": "mod_560898401",
       "catalogPath": "Sources/English/003",
       "sourceName": "Anikoto",
@@ -451,16 +532,40 @@
     {
       "aniListId": 189123,
       "title": "Blue Box Season 2",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
+        "stream: extractStreamUrl timed out",
         "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
-      "aniListId": 213457,
-      "title": "Fool Night",
+      "aniListId": 189123,
+      "title": "Blue Box Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
@@ -479,137 +584,6 @@
       ]
     },
     {
-      "aniListId": 213457,
-      "title": "Fool Night",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=2 expected=12"
-      ]
-    },
-    {
-      "aniListId": 189123,
-      "title": "Blue Box Season 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "verified episode map does not contain episode 1"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 213457,
-      "title": "Fool Night",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=11 expected=12"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205896,
-      "title": "Full Clearing Another World under a Goddess with Zero Believers",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205909,
-      "title": "Firefly Wedding",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 205896,
-      "title": "Full Clearing Another World under a Goddess with Zero Believers",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 191656,
-      "title": "Even the Student Council Has Its Holes!",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 191656,
-      "title": "Even the Student Council Has Its Holes!",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=11 expected=12"
-      ]
-    },
-    {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 191656,
-      "title": "Even the Student Council Has Its Holes!",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
       "aniListId": 203275,
       "title": "Devils' Crest",
       "moduleId": "mod_560898401",
@@ -620,35 +594,14 @@
       ]
     },
     {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=1 expected=500",
-        "episode inventory mismatch: available=1 expected=500",
-        "episode inventory mismatch: available=120 expected=500"
-      ]
-    },
-    {
-      "aniListId": 203275,
-      "title": "Devils' Crest",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=8 expected=10"
-      ]
-    },
-    {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
       "moduleId": "mod_1839369313",
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
       ]
     },
     {
@@ -662,15 +615,13 @@
       ]
     },
     {
-      "aniListId": 1735,
-      "title": "Naruto: Shippuden",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=1 expected=500",
-        "episode inventory mismatch: available=1 expected=500",
-        "episode inventory mismatch: available=494 expected=500"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -684,13 +635,45 @@
       ]
     },
     {
-      "aniListId": 203275,
-      "title": "Devils' Crest",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 205909,
+      "title": "Firefly Wedding",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "episode inventory mismatch: available=11 expected=12"
+      ]
+    },
+    {
+      "aniListId": 11061,
+      "title": "Hunter x Hunter (2011)",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 269,
+      "title": "Bleach",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stream: extractStreamUrl timed out",
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 219548,
+      "title": "Spirit Circle",
+      "moduleId": "mod_1179573303",
+      "catalogPath": "Sources/Italian/001",
+      "sourceName": "AnimeUnity",
+      "errors": [
+        "episode inventory mismatch: available=2 expected=7"
       ]
     },
     {
@@ -704,8 +687,8 @@
       ]
     },
     {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
@@ -714,45 +697,144 @@
       ]
     },
     {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=120 expected=148",
-        "episode inventory mismatch: available=120 expected=148",
-        "episode inventory mismatch: available=12 expected=148"
-      ]
-    },
-    {
-      "aniListId": 207329,
-      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "aniListId": 219548,
+      "title": "Spirit Circle",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "stored route too slow: 5515ms > 2200ms"
+        "episode inventory mismatch: available=1 expected=7"
       ]
     },
     {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 20,
+      "title": "Naruto",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "stored route too slow: 3658ms > 2200ms"
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
-      "aniListId": 207329,
-      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 20,
+      "title": "Naruto",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 203275,
+      "title": "Devils' Crest",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "first episode route too slow: 2849ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 20,
+      "title": "Naruto",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 207329,
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 1735,
+      "title": "Naruto: Shippuden",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -766,13 +848,15 @@
       ]
     },
     {
-      "aniListId": 195448,
-      "title": "MONOGATARI Series: OFF & MONSTER Season - WAZAMONOGATARI Karen Ogre",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 207191,
+      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12"
       ]
     },
     {
@@ -781,16 +865,6 @@
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 11061,
-      "title": "Hunter x Hunter (2011)",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -806,225 +880,13 @@
       ]
     },
     {
-      "aniListId": 195448,
-      "title": "MONOGATARI Series: OFF & MONSTER Season - WAZAMONOGATARI Karen Ogre",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 186497,
-      "title": "The Ramparts of Ice",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "episode inventory mismatch: available=13 expected=14",
-        "episode inventory mismatch: available=13 expected=14"
-      ]
-    },
-    {
-      "aniListId": 186497,
-      "title": "The Ramparts of Ice",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=12 expected=14",
-        "episode inventory mismatch: available=1 expected=14",
-        "episode inventory mismatch: available=12 expected=14"
-      ]
-    },
-    {
-      "aniListId": 186541,
-      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 186497,
-      "title": "The Ramparts of Ice",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episode inventory mismatch: available=13 expected=14",
-        "episode inventory mismatch: available=13 expected=14"
-      ]
-    },
-    {
-      "aniListId": 186497,
-      "title": "The Ramparts of Ice",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 186541,
-      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 159042,
-      "title": "Reincarnated as a Sword Season 2",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20,
-      "title": "Naruto",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20,
-      "title": "Naruto",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=120 expected=220",
-        "episode inventory mismatch: available=1 expected=220",
-        "episode inventory mismatch: available=120 expected=220"
-      ]
-    },
-    {
-      "aniListId": 159042,
-      "title": "Reincarnated as a Sword Season 2",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=11 expected=12"
-      ]
-    },
-    {
       "aniListId": 20,
       "title": "Naruto",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "episode inventory mismatch: available=1 expected=220",
-        "episode inventory mismatch: available=494 expected=220",
-        "episode inventory mismatch: available=1 expected=220"
-      ]
-    },
-    {
-      "aniListId": 20,
-      "title": "Naruto",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episode inventory mismatch: available=190 expected=220",
-        "episode inventory mismatch: available=190 expected=220"
-      ]
-    },
-    {
-      "aniListId": 159042,
-      "title": "Reincarnated as a Sword Season 2",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 159042,
-      "title": "Reincarnated as a Sword Season 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "verified episode map does not contain episode 1"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=11 expected=13",
-        "episode inventory mismatch: available=11 expected=13"
-      ]
-    },
-    {
-      "aniListId": 16498,
-      "title": "Attack on Titan",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "episode inventory mismatch: available=6 expected=25"
-      ]
-    },
-    {
-      "aniListId": 178083,
-      "title": "Tokyo Revengers: War of the Three Titans Arc",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 5114,
-      "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 195539,
-      "title": "Cyberpunk: Edgerunners 2",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -1038,208 +900,35 @@
       ]
     },
     {
-      "aniListId": 195539,
-      "title": "Cyberpunk: Edgerunners 2",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=2 expected=10",
-        "episode inventory mismatch: available=2 expected=10",
-        "episode inventory mismatch: available=2 expected=10"
-      ]
-    },
-    {
-      "aniListId": 5114,
-      "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
+      "aniListId": 178083,
+      "title": "Tokyo Revengers: War of the Three Titans Arc",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
         "probe process hard timeout after 16000ms"
       ]
     },
     {
-      "aniListId": 5114,
-      "title": "Fullmetal Alchemist: Brotherhood",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
+      "aniListId": 186497,
+      "title": "The Ramparts of Ice",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
+        "episode inventory mismatch: available=13 expected=14",
+        "episode inventory mismatch: available=13 expected=14"
       ]
     },
     {
-      "aniListId": 21355,
-      "title": "Re:ZERO -Starting Life in Another World-",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "episode inventory mismatch: available=19 expected=25",
-        "episode inventory mismatch: available=19 expected=25"
-      ]
-    },
-    {
-      "aniListId": 206949,
-      "title": "Nia Liston: The Merciless Maiden",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 189046,
-      "title": "Re:ZERO -Starting Life in Another World- Season 4",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 189046,
-      "title": "Re:ZERO -Starting Life in Another World- Season 4",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "No matching route found"
-      ]
-    },
-    {
-      "aniListId": 21355,
-      "title": "Re:ZERO -Starting Life in Another World-",
+      "aniListId": 186497,
+      "title": "The Ramparts of Ice",
       "moduleId": "mod_1839369313",
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
       "errors": [
-        "episode inventory mismatch: available=19 expected=25",
-        "episode inventory mismatch: available=19 expected=25",
-        "episode inventory mismatch: available=19 expected=25"
-      ]
-    },
-    {
-      "aniListId": 189046,
-      "title": "Re:ZERO -Starting Life in Another World- Season 4",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 169581,
-      "title": "Magical Explorer",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 169581,
-      "title": "Magical Explorer",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 161645,
-      "title": "The Apothecary Diaries",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "stored route too slow: 2321ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 169581,
-      "title": "Magical Explorer",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 211778,
-      "title": "The World's Strongest Witch",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 147105,
-      "title": "Witch Hat Atelier",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "episode inventory mismatch: available=11 expected=13"
-      ]
-    },
-    {
-      "aniListId": 147105,
-      "title": "Witch Hat Atelier",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 211778,
-      "title": "The World's Strongest Witch",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 147105,
-      "title": "Witch Hat Atelier",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 212503,
-      "title": "The Iceblade Sorcerer Shall Rule the World II",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
+        "episode inventory mismatch: available=13 expected=14",
+        "episode inventory mismatch: available=13 expected=14"
       ]
     },
     {
@@ -1253,13 +942,43 @@
       ]
     },
     {
-      "aniListId": 212503,
-      "title": "The Iceblade Sorcerer Shall Rule the World II",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
+      "aniListId": 195448,
+      "title": "MONOGATARI Series: OFF & MONSTER Season - WAZAMONOGATARI Karen Ogre",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 16498,
+      "title": "Attack on Titan",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
         "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 195539,
+      "title": "Cyberpunk: Edgerunners 2",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3640ms > 2200ms"
       ]
     },
     {
@@ -1274,13 +993,481 @@
       ]
     },
     {
-      "aniListId": 113415,
-      "title": "JUJUTSU KAISEN",
+      "aniListId": 186497,
+      "title": "The Ramparts of Ice",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "stored route too slow: 3017ms > 2200ms"
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 113415,
+      "title": "JUJUTSU KAISEN",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3727ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 16498,
+      "title": "Attack on Titan",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "episode inventory mismatch: available=6 expected=25"
+      ]
+    },
+    {
+      "aniListId": 196187,
+      "title": "Smoking Behind the Supermarket with You",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 16498,
+      "title": "Attack on Titan",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 196187,
+      "title": "Smoking Behind the Supermarket with You",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episode inventory mismatch: available=8 expected=12",
+        "episode inventory mismatch: available=2 expected=12"
+      ]
+    },
+    {
+      "aniListId": 176301,
+      "title": "The Apothecary Diaries Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 176301,
+      "title": "The Apothecary Diaries Season 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episode inventory mismatch: available=23 expected=24",
+        "episode inventory mismatch: available=22 expected=24",
+        "episode inventory mismatch: available=22 expected=24"
+      ]
+    },
+    {
+      "aniListId": 178789,
+      "title": "Mushoku Tensei: Jobless Reincarnation Season 3",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178789,
+      "title": "Mushoku Tensei: Jobless Reincarnation Season 3",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 152677,
+      "title": "The Detective Is Already Dead Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 130298,
+      "title": "The Eminence in Shadow",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episode inventory mismatch: available=11 expected=12"
+      ]
+    },
+    {
+      "aniListId": 159042,
+      "title": "Reincarnated as a Sword Season 2",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 130298,
+      "title": "The Eminence in Shadow",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 152677,
+      "title": "The Detective Is Already Dead Season 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episode inventory mismatch: available=12 expected=13"
+      ]
+    },
+    {
+      "aniListId": 151970,
+      "title": "Shangri-La Frontier",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 19,
+      "title": "Monster",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "episode inventory mismatch: available=2 expected=74",
+        "episode inventory mismatch: available=1 expected=74"
+      ]
+    },
+    {
+      "aniListId": 11757,
+      "title": "Sword Art Online",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172463,
+      "title": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11757,
+      "title": "Sword Art Online",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 11757,
+      "title": "Sword Art Online",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 19,
+      "title": "Monster",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "mod_560898401",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "Anikoto",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 172463,
+      "title": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 19,
+      "title": "Monster",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stored route too slow: 3327ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 151970,
+      "title": "Shangri-La Frontier",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 172463,
+      "title": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stored route too slow: 4205ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 212503,
+      "title": "The Iceblade Sorcerer Shall Rule the World II",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 208025,
+      "title": "I'm Dating a Dark Summoner",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 208025,
+      "title": "I'm Dating a Dark Summoner",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12"
+      ]
+    },
+    {
+      "aniListId": 151970,
+      "title": "Shangri-La Frontier",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12"
+      ]
+    },
+    {
+      "aniListId": 208025,
+      "title": "I'm Dating a Dark Summoner",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 191788,
+      "title": "Aoashi Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 182205,
+      "title": "That Time I Got Reincarnated as a Slime Season 4",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 206949,
+      "title": "Nia Liston: The Merciless Maiden",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 191788,
+      "title": "Aoashi Season 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 191788,
+      "title": "Aoashi Season 2",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "episode inventory mismatch: available=7 expected=12",
+        "episode inventory mismatch: available=7 expected=12",
+        "episodes: extractEpisodes returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178025,
+      "title": "Gachiakuta",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 202282,
+      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
+      "moduleId": "mod_560898401",
+      "catalogPath": "Sources/English/003",
+      "sourceName": "Anikoto",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 202282,
+      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "stream: extractStreamUrl returned an unusable result",
+        "stream: extractStreamUrl returned an unusable result"
       ]
     },
     {
@@ -1294,128 +1481,43 @@
       ]
     },
     {
-      "aniListId": 212503,
-      "title": "The Iceblade Sorcerer Shall Rule the World II",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "verified episode map does not contain episode 1"
-      ]
-    },
-    {
-      "aniListId": 210031,
-      "title": "You and I Are Polar Opposites Season 2",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "episode inventory mismatch: available=12 expected=13",
-        "episode inventory mismatch: available=12 expected=13"
-      ]
-    },
-    {
-      "aniListId": 210031,
-      "title": "You and I Are Polar Opposites Season 2",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 210031,
-      "title": "You and I Are Polar Opposites Season 2",
+      "aniListId": 202282,
+      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "episode inventory mismatch: available=12 expected=13",
-        "episode inventory mismatch: available=12 expected=13",
-        "episode inventory mismatch: available=12 expected=13"
-      ]
-    },
-    {
-      "aniListId": 151807,
-      "title": "Solo Leveling",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
         "search: searchResults returned an unusable result"
       ]
     },
     {
-      "aniListId": 210031,
-      "title": "You and I Are Polar Opposites Season 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "verified episode map does not contain episode 1"
-      ]
-    },
-    {
-      "aniListId": 207191,
-      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 204011,
-      "title": "PSYREN",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 204011,
-      "title": "PSYREN",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 207191,
-      "title": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 182205,
-      "title": "That Time I Got Reincarnated as a Slime Season 4",
+      "aniListId": 178025,
+      "title": "Gachiakuta",
       "moduleId": "mod_1839369313",
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
-      "aniListId": 206814,
-      "title": "Dragon Ball Super: Beerus",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
+      "aniListId": 202282,
+      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 178025,
+      "title": "Gachiakuta",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stored route too slow: 3008ms > 2200ms"
       ]
     },
     {
@@ -1429,142 +1531,6 @@
       ]
     },
     {
-      "aniListId": 206814,
-      "title": "Dragon Ball Super: Beerus",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 182205,
-      "title": "That Time I Got Reincarnated as a Slime Season 4",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episode inventory mismatch: available=16 expected=24"
-      ]
-    },
-    {
-      "aniListId": 918,
-      "title": "Gintama",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 918,
-      "title": "Gintama",
-      "moduleId": "mod_1179573303",
-      "catalogPath": "Sources/Italian/001",
-      "sourceName": "AnimeUnity",
-      "errors": [
-        "episode inventory mismatch: available=119 expected=201",
-        "episode inventory mismatch: available=51 expected=201",
-        "episode inventory mismatch: available=13 expected=201"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 172192,
-      "title": "A Returner's Magic Should be Special Season 2",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result",
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 918,
-      "title": "Gintama",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 918,
-      "title": "Gintama",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 202282,
-      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 918,
-      "title": "Gintama",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
-      "errors": [
-        "stored route too slow: 2354ms > 2200ms"
-      ]
-    },
-    {
-      "aniListId": 202282,
-      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 202282,
-      "title": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=11 expected=2",
-        "episode inventory mismatch: available=16 expected=2"
-      ]
-    },
-    {
       "aniListId": 101922,
       "title": "Demon Slayer: Kimetsu no Yaiba",
       "moduleId": "mod_1441855321",
@@ -1572,6 +1538,36 @@
       "sourceName": "AniNeko",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 182205,
+      "title": "That Time I Got Reincarnated as a Slime Season 4",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 1535,
+      "title": "Death Note",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 178025,
+      "title": "Gachiakuta",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -1585,15 +1581,64 @@
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "aniListId": 21459,
+      "title": "My Hero Academia",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "episode inventory mismatch: available=11 expected=26",
-        "episode inventory mismatch: available=11 expected=26",
-        "episode inventory mismatch: available=7 expected=26"
+        "stream: extractStreamUrl timed out",
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3580ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 1535,
+      "title": "Death Note",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21459,
+      "title": "My Hero Academia",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21087,
+      "title": "One-Punch Man",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
       ]
     },
     {
@@ -1609,58 +1654,8 @@
       ]
     },
     {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 1535,
-      "title": "Death Note",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 101922,
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 21459,
-      "title": "My Hero Academia",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 21087,
-      "title": "One-Punch Man",
+      "aniListId": 20605,
+      "title": "Tokyo Ghoul",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
@@ -1671,11 +1666,21 @@
     {
       "aniListId": 20605,
       "title": "Tokyo Ghoul",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "first episode route too slow: 3890ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 101922,
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "probe process hard timeout after 16000ms"
       ]
     },
     {
@@ -1689,13 +1694,23 @@
       ]
     },
     {
-      "aniListId": 21087,
-      "title": "One-Punch Man",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "aniListId": 21459,
+      "title": "My Hero Academia",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 20954,
+      "title": "A Silent Voice",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stored route too slow: 2451ms > 2200ms"
       ]
     },
     {
@@ -1709,188 +1724,134 @@
       ]
     },
     {
-      "aniListId": 20954,
-      "title": "A Silent Voice",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 11757,
-      "title": "Sword Art Online",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20954,
-      "title": "A Silent Voice",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 11757,
-      "title": "Sword Art Online",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20954,
-      "title": "A Silent Voice",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 11757,
-      "title": "Sword Art Online",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 99147,
-      "title": "Attack on Titan Season 3",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21519,
-      "title": "Your Name.",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21519,
-      "title": "Your Name.",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 21519,
-      "title": "Your Name.",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 99147,
-      "title": "Attack on Titan Season 3",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episode inventory mismatch: available=22 expected=12",
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=22 expected=12"
-      ]
-    },
-    {
-      "aniListId": 127230,
-      "title": "Chainsaw Man",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21856,
-      "title": "My Hero Academia Season 2",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 127230,
-      "title": "Chainsaw Man",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21856,
-      "title": "My Hero Academia Season 2",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 127230,
-      "title": "Chainsaw Man",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21856,
-      "title": "My Hero Academia Season 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episodes: extractEpisodes returned an unusable result",
-        "episode inventory mismatch: available=11 expected=25",
-        "episode inventory mismatch: available=16 expected=25"
-      ]
-    },
-    {
-      "aniListId": 110277,
-      "title": "Attack on Titan Final Season",
+      "aniListId": 5114,
+      "title": "Fullmetal Alchemist: Brotherhood",
       "moduleId": "sora_animegg",
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
       "errors": [
-        "first episode route too slow: 2298ms > 2200ms"
+        "first episode route too slow: 3723ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 21519,
+      "title": "Your Name.",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stored route too slow: 3561ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 20958,
+      "title": "Attack on Titan Season 2",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
+      "errors": [
+        "stream: extractStreamUrl timed out",
+        "stream: extractStreamUrl timed out"
+      ]
+    },
+    {
+      "aniListId": 5114,
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21519,
+      "title": "Your Name.",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 20954,
+      "title": "A Silent Voice",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 99147,
+      "title": "Attack on Titan Season 3",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 5114,
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 20954,
+      "title": "A Silent Voice",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 21519,
+      "title": "Your Name.",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "episodes: extractEpisodes timed out"
+      ]
+    },
+    {
+      "aniListId": 21856,
+      "title": "My Hero Academia Season 2",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 127230,
+      "title": "Chainsaw Man",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 127230,
+      "title": "Chainsaw Man",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stream: extractStreamUrl timed out"
       ]
     },
     {
@@ -1901,6 +1862,16 @@
       "sourceName": "AniNeko",
       "errors": [
         "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 101759,
+      "title": "The Promised Neverland",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3765ms > 2200ms"
       ]
     },
     {
@@ -1924,6 +1895,36 @@
       ]
     },
     {
+      "aniListId": 21856,
+      "title": "My Hero Academia Season 2",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 127230,
+      "title": "Chainsaw Man",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "probe process hard timeout after 16000ms"
+      ]
+    },
+    {
+      "aniListId": 21507,
+      "title": "Mob Psycho 100",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
       "aniListId": 110277,
       "title": "Attack on Titan Final Season",
       "moduleId": "mod_1839369313",
@@ -1934,33 +1935,13 @@
       ]
     },
     {
-      "aniListId": 101759,
-      "title": "The Promised Neverland",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21507,
-      "title": "Mob Psycho 100",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
       "aniListId": 20755,
       "title": "Assassination Classroom",
-      "moduleId": "mod_1441855321",
-      "catalogPath": "Sources/English/017",
-      "sourceName": "AniNeko",
+      "moduleId": "sora_animegg",
+      "catalogPath": "Sources/English/024",
+      "sourceName": "AnimeGG",
       "errors": [
-        "search: searchResults returned an unusable result"
+        "first episode route too slow: 2356ms > 2200ms"
       ]
     },
     {
@@ -1970,25 +1951,46 @@
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
       "errors": [
-        "stream: extractStreamUrl returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21507,
-      "title": "Mob Psycho 100",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
         "search: searchResults returned an unusable result"
       ]
     },
     {
       "aniListId": 20755,
       "title": "Assassination Classroom",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21355,
+      "title": "Re:ZERO -Starting Life in Another World-",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "episode inventory mismatch: available=19 expected=25",
+        "episode inventory mismatch: available=19 expected=25"
+      ]
+    },
+    {
+      "aniListId": 110277,
+      "title": "Attack on Titan Final Season",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3535ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 20755,
+      "title": "Assassination Classroom",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -2004,23 +2006,15 @@
       ]
     },
     {
-      "aniListId": 20755,
-      "title": "Assassination Classroom",
+      "aniListId": 21355,
+      "title": "Re:ZERO -Starting Life in Another World-",
       "moduleId": "mod_1839369313",
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
       "errors": [
-        "probe process hard timeout after 16000ms"
-      ]
-    },
-    {
-      "aniListId": 20665,
-      "title": "Your lie in April",
-      "moduleId": "mod_1839369313",
-      "catalogPath": "Sources/English/016",
-      "sourceName": "AniDB",
-      "errors": [
-        "search: searchResults returned an unusable result"
+        "episode inventory mismatch: available=19 expected=25",
+        "episode inventory mismatch: available=19 expected=25",
+        "episode inventory mismatch: available=19 expected=25"
       ]
     },
     {
@@ -2029,16 +2023,6 @@
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
-      "errors": [
-        "search: searchResults returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 20665,
-      "title": "Your lie in April",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
       "errors": [
         "search: searchResults returned an unusable result"
       ]
@@ -2054,29 +2038,18 @@
       ]
     },
     {
-      "aniListId": 104578,
-      "title": "Attack on Titan Season 3 Part 2",
-      "moduleId": "sora_animegg",
-      "catalogPath": "Sources/English/024",
-      "sourceName": "AnimeGG",
+      "aniListId": 9253,
+      "title": "Steins;Gate",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
       "errors": [
-        "stored route too slow: 4470ms > 2200ms"
+        "search: searchResults returned an unusable result"
       ]
     },
     {
-      "aniListId": 104578,
-      "title": "Attack on Titan Season 3 Part 2",
-      "moduleId": "mod_224559647",
-      "catalogPath": "Sources/Chinese/001",
-      "sourceName": "Anoboye",
-      "errors": [
-        "episode inventory mismatch: available=20 expected=10",
-        "episodes: extractEpisodes returned an unusable result"
-      ]
-    },
-    {
-      "aniListId": 21234,
-      "title": "ERASED",
+      "aniListId": 20665,
+      "title": "Your lie in April",
       "moduleId": "mod_1839369313",
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
@@ -2087,6 +2060,46 @@
     {
       "aniListId": 100166,
       "title": "My Hero Academia Season 3",
+      "moduleId": "mod_1441855321",
+      "catalogPath": "Sources/English/017",
+      "sourceName": "AniNeko",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 21234,
+      "title": "ERASED",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 9253,
+      "title": "Steins;Gate",
+      "moduleId": "mod_1839369313",
+      "catalogPath": "Sources/English/016",
+      "sourceName": "AniDB",
+      "errors": [
+        "search: searchResults returned an unusable result"
+      ]
+    },
+    {
+      "aniListId": 100166,
+      "title": "My Hero Academia Season 3",
+      "moduleId": "mangayomi_228451656",
+      "catalogPath": "Sources/English/018",
+      "sourceName": "AllWish",
+      "errors": [
+        "stored route too slow: 3825ms > 2200ms"
+      ]
+    },
+    {
+      "aniListId": 101291,
+      "title": "Rascal Does Not Dream of Bunny Girl Senpai",
       "moduleId": "mod_1441855321",
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
