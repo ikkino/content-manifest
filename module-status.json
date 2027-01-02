@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2027-01-02T11:30:38.221Z",
+  "generatedAt": "2027-01-02T13:46:17.129Z",
   "catalog": {
     "owner": "ikkino",
     "repo": "content-manifest",
     "ref": "config",
-    "treeSHA": "18c24b6865138879a6ef7462930e4eb438ba08b1",
+    "treeSHA": "3c5a018c7309a7e860978bb00066335a24256de0",
     "probeQuery": "one piece"
   },
   "modules": {
     "Sources/Arabic/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:42:57.877Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/001",
       "sourceName": "Kawaiianime",
@@ -24,7 +24,7 @@
     "Sources/Arabic/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:42:57.883Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/002",
       "sourceName": "AnimeCloud",
@@ -36,8 +36,8 @@
     },
     "Sources/Arabic/003": {
       "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:42:57.885Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/003",
       "sourceName": "RistoAnime",
@@ -48,9 +48,9 @@
       "sourceSHA": "d87ad7d74a7b0ff7fc89df0b88480d9b0361201e"
     },
     "Sources/Arabic/004": {
-      "status": "degraded",
-      "reason": "episodes: episodes returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:42:57.889Z",
       "workingDomain": null,
       "catalogPath": "Sources/Arabic/004",
       "sourceName": "TopCinema",
@@ -63,7 +63,7 @@
     "Sources/Chinese/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:42:57.890Z",
       "workingDomain": null,
       "catalogPath": "Sources/Chinese/001",
       "sourceName": "Anoboye",
@@ -73,10 +73,23 @@
       "manifestSHA": "9d50a879c4816b7022d3b0c69a16115aa47d3cbc",
       "sourceSHA": "5faddf6ed50c6a0e147ab3cd98fdffbd47258e9b"
     },
+    "Sources/Chinese/002": {
+      "status": "working",
+      "reason": "search returned no title match for \"one piece\"",
+      "lastChecked": "2027-01-02T13:42:57.893Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/Chinese/002",
+      "sourceName": "MyselfBBS",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Chinese/002/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Chinese/002/manifest.json",
+      "language": "Chinese",
+      "manifestSHA": "044bd96f7c53f43158439e9fa68503c0ec130087",
+      "sourceSHA": "9983fd5aa81d7fa0ed15d465a0b0f770b9b016f1"
+    },
     "Sources/English/002": {
       "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "stream: extractStreamUrl returned an unusable result; stream: extractStreamUrl returned an unusable result; stream: extractStreamUrl returned an unusable result",
+      "lastChecked": "2027-01-02T13:42:57.897Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/002",
       "sourceName": "JustAnime",
@@ -89,7 +102,7 @@
     "Sources/English/003": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:42:57.905Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/003",
       "sourceName": "Anikoto",
@@ -100,9 +113,9 @@
       "sourceSHA": "5f9715d7a22735d959870f231ffff2bc7ceb2481"
     },
     "Sources/English/004": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 403",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:42:58.654Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/004",
       "sourceName": "XPass",
@@ -113,9 +126,9 @@
       "sourceSHA": "662f670345338b9d9e5abac03e60dd31467dd177"
     },
     "Sources/English/005": {
-      "status": "degraded",
-      "reason": "segment: media response is empty or not media",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:42:59.212Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/005",
       "sourceName": "Re:ANIME",
@@ -126,9 +139,9 @@
       "sourceSHA": "c9cf20f6d9a37c01fe2de9d94e53aedb2ab0cfad"
     },
     "Sources/English/006": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 403",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:42:59.281Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/006",
       "sourceName": "VidFast",
@@ -139,9 +152,9 @@
       "sourceSHA": "057363d04497213e286806a6c4f6243c8abd1542"
     },
     "Sources/English/007": {
-      "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:42:59.383Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/007",
       "sourceName": "AnimeKai (Unoriginal)",
@@ -153,8 +166,8 @@
     },
     "Sources/English/008": {
       "status": "degraded",
-      "reason": "search: search returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:42:59.645Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/008",
       "sourceName": "AnimeSalt",
@@ -165,9 +178,9 @@
       "sourceSHA": "a7585f5e0f1fc090265af231a5f342455af2cefc"
     },
     "Sources/English/009": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 429",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:42:59.957Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/009",
       "sourceName": "VidLink",
@@ -178,9 +191,9 @@
       "sourceSHA": "3691bab6a7f8003a386e1c44e3f59c530c08712d"
     },
     "Sources/English/010": {
-      "status": "degraded",
-      "reason": "segment: media response is empty or not media",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:00.378Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/010",
       "sourceName": "AllManga",
@@ -191,9 +204,9 @@
       "sourceSHA": "3479633c3fb7f08c91f81d9475ae3417d6f72937"
     },
     "Sources/English/011": {
-      "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:00.697Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/011",
       "sourceName": "AnimeSogo",
@@ -205,8 +218,8 @@
     },
     "Sources/English/012": {
       "status": "degraded",
-      "reason": "search: search returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:02.001Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/012",
       "sourceName": "AnimeDefenders",
@@ -217,9 +230,9 @@
       "sourceSHA": "a0d2b839cfa790bd4d29e4e94f4e73a31db40902"
     },
     "Sources/English/013": {
-      "status": "degraded",
-      "reason": "stream: extractStreamUrl timed out",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:02.182Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/013",
       "sourceName": "Kisskh",
@@ -231,8 +244,8 @@
     },
     "Sources/English/014": {
       "status": "degraded",
-      "reason": "segment: media request returned HTTP 403",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:02.588Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/014",
       "sourceName": "Anikura",
@@ -244,8 +257,8 @@
     },
     "Sources/English/015": {
       "status": "degraded",
-      "reason": "search: search returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults timed out",
+      "lastChecked": "2027-01-02T13:43:02.909Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/015",
       "sourceName": "Anizone",
@@ -258,7 +271,7 @@
     "Sources/English/016": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:03.690Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/016",
       "sourceName": "AniDB",
@@ -271,7 +284,7 @@
     "Sources/English/017": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:04.015Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/017",
       "sourceName": "AniNeko",
@@ -282,9 +295,9 @@
       "sourceSHA": "d6ea9b4067e35aca93101e634b168595ff109428"
     },
     "Sources/English/018": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "degraded",
+      "reason": "stream: AllWish has no playable stream for this episode (embed page HTTP 403; embed page HTTP 403); stream: AllWish has no playable stream for this episode (embed page HTTP 403; embed page HTTP 403); stream: AllWish has no playable stream for this episode (embed page HTTP 403; embed page HTTP 403)",
+      "lastChecked": "2027-01-02T13:43:04.031Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/018",
       "sourceName": "AllWish",
@@ -295,9 +308,9 @@
       "sourceSHA": "2ea3ef0b32fa46fa6b75e745eaed940afa3c58f7"
     },
     "Sources/English/019": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 403",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:04.666Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/019",
       "sourceName": "VidCore",
@@ -310,7 +323,7 @@
     "Sources/English/020": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:07.271Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/020",
       "sourceName": "AnimeHeaven",
@@ -322,8 +335,8 @@
     },
     "Sources/English/021": {
       "status": "degraded",
-      "reason": "episodes: episodes returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:07.833Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/021",
       "sourceName": "AnimeNoSub",
@@ -334,9 +347,9 @@
       "sourceSHA": "52d643260632d5b5fc8bdec4d6781caf3fb2d805"
     },
     "Sources/English/022": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 404",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:08.076Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/022",
       "sourceName": "One Piece Film Red: AmaLee Score",
@@ -347,9 +360,9 @@
       "sourceSHA": "6f071168c3f2d44979e28bda58656376c55ec7b6"
     },
     "Sources/English/023": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 502",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:08.419Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/023",
       "sourceName": "Aniclipse",
@@ -362,7 +375,7 @@
     "Sources/English/024": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:08.479Z",
       "workingDomain": null,
       "catalogPath": "Sources/English/024",
       "sourceName": "AnimeGG",
@@ -375,7 +388,7 @@
     "Sources/French/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:08.640Z",
       "workingDomain": null,
       "catalogPath": "Sources/French/001",
       "sourceName": "Purstream",
@@ -388,7 +401,7 @@
     "Sources/French/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:11.290Z",
       "workingDomain": "anime-sama.to",
       "catalogPath": "Sources/French/002",
       "sourceName": "Anime-Sama",
@@ -401,7 +414,7 @@
     "Sources/French/003": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:14.503Z",
       "workingDomain": null,
       "catalogPath": "Sources/French/003",
       "sourceName": "VoirAnime",
@@ -414,7 +427,7 @@
     "Sources/French/004": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:17.560Z",
       "workingDomain": null,
       "catalogPath": "Sources/French/004",
       "sourceName": "Movix",
@@ -427,7 +440,7 @@
     "Sources/Indonesian/001": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:21.153Z",
       "workingDomain": null,
       "catalogPath": "Sources/Indonesian/001",
       "sourceName": "Nimegami",
@@ -438,9 +451,9 @@
       "sourceSHA": "943edcd7e591c2a13f7b314b784df494c06ec659"
     },
     "Sources/Italian/001": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "degraded",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:22.008Z",
       "workingDomain": null,
       "catalogPath": "Sources/Italian/001",
       "sourceName": "AnimeUnity",
@@ -453,7 +466,7 @@
     "Sources/Italian/002": {
       "status": "working",
       "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "lastChecked": "2027-01-02T13:43:22.574Z",
       "workingDomain": null,
       "catalogPath": "Sources/Italian/002",
       "sourceName": "AnimeWorld",
@@ -464,9 +477,9 @@
       "sourceSHA": "1a8e97c9558e0654e44c997fbaccc4448536d325"
     },
     "Sources/Portuguese/001": {
-      "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:23.157Z",
       "workingDomain": null,
       "catalogPath": "Sources/Portuguese/001",
       "sourceName": "AniTube",
@@ -477,9 +490,9 @@
       "sourceSHA": "a7e63f38ef2649bec25a33a7c3b648d3b206af3a"
     },
     "Sources/Portuguese/002": {
-      "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:25.574Z",
       "workingDomain": null,
       "catalogPath": "Sources/Portuguese/002",
       "sourceName": "AnimesDigital",
@@ -490,9 +503,9 @@
       "sourceSHA": "08ee88338ceaee31ecedaec171dd0eab5a80f72c"
     },
     "Sources/Russian/001": {
-      "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:26.457Z",
       "workingDomain": null,
       "catalogPath": "Sources/Russian/001",
       "sourceName": "AnimeLib",
@@ -504,8 +517,8 @@
     },
     "Sources/Russian/002": {
       "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search returned no title match for \"one piece\"",
+      "lastChecked": "2027-01-02T13:43:28.497Z",
       "workingDomain": null,
       "catalogPath": "Sources/Russian/002",
       "sourceName": "AniLiberty",
@@ -517,8 +530,8 @@
     },
     "Sources/Russian/003": {
       "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search returned no title match for \"one piece\"",
+      "lastChecked": "2027-01-02T13:43:28.543Z",
       "workingDomain": null,
       "catalogPath": "Sources/Russian/003",
       "sourceName": "OnWave",
@@ -530,8 +543,8 @@
     },
     "Sources/Russian/004": {
       "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search returned no title match for \"one piece\"",
+      "lastChecked": "2027-01-02T13:43:30.198Z",
       "workingDomain": null,
       "catalogPath": "Sources/Russian/004",
       "sourceName": "YummyAnime",
@@ -543,8 +556,8 @@
     },
     "Sources/Russian/005": {
       "status": "degraded",
-      "reason": "search: search returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:30.359Z",
       "workingDomain": null,
       "catalogPath": "Sources/Russian/005",
       "sourceName": "SameBand",
@@ -554,10 +567,23 @@
       "manifestSHA": "f9c27cf4894fc593d86e4fb7cffade123449bce8",
       "sourceSHA": "141add53f9ad5a5eac429861deadae9614995142"
     },
+    "Sources/Russian/006": {
+      "status": "working",
+      "reason": "search returned no title match for \"one piece\"",
+      "lastChecked": "2027-01-02T13:43:31.063Z",
+      "workingDomain": null,
+      "catalogPath": "Sources/Russian/006",
+      "sourceName": "AnimeVost",
+      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Russian/006/source.js",
+      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Russian/006/manifest.json",
+      "language": "Russian",
+      "manifestSHA": "e35072d1aaee06b0303e24307381584fdb42fd70",
+      "sourceSHA": "2905ab718008b6cd740271cd73f2761696cceb87"
+    },
     "Sources/Serbian/001": {
       "status": "degraded",
-      "reason": "search: search returned no usable result",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:31.273Z",
       "workingDomain": null,
       "catalogPath": "Sources/Serbian/001",
       "sourceName": "AnimeSRBIJA",
@@ -568,9 +594,9 @@
       "sourceSHA": "49f79ffdf6510922fbd3bc90cbb4df80c454fffe"
     },
     "Sources/Spanish/001": {
-      "status": "degraded",
-      "reason": "segment: media request returned HTTP 403",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:31.583Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/001",
       "sourceName": "AnimeAV1",
@@ -581,9 +607,9 @@
       "sourceSHA": "468dfc37c0eae974342cf04d0219bd34e37fbcf0"
     },
     "Sources/Spanish/002": {
-      "status": "degraded",
-      "reason": "segment: media response is empty or not media",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "working",
+      "reason": null,
+      "lastChecked": "2027-01-02T13:43:31.650Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/002",
       "sourceName": "Monoschinos2",
@@ -594,9 +620,9 @@
       "sourceSHA": "fa865053ebc55dac9e5f298b5a21f37308a50cf0"
     },
     "Sources/Spanish/003": {
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "status": "degraded",
+      "reason": "search: searchResults returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:32.634Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/003",
       "sourceName": "Latanime",
@@ -608,8 +634,8 @@
     },
     "Sources/Spanish/004": {
       "status": "degraded",
-      "reason": "stream: stream resolution returned no usable URL",
-      "lastChecked": "2027-01-02T11:30:38.221Z",
+      "reason": "stream: extractStreamUrl returned an unusable result; stream: extractStreamUrl returned an unusable result; stream: extractStreamUrl returned an unusable result",
+      "lastChecked": "2027-01-02T13:43:32.979Z",
       "workingDomain": null,
       "catalogPath": "Sources/Spanish/004",
       "sourceName": "FlixLatam",
@@ -618,32 +644,6 @@
       "language": "Spanish",
       "manifestSHA": "ae316af560e27264c3018291fc7223d1d13364cf",
       "sourceSHA": "cfeb8647afabd17aff71dfc14b1357afbfb291e2"
-    },
-    "Sources/Chinese/002": {
-      "catalogPath": "Sources/Chinese/002",
-      "sourceName": "MyselfBBS",
-      "language": "Chinese",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Chinese/002/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Chinese/002/manifest.json",
-      "manifestSHA": "044bd96f7c53f43158439e9fa68503c0ec130087",
-      "sourceSHA": "9983fd5aa81d7fa0ed15d465a0b0f770b9b016f1",
-      "workingDomain": null,
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z"
-    },
-    "Sources/Russian/006": {
-      "catalogPath": "Sources/Russian/006",
-      "sourceName": "AnimeVost",
-      "language": "Russian",
-      "scriptUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Russian/006/source.js",
-      "manifestUrl": "https://raw.githubusercontent.com/ikkino/content-manifest/config/Sources/Russian/006/manifest.json",
-      "manifestSHA": "e35072d1aaee06b0303e24307381584fdb42fd70",
-      "sourceSHA": "2905ab718008b6cd740271cd73f2761696cceb87",
-      "workingDomain": null,
-      "status": "working",
-      "reason": null,
-      "lastChecked": "2027-01-02T11:30:38.221Z"
     }
   }
 }
